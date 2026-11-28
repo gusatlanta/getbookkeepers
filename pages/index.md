@@ -11,7 +11,7 @@ kind: home
 image: home.svg
 image_alt: A bookkeeping ledger with reviewed lines next to a new hire
 og: Hire a bookkeeper who fits your books
-date: 2026-11-22
+date: 2026-11-28
 anchor: Hire a bookkeeper with Staff Financial Group
 ---
 

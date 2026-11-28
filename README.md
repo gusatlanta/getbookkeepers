@@ -5,7 +5,7 @@ Static lead site for [getbookkeepers.com](https://www.getbookkeepers.com), a Sta
 ## Layout
 
 - `pages/**/*.md`: one file per page. Front matter sets the title, description, h1, lede, path, image, and related links. A `## Frequently asked questions` section with `### Question` headings becomes FAQ markup and FAQPage schema.
-- `static/`: CSS, SVG art, and binary images stored as `.b64` (decoded at build time).
+- `static/`: CSS, SVG art, and binary images and the homepage promo video stored as `.b64` (decoded at build time). The homepage plays `/media/getbookkeepers-promo.mp4` in the hero band.
 - `build.py`: renders `dist/` with canonical URLs, OG/Twitter tags, JSON-LD (Organization/ProfessionalService, WebPage, BreadcrumbList, Service, FAQPage), `robots.txt`, `sitemap.xml`, `llms.txt`, and `404.html`. It fails if the copy breaks a rule (dashes, "permanent", "project", "free", and so on).
 - `scripts/make_art.py`: regenerates the logo, favicons, page illustrations, and per-page OG images (needs Pillow). Run it after adding a page.
 - `scripts/check.py`: link crawl, one H1 per page, unique titles and descriptions, JSON-LD parsing, canonicals, orphan pages, internal-link rules by page kind (cities link to their area, nearby cities, services, and the Atlanta hub), description length, the job seeker CTA, and the pricing guard. Add `--external` to check outside links and the live 100X profile feed.

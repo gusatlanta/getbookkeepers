@@ -312,7 +312,33 @@ def hero(page: dict) -> str:
         </div>
         <figure class="hero-art"><img src="/images/{page['image']}" alt="{html.escape(page.get('image_alt') or page['h1'])}" width="800" height="520"></figure>
       </div>
+      {promo_video_html(page)}
     </section>"""
+
+
+VIDEO_NAME = "Atlanta Bookkeeper Staffing | Year-End Help, Top Grading, Succession Planning | GetBookkeepers.com"
+VIDEO_DESC = (
+    "Hire a bookkeeper in Greater Atlanta for year-end help, top grading, or succession planning. "
+    "GetBookkeepers, a Staff Financial Group service, places bookkeepers through Temp, Contract, "
+    "Temp-to-Hire, Direct Hire, or Payrolling. Get started at getbookkeepers.com."
+)
+VIDEO_MP4 = "/media/getbookkeepers-promo.mp4"
+VIDEO_POSTER = "/media/getbookkeepers-promo-poster.jpg"
+
+
+def promo_video_html(page: dict) -> str:
+    """Homepage promo, placed in the hero band. Controls only, no autoplay."""
+    if page["path"] != "/":
+        return ""
+    return (
+        '      <div class="wrap promo-video">\n'
+        f'        <video class="promo-video-player" controls playsinline preload="metadata" poster="{VIDEO_POSTER}" width="1280" height="720">\n'
+        f'          <source src="{VIDEO_MP4}" type="video/mp4">\n'
+        f'          Your browser does not play this video. You can <a href="{VIDEO_MP4}">download it</a>.\n'
+        "        </video>\n"
+        "      </div>"
+    )
+
 
 
 TICKER_QUERIES = "bookkeeper|full charge bookkeeper|accounts payable|accounts receivable|payroll specialist|staff accountant|accountant|billing specialist"
@@ -451,6 +477,16 @@ def schema_for(page: dict, pages: list[dict]) -> list[dict]:
     if page["path"] == "/":
         graph.append({"@type": "WebSite", "@id": f"{SITE_URL}/#website", "url": f"{SITE_URL}/", "name": SITE_NAME,
                       "publisher": {"@id": f"{SITE_URL}/#org"}, "inLanguage": "en-US"})
+        graph.append({
+            "@type": "VideoObject",
+            "@id": f"{SITE_URL}/#promo-video",
+            "name": VIDEO_NAME,
+            "description": VIDEO_DESC,
+            "thumbnailUrl": SITE_URL + VIDEO_POSTER,
+            "contentUrl": SITE_URL + VIDEO_MP4,
+            "uploadDate": "2026-11-28",
+            "duration": "PT29S",
+        })
     else:
         web["breadcrumb"] = {"@id": f"{url}#breadcrumb"}
         graph.append({"@type": "BreadcrumbList", "@id": f"{url}#breadcrumb", "itemListElement": [
