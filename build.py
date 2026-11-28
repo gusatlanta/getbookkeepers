@@ -280,6 +280,8 @@ def crumb_trail(page: dict) -> list[tuple[str, str]]:
         trail.append((ATLANTA, "Atlanta"))
         if page.get("area") and page["area"] != ATLANTA:
             trail.append((page["area"], page["area_crumb"]))
+    elif page["kind"] == "salary" and p != SALARY:
+        trail.append((SALARY, "Bookkeeper salary data"))
     if p != "/":
         trail.append((p, page["crumb"]))
     return trail
@@ -393,8 +395,13 @@ def link_groups(page: dict, pages: list[dict]) -> list[tuple[str, list[str], boo
                 ("Other industry guides", others(inds), False), ("Hire a bookkeeper near you in metro Atlanta", cities, False),
                 ("More", [IND_HUB, ATLANTA, SALARY, FAQ], False)]
     if kind == "salary":
-        return [("Hire for these roles", roles, True), ("Ways to hire a bookkeeper", services, True),
-                ("More", [ATLANTA, IND_HUB, FAQ], False)]
+        salary_pages = [p["path"] for p in of_kind(pages, "salary") if p["path"] != me]
+        more = [ATLANTA, IND_HUB, FAQ] if me == SALARY else [SALARY, ATLANTA, IND_HUB, FAQ]
+        groups = [("Hire for these roles", roles, True), ("Ways to hire a bookkeeper", services, True)]
+        if salary_pages:
+            groups.append(("Pay in nearby markets" if me == SALARY else "More salary data", salary_pages, False))
+        groups.append(("More", more, False))
+        return groups
     if kind == "faq":
         return [("Ways to hire a bookkeeper", services, True), ("Bookkeeper role guides", roles, True),
                 ("Industry guides", inds, False), ("More", [ROLES_HUB, ATLANTA, SALARY], False)]
@@ -423,6 +430,11 @@ def aside_html(page: dict) -> str:
     if page.get("cta_url"):
         return f"""<aside class="side"><div class="side-card"><h2>Find your next job</h2>
 <p>{html.escape(page.get('cta_note', ''))}</p>{cta_button(page['cta_label'], page['cta_url'])}</div></aside>"""
+    if page["kind"] == "salary":
+        # Do not add the unconfirmed 48 to 72 hour shortlist claim on salary pages.
+        return f"""<aside class="side"><div class="side-card"><p class="side-eyebrow">For hiring managers</p><h2>Start a bookkeeper search</h2>
+<ul><li>A screening questionnaire built with you</li><li>Temp, Contract, Temp-to-Hire, Direct Hire, or Payrolling</li><li>Candidates are invited to record a video intro</li></ul>
+{cta_button()}<p class="side-phone">Prefer to talk? <a href="tel:+14042500790">{PHONES[0]}</a></p></div></aside>"""
     return f"""<aside class="side"><div class="side-card"><p class="side-eyebrow">For hiring managers</p><h2>Start a bookkeeper search</h2>
 <ul><li>Blinded shortlist in 48 to 72 hours</li><li>A screening questionnaire built with you</li><li>Temp, Contract, Temp-to-Hire, Direct Hire, or Payrolling</li></ul>
 {cta_button()}<p class="side-phone">Prefer to talk? <a href="tel:+14042500790">{PHONES[0]}</a></p></div></aside>"""
@@ -431,6 +443,13 @@ def aside_html(page: dict) -> str:
 def cta_band(page: dict) -> str:
     if page.get("cta_url"):
         return ""
+    if page["kind"] == "salary":
+        return f"""    <section class="cta-band">
+      <div class="wrap cta-inner">
+        <div><p class="eyebrow eyebrow-dark"><span class="dot"></span>Ready to hire?</p><h2>Tell us about your bookkeeping job</h2><p>Send it through the Get Started form. Staff Financial Group follows up and builds a screening questionnaire with you.</p></div>
+        {cta_button(extra=' btn-lg btn-light')}
+      </div>
+    </section>"""
     return f"""    <section class="cta-band">
       <div class="wrap cta-inner">
         <div><p class="eyebrow eyebrow-dark"><span class="dot"></span>Ready to hire?</p><h2>Tell us about your bookkeeping job</h2><p>Send it through the Get Started form. Staff Financial Group follows up, builds a screening questionnaire with you, and sends a blinded shortlist in 48 to 72 hours.</p></div>
@@ -482,6 +501,31 @@ def schema_for(page: dict, pages: list[dict]) -> list[dict]:
     if page["faqs"]:
         graph.append({"@type": "FAQPage", "@id": f"{url}#faq", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in page["faqs"]]})
+    if page["path"] == SALARY:
+        graph.append({
+            "@type": "Dataset", "@id": f"{url}#dataset", "name": "GetBookkeepers 2026 candidate pay asks",
+            "description": "Desired base salary from candidate questionnaires, newest form per person. "
+                           "Figures are all locations, not metro Atlanta. Groups with fewer than 10 answers are omitted.",
+            "creator": {"@id": f"{SITE_URL}/#org"}, "url": url,
+            "temporalCoverage": "2026-01-08/2026-11-25",
+            "spatialCoverage": {"@type": "AdministrativeArea", "name": "United States"},
+            "variableMeasured": "Desired base salary",
+        })
+        # Occupation salary markup only for rows with 10 or more questionnaire answers.
+        for name, med, p25, p75 in (
+            ("Bookkeeper", 70000, 65000, 75000),
+            ("Office manager with QuickBooks", 71000, 65000, 72000),
+        ):
+            graph.append({
+                "@type": "Occupation", "name": name,
+                "occupationLocation": {"@type": "AdministrativeArea", "name": "United States"},
+                "estimatedSalary": {
+                    "@type": "MonetaryAmountDistribution",
+                    "name": "Desired base salary, all locations, 2026 candidate questionnaires",
+                    "currency": "USD", "duration": "P1Y",
+                    "median": med, "percentile25": p25, "percentile75": p75,
+                },
+            })
     return graph
 
 
