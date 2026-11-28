@@ -82,6 +82,7 @@ h1, h2, h3 { font-family: var(--font-head); color: var(--ink); line-height: 1.2;
 
 /* candidate profile carousel (like Candidate Spotlights on stafffinancial.com) */
 .profiles { background: var(--off); border-bottom: 1px solid var(--line); padding: 2rem 0 1.4rem; }
+.profiles[data-focus="bookkeepers"] { background: #fff; }
 .profiles-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; }
 .profiles-head h2 { font-size: 1.35rem; margin: 0 0 .25rem; }
 .profiles-head p { margin: 0; color: var(--muted); font-size: .93rem; max-width: 46rem; }
@@ -98,6 +99,10 @@ h1, h2, h3 { font-family: var(--font-head); color: var(--ink); line-height: 1.2;
 .chip { font-size: .72rem; background: var(--light); color: var(--navy-mid); border-radius: 999px; padding: .18rem .55rem; }
 .profile-cta { margin-top: auto; padding-top: .5rem; font-size: .86rem; font-weight: 600; color: var(--blue); }
 .profiles-foot { margin: 0; font-size: .9rem; }
+.profiles-more { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; background: #fff; margin: 0; padding: .15rem max(1.25rem, calc((100vw - var(--wrap)) / 2 + 1.25rem)) .85rem; }
+.profiles-count { margin: 0; color: var(--ink); font-size: .95rem; }
+.show-more { background: #1f7a45; color: #fff; border: 0; border-radius: 8px; padding: .65rem 1.15rem; font: inherit; font-weight: 600; cursor: pointer; }
+.show-more:hover { background: #186339; }
 
 /* content */
 .content-grid { padding: 3rem 1.25rem 1rem; display: grid; grid-template-columns: minmax(0, 1fr) 19.5rem; gap: 3rem; align-items: start; }
@@ -201,6 +206,7 @@ h1, h2, h3 { font-family: var(--font-head); color: var(--ink); line-height: 1.2;
 .ticker-label { flex-shrink: 0; display: flex; align-items: center; gap: .5rem; padding: .7rem 1.1rem; background: var(--navy-mid); font-weight: 700; letter-spacing: .04em; white-space: nowrap; }
 .ticker-label a { color: #fff; text-decoration: none; }
 .ticker-label a:hover { color: #9fdcef; }
+.ticker-count { font-weight: 600; letter-spacing: 0; color: #fff; }
 .ticker-window { flex: 1; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
 .ticker-rail { display: flex; width: max-content; animation: ticker var(--ticker-time, 80s) linear infinite; }
 .ticker:hover .ticker-rail, .ticker:focus-within .ticker-rail { animation-play-state: paused; }
@@ -215,7 +221,7 @@ h1, h2, h3 { font-family: var(--font-head); color: var(--ink); line-height: 1.2;
   .ticker-window { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
   .ticker-set[aria-hidden="true"] { display: none; }
 }
-@media (max-width: 640px) { .ticker-label span { display: none; } .ticker-label { padding: .7rem .8rem; } }
+@media (max-width: 640px) { .ticker-label span { display: none; } .ticker-label .ticker-count { display: inline; } .ticker-label { padding: .7rem .8rem; } }
 
 /* city pages: wider footer and two-column menus for long lists */
 .footer-grid { grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr 1fr; gap: 1.6rem; }

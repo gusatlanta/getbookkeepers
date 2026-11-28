@@ -49,6 +49,35 @@
       (chips.length ? '<span class="chips">' + chips.map(function (s) { return '<span class="chip">' + esc(s) + '</span>'; }).join('') + '</span>' : '') +
       '<span class="profile-cta">View blinded resume &rarr;</span></a>';
   }
+  var FIRST = 18;
+  function candidateWord(n) { return n === 1 ? 'candidate' : 'candidates'; }
+  function mountMore(all, first) {
+    var bar = document.createElement('div');
+    bar.className = 'profiles-more';
+    var count = document.createElement('p');
+    count.className = 'profiles-count';
+    count.setAttribute('aria-live', 'polite');
+    function write(visible) {
+      count.textContent = visible < all.length
+        ? 'Showing ' + visible + ' of ' + all.length + ' ' + candidateWord(all.length)
+        : all.length + ' ' + candidateWord(all.length);
+    }
+    write(first);
+    bar.appendChild(count);
+    if (all.length > first) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'show-more';
+      btn.textContent = 'Show more';
+      btn.addEventListener('click', function () {
+        track.innerHTML = all.map(card).join('');
+        write(all.length);
+        btn.remove();
+      });
+      bar.appendChild(btn);
+    }
+    track.insertAdjacentElement('afterend', bar);
+  }
   function one(q, page) {
     var p = new URLSearchParams({ q: q, keywords: q, page: page, metro: 'atlanta', af: '1' });
     return fetch(API + '?' + p.toString()).then(function (r) { return r.ok ? r.json() : { results: [] }; })
@@ -56,22 +85,13 @@
       .catch(function () { return { results: [] }; });
   }
   function get(q) {
-    if (!focused()) return one(q, 1).then(function (j) { return (j.results || []).filter(usable); });
-    var acc = [];
-    function next(page) {
-      return one(q, page).then(function (j) {
-        acc = acc.concat((j.results || []).filter(usable));
-        var pages = Number(j.pages) || 1;
-        if (page >= pages || page >= 6 || acc.length >= 40) return acc;
-        return next(page + 1);
-      });
-    }
-    return next(1);
+    if (focused() && window.gbFocus) return window.gbFocus.fetchAll(q).then(function (rows) { return (rows || []).filter(usable); });
+    return one(q, 1).then(function (j) { return (j.results || []).filter(usable); });
   }
   var warming = false, tries = 0;
   function load() {
   tries++;
-  var cap = focused() ? 40 : MAX;
+  var cap = focused() ? 100000 : MAX;
   Promise.all(queries.map(get)).then(function (lists) {
     var seen = {}, out = [], i = 0, more = true;
     while (out.length < cap && more) {           /* round-robin across role queries */
@@ -85,13 +105,16 @@
     var ready = focused() && window.gbFocus ? window.gbFocus.keep(out) : Promise.resolve(out);
     ready.then(function (kept) {
     if (section.dataset.gbReady) return;
-    var shown = (kept || []).slice(0, MAX);
+    if (focused() && window.gbFocus && window.gbFocus.wasWarming()) warming = true;
+    var shown = focused() ? (kept || []) : (kept || []).slice(0, MAX);
     if (shown.length < 3) {               /* the feed answers "warming" while its cache fills; try again shortly */
       if (warming && tries < 4) { warming = false; setTimeout(load, 5000); }
       return;
     }
     section.dataset.gbReady = '1';
-    track.innerHTML = shown.map(card).join('');
+    var first = focused() ? Math.min(shown.length, FIRST) : shown.length;
+    track.innerHTML = shown.slice(0, first).map(card).join('');
+    if (focused()) mountMore(shown, first);
     section.hidden = false;
     var step = function () { return Math.max(260, track.clientWidth * 0.8); };
     section.querySelectorAll('.pbtn').forEach(function (b) {

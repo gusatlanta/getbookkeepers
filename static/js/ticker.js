@@ -47,22 +47,13 @@
       .catch(function () { return { results: [] }; });
   }
   function get(q) {
-    if (!focused()) return one(q, 1).then(function (j) { return (j.results || []).filter(usable); });
-    var acc = [];
-    function next(page) {
-      return one(q, page).then(function (j) {
-        acc = acc.concat((j.results || []).filter(usable));
-        var pages = Number(j.pages) || 1;
-        if (page >= pages || page >= 6 || acc.length >= 40) return acc;
-        return next(page + 1);
-      });
-    }
-    return next(1);
+    if (focused() && window.gbFocus) return window.gbFocus.fetchAll(q).then(function (rows) { return (rows || []).filter(usable); });
+    return one(q, 1).then(function (j) { return (j.results || []).filter(usable); });
   }
   var warming = false, tries = 0;
   function load() {
   tries++;
-  var cap = focused() ? 40 : MAX;
+  var cap = focused() ? 100000 : MAX;
   Promise.all(queries.map(get)).then(function (lists) {
     var seen = {}, out = [], i = 0, more = true;
     while (out.length < cap && more) {
@@ -76,12 +67,23 @@
     var ready = focused() && window.gbFocus ? window.gbFocus.keep(out) : Promise.resolve(out);
     ready.then(function (kept) {
     if (strip.dataset.gbReady) return;
-    var shown = (kept || []).slice(0, MAX);
+    if (focused() && window.gbFocus && window.gbFocus.wasWarming()) warming = true;
+    var shown = focused() ? (kept || []) : (kept || []).slice(0, MAX);
     if (shown.length < 3) {               /* the feed answers "warming" while its cache fills; try again shortly */
       if (warming && tries < 4) { warming = false; setTimeout(load, 5000); }
       return;
     }
     strip.dataset.gbReady = '1';
+    if (focused()) {
+      var label = strip.querySelector('.ticker-label');
+      var count = label.querySelector('.ticker-count');
+      if (!count) {
+        count = document.createElement('span');
+        count.className = 'ticker-count';
+        label.appendChild(count);
+      }
+      count.textContent = shown.length + ' ' + (shown.length === 1 ? 'candidate' : 'candidates');
+    }
     var once = shown.map(function (c) { return item(c, false); }).join('');
     var copy = shown.map(function (c) { return item(c, true); }).join('');
     rail.innerHTML = '<div class="ticker-set">' + once + '</div><div class="ticker-set" aria-hidden="true">' + copy + '</div>';

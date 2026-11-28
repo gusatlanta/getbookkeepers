@@ -10,8 +10,11 @@
   var BOOK = /bookkeep/i;
   var OFFICE = /\boffice\s+managers?\b/i;
   var ASSIST = /\b(?:executive|exec\.?|administrative|admin\.?)\s+assistants?\b/i;
-  var TEXT_FIELDS = ['summary', 'resume', 'resume_text', 'text', 'about', 'description', 'headline', 'software', 'software_tools', 'experience', 'work_history'];
+   var TEXT_FIELDS = ['summary', 'resume', 'resume_text', 'text', 'about', 'description', 'headline', 'software', 'software_tools', 'experience', 'work_history'];
   var pending = {};
+  var pageCache = {};
+  var listCache = {};
+  var warming = false;
 
   function titleOf(c) {
     return String((c && c.title) || '').replace(/^[^A-Za-z0-9]+/, '').replace(/\s+/g, ' ').trim();
@@ -48,21 +51,59 @@
 
   function quickbooks(c) { return QB.test(haystack(c)); }
 
+  /* Home list uses metro=atlanta and does not send af, so the full metro feed is searched.
+     Page responses are shared by the ticker and the cards. A warming empty page is not cached. */
+  function fetchPage(q, page, keywords) {
+    var params = new URLSearchParams({
+      q: q,
+      keywords: keywords == null ? q : keywords,
+      page: String(page),
+      metro: 'atlanta'
+    });
+    var key = params.toString();
+    if (!pageCache[key]) {
+      pageCache[key] = fetch(API + '?' + key).then(function (r) { return r.ok ? r.json() : { results: [] }; })
+        .then(function (j) {
+          if (j.warming && !(j.results && j.results.length)) delete pageCache[key];
+          if (j.warming) warming = true;
+          return j;
+        })
+        .catch(function () { delete pageCache[key]; return { results: [] }; });
+    }
+    return pageCache[key];
+  }
+
+  function fetchAll(q) {
+    if (!listCache[q]) {
+      var acc = [];
+      function next(page) {
+        return fetchPage(q, page).then(function (j) {
+          acc = acc.concat(j.results || []);
+          var pages = Number(j.pages) || page;
+          if (page >= pages) return acc.slice();
+          return next(page + 1);
+        });
+      }
+      listCache[q] = next(1).then(function (rows) {
+        if (!rows.length && warming) delete listCache[q];
+        return rows;
+      });
+    }
+    return listCache[q];
+  }
+
   function searchQuickbooksIds(title) {
     var key = title.toLowerCase();
     if (!pending[key]) {
       pending[key] = new Promise(function (resolve) {
         var ids = {};
         function page(n) {
-          var p = new URLSearchParams({ q: title, keywords: 'quickbooks', page: n, metro: 'atlanta', af: '1' });
-          fetch(API + '?' + p.toString()).then(function (r) { return r.ok ? r.json() : { results: [] }; })
-            .then(function (j) {
-              (j.results || []).forEach(function (row) { if (row && row.id != null) ids[row.id] = 1; });
-              var pages = Number(j.pages) || 1;
-              if (n >= pages || n >= 8) resolve(ids);
-              else page(n + 1);
-            })
-            .catch(function () { resolve(ids); });
+          fetchPage(title, n, 'quickbooks').then(function (j) {
+            (j.results || []).forEach(function (row) { if (row && row.id != null) ids[row.id] = 1; });
+            var pages = Number(j.pages) || n;
+            if (n >= pages) resolve(ids);
+            else page(n + 1);
+          }).catch(function () { resolve(ids); });
         }
         page(1);
       });
@@ -97,5 +138,12 @@
     });
   }
 
-  window.gbFocus = { passesTitle: passesTitle, quickbooks: quickbooks, keep: keep, titleOf: titleOf };
+  window.gbFocus = {
+    passesTitle: passesTitle,
+    quickbooks: quickbooks,
+    keep: keep,
+    titleOf: titleOf,
+    fetchAll: fetchAll,
+    wasWarming: function () { return warming; }
+  };
 })();
