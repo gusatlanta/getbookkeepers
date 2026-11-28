@@ -342,7 +342,7 @@ def profiles_html(page: dict) -> str:
     home = page["kind"] == "home"
     queries = HOME_FOCUS_QUERIES if home else page.get("profiles", DEFAULT_PROFILE_QUERIES)
     focus = ' data-focus="bookkeepers"' if home else ""
-    heading = page.get("profiles_heading", "Bookkeeping and accounting candidates in our database")
+    heading = page.get("profiles_heading", "Bookkeeping candidates ready to interview")
     return f"""    <section class="profiles" data-queries="{html.escape(queries, quote=True)}"{focus} aria-labelledby="profiles-h" hidden>
       <div class="wrap profiles-head">
         <div><h2 id="profiles-h">{html.escape(heading)}</h2>
