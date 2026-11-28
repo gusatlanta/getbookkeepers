@@ -45,3 +45,13 @@ Staff Financial Group builds a screening questionnaire with you for every job, a
 ## Not sure which role you need?
 
 Start with [which bookkeeping role to hire](/roles/), then come back to the industry guide for your business.
+
+## Frequently asked questions
+
+### Which industries do you cover?
+
+GetBookkeepers has hiring guides for 16 industries, including accounting and CPA firms, construction, manufacturing, distribution and logistics, technology and SaaS, private equity, real estate, professional services, nonprofit and education, government and public sector, financial services, retail and consumer, energy and utilities, healthcare, legal, and small business. These guides follow the sectors Staff Financial Group lists on stafffinancial.com.
+
+### Do you only place bookkeepers in Atlanta?
+
+Staff Financial Group is based in metro Atlanta and mostly serves companies across Atlanta and the Southeast. It also handles remote searches nationwide. See the [metro Atlanta guide](/atlanta/) for every area and city.

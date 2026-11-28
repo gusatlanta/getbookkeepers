@@ -47,3 +47,13 @@ Small companies often start with one full-charge bookkeeper and an outside CPA. 
 ## Not sure? Use "Not sure yet"
 
 The Get Started form has a "Not sure yet" option for hire type. A recruiter will look at the work with you and recommend the role and the hire type that fit.
+
+## Frequently asked questions
+
+### Which bookkeeping roles can I hire through GetBookkeepers?
+
+GetBookkeepers has guides for accounts payable and accounts receivable clerks, full-charge bookkeepers, payroll specialists, and staff accountants. Staff Financial Group also recruits accounting and finance jobs from staff accountant to CFO.
+
+### How do I hire one of these roles?
+
+Use the Get Started form. Staff Financial Group fills bookkeeping jobs through Temp, Contract, Temp-to-Hire, Direct Hire, or Payrolling. If you are not sure which role or hire type fits, pick "Not sure yet" on the form.

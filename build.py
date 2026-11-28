@@ -30,6 +30,8 @@ PHONES = ("404-250-0790", "678-777-5627")
 JOBS_URL = "https://100xjobs.com/"
 # Google Analytics 4 measurement ID for getbookkeepers.com. Empty until a property exists.
 GA_ID = ""
+# IndexNow key (file is written to dist/{key}.txt). Do not ping until approved.
+INDEXNOW_KEY = "19W5LEbeIp8jskQtJoIpeGXbvYzgQGLe"
 FAQ_HEADING = "## Frequently asked questions"
 MAX_DESC = 150
 KINDS = {"home", "service", "hub", "role", "local", "area", "city", "industry", "salary", "faq", "page"}
@@ -47,7 +49,7 @@ BANNED = [
 ]
 
 ORG = {
-    "@type": ["Organization", "ProfessionalService"],
+    "@type": ["Organization", "ProfessionalService", "EmploymentAgency"],
     "@id": f"{SITE_URL}/#org",
     "name": "Staff Financial Group",
     "alternateName": SITE_NAME,
@@ -58,8 +60,25 @@ ORG = {
     "telephone": "+1-404-250-0790",
     "foundingDate": "2005",
     "address": {"@type": "PostalAddress", "addressLocality": "Atlanta", "addressRegion": "GA", "addressCountry": "US"},
-    "areaServed": [{"@type": "City", "name": "Atlanta"}, {"@type": "AdministrativeArea", "name": "Southeast United States"},
-                   {"@type": "Country", "name": "United States"}],
+    "areaServed": [
+        {"@type": "AdministrativeArea", "name": "Greater Atlanta",
+         "containedInPlace": {"@type": "State", "name": "Georgia"}},
+        {"@type": "City", "name": "Atlanta", "containedInPlace": {"@type": "State", "name": "Georgia"}},
+        {"@type": "Place", "name": "Alpharetta, GA"},
+        {"@type": "Place", "name": "Roswell, GA"},
+        {"@type": "Place", "name": "Johns Creek, GA"},
+        {"@type": "Place", "name": "Cumming, GA"},
+        {"@type": "Place", "name": "Norcross, GA"},
+        {"@type": "Place", "name": "Duluth, GA"},
+        {"@type": "Place", "name": "Marietta, GA"},
+        {"@type": "Place", "name": "Sandy Springs, GA"},
+        {"@type": "Place", "name": "Buckhead, Atlanta"},
+        {"@type": "Place", "name": "Midtown, Atlanta"},
+        {"@type": "Place", "name": "Cumberland, Atlanta"},
+        {"@type": "Place", "name": "Athens, GA"},
+        {"@type": "AdministrativeArea", "name": "Southeast United States"},
+        {"@type": "Country", "name": "United States"},
+    ],
     "parentOrganization": {"@type": "Organization", "name": "NorthPoint Search Group", "url": "https://www.northpointsearchgroup.com/"},
     "sameAs": [SF_URL],
 }
@@ -227,6 +246,8 @@ def page_shell(page: dict, content: str, schema: list[dict], pages: list[dict], 
   <meta name="twitter:title" content="{t}">
   <meta name="twitter:description" content="{d}">
   <meta name="twitter:image" content="{og_img}">
+  <meta name="geo.region" content="US-GA">
+  <meta name="geo.placename" content="{html.escape(page.get("city") or "Atlanta")}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap">
@@ -543,7 +564,69 @@ def llms_txt(pages: list[dict]) -> str:
     for p in sorted(pages, key=lambda p: p["path"]):
         if p["path"] not in listed:
             lines.append(f"- [{p['h1']}]({SITE_URL}{p['path']}): {p['description']}")
+    lines += ["", f"See also the longer reference file: {SITE_URL}/llms-full.txt"]
     return "\n".join(lines) + "\n"
+
+
+def llms_full_txt(pages: list[dict]) -> str:
+    """Longer machine-readable summary: key facts plus every page FAQ, using only existing copy."""
+    lines = [llms_txt(pages).rstrip(), "", "## Frequently asked questions by page"]
+    for p in sorted(pages, key=lambda x: x["path"]):
+        if not p["faqs"]:
+            continue
+        lines += ["", f"### {p['h1']}", f"{SITE_URL}{p['path']}"]
+        for q, a in p["faqs"]:
+            lines += ["", f"**{q}**", plain(a)]
+    return "\n".join(lines) + "\n"
+
+
+def robots_txt() -> str:
+    # Official robots.txt tokens from each operator's docs. GrokBot and
+    # xAI-SearchBot are widely reported names; xAI has not published official
+    # crawler documentation as of 2026-11-28. Google-Extended and
+    # Applebot-Extended are control tokens (allowing them opts into training use).
+    agents = [
+        "GPTBot", "OAI-SearchBot", "ChatGPT-User",
+        "ClaudeBot", "Claude-SearchBot", "Claude-User", "anthropic-ai",
+        "PerplexityBot", "Perplexity-User",
+        "Googlebot", "Google-Extended",
+        "bingbot", "Applebot", "Applebot-Extended",
+        "DuckDuckBot", "Slurp", "CCBot",
+        "GrokBot", "xAI-SearchBot",
+    ]
+    blocks = [
+        "User-agent: *",
+        "Allow: /",
+        "",
+        f"Sitemap: {SITE_URL}/sitemap.xml",
+        "",
+    ]
+    for agent in agents:
+        blocks += [f"User-agent: {agent}", "Allow: /", ""]
+    return "\n".join(blocks)
+
+
+def indexnow_note() -> str:
+    key = INDEXNOW_KEY
+    file_url = f"{SITE_URL}/{key}.txt"
+    return (
+        f"# IndexNow for getbookkeepers.com\n\n"
+        f"An IndexNow key file is at the site root:\n\n"
+        f"- Key: `{key}`\n"
+        f"- File: `{file_url}`\n"
+        f"- The file contains only the key (UTF-8, no HTML).\n\n"
+        f"Do not ping until approved. After the key file is live, you can notify "
+        f"Bing, Yandex, and other IndexNow partners (Yahoo Search uses Bing's index, "
+        f"so a Bing ping covers Yahoo).\n\n"
+        f"Ping one URL (GET):\n\n"
+        f"```\n"
+        f"https://www.bing.com/indexnow?url={SITE_URL}/&key={key}\n"
+        f"https://yandex.com/indexnow?url={SITE_URL}/&key={key}\n"
+        f"https://api.indexnow.org/indexnow?url={SITE_URL}/&key={key}\n"
+        f"```\n\n"
+        f"Or POST JSON to https://api.indexnow.org/indexnow with host "
+        f"www.getbookkeepers.com, this key, keyLocation {file_url}, and a urlList.\n"
+    )
 
 
 def build() -> int:
@@ -572,8 +655,11 @@ def build() -> int:
     write(DIST_DIR / "404.html", page_shell(
         nf, '<section class="hero"><div class="wrap"><h1>Page not found</h1><p class="lede">Try the <a href="/">home page</a> or the <a href="/faq/">FAQ</a>.</p></div></section>',
         [ORG], pages).replace('content="index, follow"', 'content="noindex"').replace(f'  <link rel="canonical" href="{SITE_URL}/404/">\n', ""))
-    write(DIST_DIR / "robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
+    write(DIST_DIR / "robots.txt", robots_txt())
     write(DIST_DIR / "llms.txt", llms_txt(pages))
+    write(DIST_DIR / "llms-full.txt", llms_full_txt(pages))
+    write(DIST_DIR / f"{INDEXNOW_KEY}.txt", INDEXNOW_KEY + "\n")
+    write(DIST_DIR / "INDEXNOW.md", indexnow_note())
     urls = "\n".join(f"  <url><loc>{SITE_URL}{p['path']}</loc><lastmod>{p['date'].isoformat()}</lastmod></url>"
                      for p in sorted(pages, key=lambda p: (p["path"] != "/", p["path"])))
     write(DIST_DIR / "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
