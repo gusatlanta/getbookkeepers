@@ -296,8 +296,12 @@ def h1_html(page: dict) -> str:
 
 
 def hero(page: dict) -> str:
-    cta_url = page.get("cta_url", GET_STARTED_URL)
-    cta_label = page.get("cta_label", "Get Started")
+    if page["kind"] == "salary" and not page.get("cta_url"):
+        cta_url = "#salary-guide-form"
+        cta_label = page.get("cta_label", "Download the 2026 pay guide")
+    else:
+        cta_url = page.get("cta_url", GET_STARTED_URL)
+        cta_label = page.get("cta_label", "Get Started")
     crumbs = ""
     if page["path"] != "/":
         crumbs = '<nav class="crumbs" aria-label="Breadcrumb">' + " / ".join(
@@ -432,9 +436,9 @@ def aside_html(page: dict) -> str:
 <p>{html.escape(page.get('cta_note', ''))}</p>{cta_button(page['cta_label'], page['cta_url'])}</div></aside>"""
     if page["kind"] == "salary":
         # Do not add the unconfirmed 48 to 72 hour shortlist claim on salary pages.
-        return f"""<aside class="side"><div class="side-card"><p class="side-eyebrow">For hiring managers</p><h2>Start a bookkeeper search</h2>
-<ul><li>A screening questionnaire built with you</li><li>Temp, Contract, Temp-to-Hire, Direct Hire, or Payrolling</li><li>Candidates are invited to record a video intro</li></ul>
-{cta_button()}<p class="side-phone">Prefer to talk? <a href="tel:+14042500790">{PHONES[0]}</a></p></div></aside>"""
+        return f"""<aside class="side"><div class="side-card"><p class="side-eyebrow">2026 Salary Guide</p><h2>Download the pay tables</h2>
+<p>The guide collects the tables on this page and what moves pay. Fill in the short form to get the PDF.</p>
+{cta_button("Download the 2026 pay guide", "#salary-guide-form")}<p class="side-phone">Prefer to talk? <a href="tel:+14042500790">{PHONES[0]}</a></p></div></aside>"""
     return f"""<aside class="side"><div class="side-card"><p class="side-eyebrow">For hiring managers</p><h2>Start a bookkeeper search</h2>
 <ul><li>Blinded shortlist in 48 to 72 hours</li><li>A screening questionnaire built with you</li><li>Temp, Contract, Temp-to-Hire, Direct Hire, or Payrolling</li></ul>
 {cta_button()}<p class="side-phone">Prefer to talk? <a href="tel:+14042500790">{PHONES[0]}</a></p></div></aside>"""
@@ -446,8 +450,8 @@ def cta_band(page: dict) -> str:
     if page["kind"] == "salary":
         return f"""    <section class="cta-band">
       <div class="wrap cta-inner">
-        <div><p class="eyebrow eyebrow-dark"><span class="dot"></span>Ready to hire?</p><h2>Tell us about your bookkeeping job</h2><p>Send it through the Get Started form. Staff Financial Group follows up and builds a screening questionnaire with you.</p></div>
-        {cta_button(extra=' btn-lg btn-light')}
+        <div><p class="eyebrow eyebrow-dark"><span class="dot"></span>2026 Salary Guide</p><h2>Download the 2026 pay guide</h2><p>Fill in the short form on this page and we will send the PDF.</p></div>
+        {cta_button("Download the 2026 pay guide", "#salary-guide-form", extra=' btn-lg btn-light')}
       </div>
     </section>"""
     return f"""    <section class="cta-band">
@@ -505,7 +509,7 @@ def schema_for(page: dict, pages: list[dict]) -> list[dict]:
         graph.append({
             "@type": "Dataset", "@id": f"{url}#dataset", "name": "GetBookkeepers 2026 candidate pay asks",
             "description": "Desired base salary from candidate questionnaires, newest form per person. "
-                           "Figures are all locations, not metro Atlanta. Groups with fewer than 10 answers are omitted.",
+                           "Figures are all locations, not metro Atlanta. Groups with fewer than 10 answers are marked too few to publish.",
             "creator": {"@id": f"{SITE_URL}/#org"}, "url": url,
             "temporalCoverage": "2026-01-08/2026-11-25",
             "spatialCoverage": {"@type": "AdministrativeArea", "name": "United States"},

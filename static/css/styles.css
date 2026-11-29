@@ -224,3 +224,10 @@ h1, h2, h3 { font-family: var(--font-head); color: var(--ink); line-height: 1.2;
 @media (max-width: 1100px) { .nav-menu-wide { min-width: 24rem; } .footer-grid { grid-template-columns: 1fr 1fr 1fr; } }
 @media (max-width: 960px) { .has-menu:hover .nav-menu-wide, .has-menu:focus-within .nav-menu-wide { display: none; } }
 @media (max-width: 600px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+
+/* Salary guide download form */
+.salary-guide-form { max-width: 36rem; margin: 1.25rem 0 0; padding: 1.25rem 1.35rem; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+.salary-guide-form .form-todo { font-size: .92rem; }
+.salary-guide-form label { font-weight: 600; }
+.salary-guide-form input { width: 100%; max-width: 28rem; box-sizing: border-box; margin-top: .25rem; padding: .55rem .7rem; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
+.salary-guide-form button { border: 0; cursor: pointer; }

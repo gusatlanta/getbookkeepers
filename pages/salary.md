@@ -3,7 +3,7 @@ title: Atlanta Bookkeeper Salary Guide 2026 | GetBookkeepers
 description: What bookkeepers, office managers and executive assistants earn in metro Atlanta, from BLS May 2025 data. Download the 2026 salary guide.
 h1: Know What Atlanta Bookkeepers Earn
 h1_accent: Atlanta Bookkeepers
-lede: Metro Atlanta bookkeeping clerks earn a median of $51,170 a year, according to the U.S. Bureau of Labor Statistics (BLS). Office supervisors earn $69,990 and executive assistants $72,090. Use the tables to set a fair range for your job.
+lede: Metro Atlanta bookkeeping clerks earn a median of $51,170 a year, according to the U.S. Bureau of Labor Statistics (BLS). Office supervisors earn $69,990 and executive assistants $72,090. Use the table to set a fair range for your job, then download the 2026 guide.
 path: /bookkeeper-salary/
 kicker: 2026 Salary Guide
 crumb: Bookkeeper salary data
@@ -14,9 +14,12 @@ og: Atlanta Bookkeeper Salary Guide 2026
 date: 2026-11-28
 anchor: Bookkeeper salary data for 2026
 cta_note: Tell us about the job. We cover metro Atlanta from Cumming, GA.
+cta_label: Download the 2026 pay guide
 ---
 
-Metro Atlanta bookkeeping clerks earn a median of $51,170 a year, according to the U.S. Bureau of Labor Statistics (BLS). Office supervisors earn $69,990 and executive assistants $72,090. Use the table to set a fair range for your job.
+Metro Atlanta bookkeeping clerks earn a median of $51,170 a year, according to the U.S. Bureau of Labor Statistics (BLS). Office supervisors earn $69,990 and executive assistants $72,090. Use the table to set a fair range for your job, then download the 2026 guide.
+
+<p><a class="btn btn-cta btn-lg" href="#salary-guide-form">Download the 2026 Metro Atlanta Bookkeeper and Office Salary Guide</a></p>
 
 ## Metro Atlanta pay at a glance
 
@@ -33,25 +36,18 @@ Half of the people in each group earn less than the median and half earn more. B
 
 ## What candidates ask for
 
-Candidate pay asks are what people say they want. They are not offers. Method: desired base salary from candidate questionnaires, newest form per person, median and the middle half (25th to 75th percentile) rounded to $500. A row with fewer than 10 answers reads "too few to publish". Every row shows its dates.
+Candidate pay asks are what people say they want. They are not offers. Method: desired base salary from candidate questionnaires, newest form per person, median and the middle half (25th to 75th percentile) rounded to $500. A row with fewer than 10 answers reads "too few to publish". Every published row shows its dates and the number of answers behind it.
 
-Metro Atlanta candidate asks, by job (too few to publish yet):
+Metro Atlanta questionnaire cells, including every city, are too few to publish. The metro view on this page is the BLS May 2025 table above.
 
-| Job | Answers | Middle half | Median | Dates |
-|---|---|---|---|---|
-| Full-charge bookkeeper | too few to publish yet | too few to publish yet | too few to publish yet | too few to publish yet |
-| Bookkeeper | too few to publish yet | too few to publish yet | too few to publish yet | too few to publish yet |
-| Office manager with QuickBooks | too few to publish yet | too few to publish yet | too few to publish yet | too few to publish yet |
-| Executive or administrative assistant with QuickBooks | too few to publish yet | too few to publish yet | too few to publish yet | too few to publish yet |
-
-These published figures are from candidate questionnaires in all locations, not metro Atlanta. They are the closest 100X figures we can publish today.
+These figures cover candidates in all locations, not metro Atlanta:
 
 | Job | Answers | Middle half | Median | Dates |
 |---|---|---|---|---|
+| Full-charge bookkeeper | too few to publish |  |  |  |
 | Bookkeeper | 38 | $65,000 to $75,000 | $70,000 | Jan 8, 2026 to Nov 25, 2026 |
 | Office manager with QuickBooks | 10 | $65,000 to $72,000 | $71,000 | Jan 14, 2026 to Sep 22, 2026 |
-
-Full-charge bookkeeper and executive or administrative assistant with QuickBooks have too few answers, in all locations, to publish.
+| Executive or administrative assistant with QuickBooks | too few to publish |  |  |  |
 
 ## Who we are
 
@@ -59,11 +55,9 @@ We have been recruiting for Atlanta employers since 2005. Our office line reads 
 
 ## One metro figure, many cities
 
-The BLS figures describe the whole metro area, and BLS does not publish single cities. These areas are included in the metro figures, with no separate number: Alpharetta, Roswell, Johns Creek, Sandy Springs, Cumming, Duluth, Norcross, Marietta, the Buckhead area (ZIP 30305, 30326, 30327, 30342), Midtown (ZIP 30308, 30309, 30363) and Cumberland (ZIP 30339, 30080).
+The BLS figures describe the whole metro area, and BLS does not publish single cities. These areas are included in the metro BLS figures, with no separate pay number: [Alpharetta](/atlanta/alpharetta-ga/), [Roswell](/atlanta/roswell-ga/), [Johns Creek](/atlanta/johns-creek-ga/), [Sandy Springs](/atlanta/sandy-springs-ga/), [Cumming](/atlanta/cumming-ga/), [Duluth](/atlanta/duluth-ga/), [Norcross](/atlanta/norcross-ga/), [Marietta](/atlanta/marietta-ga/), the [Buckhead](/atlanta/buckhead-ga/) area (ZIP 30305, 30326, 30327, 30342), [Midtown](/atlanta/midtown-ga/) (ZIP 30308, 30309, 30363) and [Cumberland](/atlanta/cumberland-ga/) (ZIP 30339, 30080).
 
-A city gets its own pay page only when at least 10 candidates there gave a pay ask. None of those cities has enough asks yet, so there are no city pay pages for them.
-
-Athens is a separate market with its own BLS figures and is never counted in the metro figures. See [bookkeeper pay in Athens, GA](/bookkeeper-salary/athens-ga/).
+[Athens](/atlanta/athens-ga/) is a separate market with its own BLS figures and is never counted in the metro figures. A city pay page will be added only when at least 10 candidates there give a pay ask.
 
 ## What moves pay up or down
 
@@ -94,6 +88,29 @@ Many Atlanta companies are planning for a bookkeeper who is about to retire or m
 
 December and January are when the books get tight: the final close, 1099 forms for contractors, W-2 support and a clean file for the CPA. A Temp or Contract bookkeeper can finish the year, and Temp-to-Hire lets you keep the person if it goes well. Start the search in the fall, not the week the forms are due.
 
+## Download the 2026 Metro Atlanta Bookkeeper and Office Salary Guide
+
+The guide collects the tables on this page, what moves pay, and how to use the ranges in an offer. Fill in the short form and we will send the PDF.
+
+<form id="salary-guide-form" class="salary-guide-form" method="get" action="https://www.stafffinancial.com/opt-in.html">
+<p class="form-todo"><strong>TODO:</strong> The download form URL is still open with Gus. Until it is confirmed, this form goes to the existing Get Started page at stafffinancial.com/opt-in.html and does not email the PDF yet.</p>
+<p><label for="sg-name">Name</label><br>
+<input id="sg-name" name="name" type="text" autocomplete="name" required></p>
+<p><label for="sg-email">Work email</label><br>
+<input id="sg-email" name="email" type="email" autocomplete="email" required></p>
+<p><label for="sg-company">Company</label><br>
+<input id="sg-company" name="company" type="text" autocomplete="organization" required></p>
+<p><label for="sg-job">Job you are hiring for</label><br>
+<input id="sg-job" name="job" type="text" required></p>
+<p><button class="btn btn-cta" type="submit">Download the 2026 Metro Atlanta Bookkeeper and Office Salary Guide</button></p>
+</form>
+
+Related: [Full-charge bookkeeper](/roles/full-charge-bookkeeper/) · [Bookkeeper FAQ](/faq/) · [Hiring in metro Atlanta](/atlanta/)
+
+Cumming, GA · 404-250-0790 · Founded 2005
+
+Sources: U.S. Bureau of Labor Statistics, Occupational Employment and Wage Statistics, May 2025, metropolitan area estimates, Atlanta-Sandy Springs-Roswell, GA (area code 12060). Occupation codes 43-3031, 43-1011, 43-6011 and 43-6014. https://www.bls.gov/oes/. Candidate pay asks: candidate questionnaires, all locations, dates as shown in the table. Metro Atlanta and city questionnaire cells are too few to publish.
+
 ## Frequently asked questions
 
 ### What is the average bookkeeper salary in metro Atlanta?
@@ -118,14 +135,4 @@ Start with the BLS hourly median of $24.60 for metro Atlanta bookkeeping clerks 
 
 ### Where do these numbers come from?
 
-The BLS figures come from the Occupational Employment and Wage Statistics survey, May 2025 estimates for the Atlanta-Sandy Springs-Roswell, GA area (www.bls.gov/oes). Candidate pay asks come from candidate questionnaires, as described above, and show what people ask for, not what employers pay. Metro Atlanta candidate asks are still too few to publish.
-
-## Start a bookkeeper search
-
-A downloadable PDF of this guide is ready as draft copy, but the download form is not connected yet. To start a search, use Get Started and tell us about the job.
-
-Related: [Full-charge bookkeeper](/roles/full-charge-bookkeeper/) · [Bookkeeper FAQ](/faq/) · [Hiring in metro Atlanta](/atlanta/) · [Bookkeeper pay in Athens, GA](/bookkeeper-salary/athens-ga/)
-
-Cumming, GA · 404-250-0790 · Founded 2005
-
-Sources: U.S. Bureau of Labor Statistics, Occupational Employment and Wage Statistics, May 2025, metropolitan area estimates, Atlanta-Sandy Springs-Roswell, GA (area code 12060). Occupation codes 43-3031, 43-1011, 43-6011 and 43-6014. https://www.bls.gov/oes/. Candidate pay asks: 100X candidate questionnaires, newest form per person, January 8, 2026 to November 25, 2026, all locations.
+The BLS figures come from the Occupational Employment and Wage Statistics survey, May 2025 estimates for the Atlanta-Sandy Springs-Roswell, GA area (www.bls.gov/oes). Candidate pay asks come from candidate questionnaires, as described above, and show what people ask for, not what employers pay. Metro Atlanta questionnaire cells are too few to publish.
