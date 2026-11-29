@@ -1,5 +1,5 @@
 ---
-title: Bookkeepers by Industry in Atlanta: Hiring Guides | GetBookkeepers
+title: Atlanta Bookkeepers by Industry | GetBookkeepers
 description: Atlanta bookkeeper hiring guides for 16 industries, from CPA firms and construction to manufacturing, SaaS, real estate, and nonprofits.
 h1: Bookkeeping by industry
 h1_accent: by industry

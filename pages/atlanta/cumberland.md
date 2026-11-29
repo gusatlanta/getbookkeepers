@@ -1,5 +1,5 @@
 ---
-title: Bookkeeper Staffing in Cumberland, GA | GetBookkeepers
+title: Hire a Bookkeeper in Cumberland, GA | GetBookkeepers
 description: Bookkeeper staffing in Cumberland and the Galleria area near The Battery Atlanta: AP teams, staff accountants, and interim help. Temp and Direct Hire.
 h1: Hire a bookkeeper in Cumberland, GA
 h1_accent: Cumberland, GA
@@ -22,7 +22,7 @@ date: 2026-11-28
 anchor: Bookkeepers in Cumberland
 ---
 
-Staff Financial Group recruits bookkeepers and accountants in Cumberland, and this page draws on its [Cumberland recruiting page](https://www.stafffinancial.com/accounting-recruiters/cumberland-ga.html). Cumberland is part of the [Cumberland and Marietta](/atlanta/cumberland-marietta/) area guide.
+Staff Financial Group recruits bookkeepers and accountants in Cumberland, and this page draws on its [Cumberland recruiting page](https://www.stafffinancial.com/accounting-recruiters/cumberland-ga). Cumberland is part of the [Cobb County](/atlanta/cumberland-marietta/) area guide.
 
 ## Corporate finance and shared services near The Battery
 

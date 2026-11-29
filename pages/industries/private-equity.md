@@ -1,5 +1,5 @@
 ---
-title: Private Equity and Family Office Bookkeepers in Atlanta | GetBookkeepers
+title: Private Equity Bookkeepers in Atlanta | GetBookkeepers
 description: Hiring bookkeepers for Atlanta private equity firms, family offices, and portfolio companies: multi-entity books and fast monthly reporting.
 h1: Hiring bookkeepers for private equity and family offices
 h1_accent: private equity and family offices
@@ -33,7 +33,7 @@ At the firm or family office, the books cover many small entities: funds, the ma
 
 ## Where these jobs are in metro Atlanta
 
-Staff Financial Group's [Buckhead page](/atlanta/buckhead-ga/) describes small teams managing large balance sheets between Lenox Square, Phipps Plaza, and Buckhead Village: fund accounting, capital calls, investor reporting, and family office controllers who cover entity bookkeeping and tax coordination. It notes that many Buckhead searches are confidential replacements. See the [Buckhead, Midtown, and Sandy Springs area guide](/atlanta/buckhead-midtown-sandy-springs/).
+Staff Financial Group's [Buckhead page](/atlanta/buckhead-ga/) describes small teams managing large balance sheets between Lenox Square, Phipps Plaza, and Buckhead Village: fund accounting, capital calls, investor reporting, and family office controllers who cover entity bookkeeping and tax coordination. It notes that many Buckhead searches are confidential replacements. See the [Intown Atlanta and Perimeter area guide](/atlanta/buckhead-midtown-sandy-springs/).
 
 ## Skills to screen for
 

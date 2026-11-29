@@ -24,6 +24,8 @@ SITE_URL = "https://www.getbookkeepers.com"
 # The real Staff Financial Group hiring request form (Get Started). Every page's one CTA points here.
 GET_STARTED_URL = "https://www.stafffinancial.com/opt-in.html"
 SF_URL = "https://www.stafffinancial.com/"
+SF_ORG_ID = "https://www.stafffinancial.com/#organization"
+PROOF = "Led by a Big 4 CPA who has been placing accounting and finance talent since 1998."
 TEMPS_URL = "https://www.stafffinancial.com/temps.html"
 SALARY_GUIDE_URL = "https://www.stafffinancial.com/salary-guide.html"
 PHONES = ("404-250-0790", "678-777-5627")
@@ -32,6 +34,7 @@ JOBS_URL = "https://100xjobs.com/"
 GA_ID = "G-MY4ZXB0KK6"
 FAQ_HEADING = "## Frequently asked questions"
 MAX_DESC = 150
+MAX_TITLE = 60
 KINDS = {"home", "service", "hub", "role", "local", "area", "city", "industry", "salary", "faq", "page"}
 # Pages that get Article schema (guides), matching how oneminuteinterviewtips marks up its guides.
 ARTICLE_KINDS = {"role", "local", "area", "city", "industry", "salary"}
@@ -44,25 +47,24 @@ BANNED = [
     (r"\bprojects?\b", "say job"), (r"\bscout\b", "never Scout"), (r"zip\s?apply", "promote 100X"),
     (r"\bfree\b", "no free claims"), (r"video resume", "say video intro"), ("\u2122", "no TM"),
     (r"\bclaude\b", "no vendor names"),
+    (r"since 2005", "no since 2005"), (r"over 20 years", "no over 20 years"),
+    (r"almost 30 years", "no almost 30 years"), (r"\bNorthPoint\b", "NorthPoint stays in schema only"),
 ]
 
-ORG = {
-    "@type": ["Organization", "ProfessionalService"],
-    "@id": f"{SITE_URL}/#org",
+# Same @id stafffinancial.com already publishes, so this site does not mint a second organization.
+# NorthPoint stays on that node as parentOrganization and is not repeated in visible copy.
+AGENCY = {
+    "@type": "EmploymentAgency",
+    "@id": SF_ORG_ID,
     "name": "Staff Financial Group",
-    "alternateName": SITE_NAME,
     "url": SF_URL,
-    "logo": f"{SITE_URL}/images/logo-mark-512.png",
-    "image": f"{SITE_URL}/images/og-default.png",
-    "description": "Finance and accounting recruiting and staffing firm in metro Atlanta. Bookkeepers through Temp, Contract, Temp-to-Hire, Direct Hire, and Payrolling.",
     "telephone": "+1-404-250-0790",
-    "foundingDate": "2005",
-    "address": {"@type": "PostalAddress", "addressLocality": "Atlanta", "addressRegion": "GA", "addressCountry": "US"},
-    "areaServed": [{"@type": "City", "name": "Atlanta"}, {"@type": "AdministrativeArea", "name": "Southeast United States"},
-                   {"@type": "Country", "name": "United States"}],
-    "parentOrganization": {"@type": "Organization", "name": "NorthPoint Search Group", "url": "https://www.northpointsearchgroup.com/"},
     "sameAs": [SF_URL],
+    "parentOrganization": {"@type": "Organization", "name": "NorthPoint Search Group", "url": "https://www.northpointsearchgroup.com/"},
 }
+AGENCY_REF = {"@id": SF_ORG_ID}
+DEFAULT_AREA = [{"@type": "City", "name": "Atlanta"}, {"@type": "AdministrativeArea", "name": "Georgia"},
+                {"@type": "Country", "name": "United States"}]
 
 SLUG_PATH_RE = re.compile(r"^/(?:[a-z0-9]+(?:-[a-z0-9]+)*/)*$")
 
@@ -118,6 +120,8 @@ def load_pages() -> list[dict]:
             seen.add(meta[key])
         if len(meta["description"]) > MAX_DESC:
             raise SystemExit(f"{src.name}: description is {len(meta['description'])} chars (max {MAX_DESC})")
+        if len(meta["title"]) > MAX_TITLE:
+            raise SystemExit(f"{src.name}: title is {len(meta['title'])} chars (max {MAX_TITLE})")
         if meta["kind"] not in KINDS:
             raise SystemExit(f"{src.name}: unknown kind {meta['kind']}")
         if not (STATIC_DIR / "images" / meta["image"]).is_file():
@@ -186,9 +190,9 @@ def nav_html(page: dict, pages: list[dict]) -> str:
 
 def brand_html(extra: str = "") -> str:
     return (f'<a class="brand{extra}" href="/" aria-label="GetBookkeepers.com home">'
-            '<img src="/images/sfg-mark.png" alt="Staff Financial Group logo" width="38" height="45">'
+            '<img src="/images/sfg-mark.png" alt="GetBookkeepers.com" width="38" height="45">'
             '<span class="brand-text"><span class="brand-name">GetBookkeepers.com</span>'
-            '<span class="brand-tag">Staff Financial Group &middot; Powered by NorthPoint</span></span></a>')
+            '<span class="brand-tag">Powered by Staff Financial Group</span></span></a>')
 
 
 def page_shell(page: dict, content: str, schema: list[dict], pages: list[dict], scripts: str = "") -> str:
@@ -251,7 +255,7 @@ def page_shell(page: dict, content: str, schema: list[dict], pages: list[dict], 
     <div class="wrap footer-grid">
       <div class="footer-about">
         {brand_html(" brand-footer")}
-        <p>GetBookkeepers is a service of <a href="{SF_URL}">Staff Financial Group</a>, a finance and accounting recruiting and staffing firm in metro Atlanta since 2005, powered by NorthPoint Search Group.</p>
+        <p>GetBookkeepers is a service of <a href="{SF_URL}">Staff Financial Group</a>. {html.escape(PROOF)}</p>
         <p><a href="tel:+14042500790">{PHONES[0]}</a> &middot; <a href="tel:+16787775627">{PHONES[1]}</a></p>
       </div>
       {col("Ways to hire", [(p["path"], p["crumb"]) for p in services])}
@@ -260,7 +264,7 @@ def page_shell(page: dict, content: str, schema: list[dict], pages: list[dict], 
       {col("Atlanta", [(ATLANTA, "Metro Atlanta")] + [(p["path"], p["crumb"]) for p in areas] + [(SALARY, "Bookkeeper salary data"), (FAQ, "FAQ"), (JOBS_PAGE, "Bookkeeping jobs")])}
       {col("Atlanta cities", [(p["path"], p["crumb"]) for p in of_kind(pages, "city")])}
     </div>
-    <div class="wrap footer-base">Atlanta, GA &middot; &copy; {dt.date.today().year} Staff Financial Group. Powered by NorthPoint. All rights reserved. &middot; <a href="{TEMPS_URL}">Browse available talent</a> &middot; <a href="{SALARY_GUIDE_URL}">2026 Salary Guide</a></div>
+    <div class="wrap footer-base">Atlanta, GA &middot; &copy; {dt.date.today().year} Staff Financial Group. Powered by Staff Financial Group. All rights reserved. &middot; <a href="{TEMPS_URL}">Browse available talent</a> &middot; <a href="{SALARY_GUIDE_URL}">2026 Salary Guide</a></div>
   </footer>{scripts}
 </body>
 </html>
@@ -469,14 +473,20 @@ def cta_band(page: dict) -> str:
 
 def schema_for(page: dict, pages: list[dict]) -> list[dict]:
     url = SITE_URL + page["path"]
-    graph: list[dict] = [ORG]
-    web = {"@type": "CollectionPage" if page["kind"] in ("hub", "local") else "WebPage", "@id": f"{url}#webpage",
+    graph: list[dict] = [
+        AGENCY,
+        {"@type": "WebSite", "@id": f"{SITE_URL}/#website", "url": f"{SITE_URL}/", "name": SITE_NAME,
+         "publisher": AGENCY_REF, "brand": {"@type": "Brand", "name": "GetBookkeepers"}, "inLanguage": "en-US"},
+    ]
+    web_type = ["WebPage", "CollectionPage"] if page["kind"] in ("hub", "local") else "WebPage"
+    web = {"@type": web_type, "@id": f"{url}#webpage",
            "url": url, "name": page["title"], "description": page["description"],
-           "isPartOf": {"@id": f"{SITE_URL}/#website"}, "about": {"@id": f"{SITE_URL}/#org"}, "inLanguage": "en-US",
-           "primaryImageOfPage": f"{SITE_URL}/images/{page['og_image']}", "dateModified": page["date"].isoformat()}
+           "isPartOf": {"@id": f"{SITE_URL}/#website"}, "about": AGENCY_REF, "inLanguage": "en-US",
+           "primaryImageOfPage": f"{SITE_URL}/images/{page['og_image']}", "dateModified": page["date"].isoformat(),
+           "breadcrumb": {"@id": f"{url}#breadcrumb"}}
+    graph.append({"@type": "BreadcrumbList", "@id": f"{url}#breadcrumb", "itemListElement": [
+        {"@type": "ListItem", "position": i, "name": n, "item": SITE_URL + h} for i, (h, n) in enumerate(crumb_trail(page), 1)]})
     if page["path"] == "/":
-        graph.append({"@type": "WebSite", "@id": f"{SITE_URL}/#website", "url": f"{SITE_URL}/", "name": SITE_NAME,
-                      "publisher": {"@id": f"{SITE_URL}/#org"}, "inLanguage": "en-US"})
         graph.append({
             "@type": "VideoObject",
             "@id": f"{SITE_URL}/#promo-video",
@@ -487,10 +497,6 @@ def schema_for(page: dict, pages: list[dict]) -> list[dict]:
             "uploadDate": "2026-11-28",
             "duration": "PT29S",
         })
-    else:
-        web["breadcrumb"] = {"@id": f"{url}#breadcrumb"}
-        graph.append({"@type": "BreadcrumbList", "@id": f"{url}#breadcrumb", "itemListElement": [
-            {"@type": "ListItem", "position": i, "name": n, "item": SITE_URL + h} for i, (h, n) in enumerate(crumb_trail(page), 1)]})
     part_kind = {ROLES_HUB: "role", IND_HUB: "industry", ATLANTA: "area"}.get(page["path"])
     if part_kind:
         parts = of_kind(pages, part_kind) + (of_kind(pages, "city") if part_kind == "area" else [])
@@ -499,22 +505,24 @@ def schema_for(page: dict, pages: list[dict]) -> list[dict]:
     if page["kind"] in ARTICLE_KINDS:
         graph.append({"@type": "Article", "@id": f"{url}#article", "headline": page["h1"], "description": page["description"],
                       "datePublished": page["date"].isoformat(), "dateModified": page["date"].isoformat(),
-                      "image": f"{SITE_URL}/images/{page['og_image']}", "author": {"@id": f"{SITE_URL}/#org"},
-                      "publisher": {"@id": f"{SITE_URL}/#org"}, "mainEntityOfPage": {"@id": f"{url}#webpage"},
+                      "image": f"{SITE_URL}/images/{page['og_image']}", "author": AGENCY_REF,
+                      "publisher": AGENCY_REF, "mainEntityOfPage": {"@id": f"{url}#webpage"},
                       "inLanguage": "en-US"})
+    service = {"@type": "Service", "@id": f"{url}#service", "name": page.get("h1") or page["title"],
+               "serviceType": page.get("service_type") or "Bookkeeper staffing",
+               "description": page["description"], "provider": AGENCY_REF, "url": url,
+               "audience": {"@type": "BusinessAudience", "audienceType": "Employers hiring bookkeepers"}}
     if page["kind"] == "city":
-        graph.append({"@type": "Service", "@id": f"{url}#service", "name": page["h1"], "serviceType": page["service_type"],
-                      "description": page["description"], "provider": {"@id": f"{SITE_URL}/#org"}, "url": url,
-                      "areaServed": [{"@type": "City", "name": f"{page['city']}, Georgia"},
-                                     {"@type": "AdministrativeArea", "name": f"{page['county']}, Georgia"}],
-                      "audience": {"@type": "BusinessAudience", "audienceType": "Employers hiring bookkeepers"},
-                      "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Ways to hire", "itemListElement": [
-                          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": n}}
-                          for n in ("Temp and Contract", "Temp-to-Hire", "Direct Hire", "Payrolling")]}})
-    elif page.get("service_type"):
-        graph.append({"@type": "Service", "@id": f"{url}#service", "name": page["h1"], "serviceType": page["service_type"],
-                      "description": page["description"], "provider": {"@id": f"{SITE_URL}/#org"}, "url": url,
-                      "areaServed": page.get("area_served") and [{"@type": "Place", "name": a} for a in split_list(page["area_served"])] or ORG["areaServed"]})
+        service["areaServed"] = [{"@type": "City", "name": f"{page['city']}, Georgia"},
+                                 {"@type": "AdministrativeArea", "name": f"{page['county']}, Georgia"}]
+        service["hasOfferCatalog"] = {"@type": "OfferCatalog", "name": "Ways to hire", "itemListElement": [
+            {"@type": "Offer", "itemOffered": {"@type": "Service", "name": n}}
+            for n in ("Temp", "Contract", "Temp-to-Hire", "Direct Hire", "Payrolling")]}
+    elif page.get("area_served"):
+        service["areaServed"] = [{"@type": "Place", "name": a} for a in split_list(page["area_served"])]
+    else:
+        service["areaServed"] = DEFAULT_AREA
+    graph.append(service)
     if page["faqs"]:
         graph.append({"@type": "FAQPage", "@id": f"{url}#faq", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in page["faqs"]]})
@@ -555,8 +563,8 @@ def copy_static() -> None:
 def llms_txt(pages: list[dict]) -> str:
     lines = [f"# {SITE_NAME}", "",
              "> GetBookkeepers (getbookkeepers.com) helps businesses hire bookkeepers through Temp, Contract, Temp-to-Hire, "
-             "Direct Hire, and Payrolling. It is a service of Staff Financial Group, a finance and accounting recruiting and "
-             "staffing firm in metro Atlanta, GA, since 2005, powered by NorthPoint Search Group.", "",
+             "Direct Hire, and Payrolling. It is a service of Staff Financial Group. "
+             f"{PROOF}", "",
              "## Key facts",
              f"- Start a search: Get Started form at {GET_STARTED_URL}",
              f"- Phone: {PHONES[0]} or {PHONES[1]}",
@@ -607,7 +615,7 @@ def build() -> int:
           "og_image": "og-default.png", "kind": "page"}
     write(DIST_DIR / "404.html", page_shell(
         nf, '<section class="hero"><div class="wrap"><h1>Page not found</h1><p class="lede">Try the <a href="/">home page</a> or the <a href="/faq/">FAQ</a>.</p></div></section>',
-        [ORG], pages).replace('content="index, follow"', 'content="noindex"').replace(f'  <link rel="canonical" href="{SITE_URL}/404/">\n', ""))
+        [AGENCY], pages).replace('content="index, follow"', 'content="noindex"').replace(f'  <link rel="canonical" href="{SITE_URL}/404/">\n', ""))
     write(DIST_DIR / "robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
     write(DIST_DIR / "llms.txt", llms_txt(pages))
     urls = "\n".join(f"  <url><loc>{SITE_URL}{p['path']}</loc><lastmod>{p['date'].isoformat()}</lastmod></url>"

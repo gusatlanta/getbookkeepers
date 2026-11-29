@@ -1,5 +1,5 @@
 ---
-title: Bookkeepers for Atlanta CPA and Accounting Firms | GetBookkeepers
+title: Bookkeepers for Atlanta CPA Firms | GetBookkeepers
 description: What a CPA firm bookkeeper does: client write-up, payroll and sales tax for clients, busy season. Skills to screen for and how to cover peak months.
 h1: Hiring bookkeepers for accounting and CPA firms
 h1_accent: accounting and CPA firms

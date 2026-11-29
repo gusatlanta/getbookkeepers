@@ -1,5 +1,5 @@
 ---
-title: Distribution and Logistics Bookkeepers in Atlanta | GetBookkeepers
+title: Distribution Bookkeepers in Atlanta | GetBookkeepers
 description: Hiring bookkeepers for Atlanta distributors and logistics companies: high-volume AP and AR, freight bills, inventory, and collections.
 h1: Hiring bookkeepers for Atlanta distribution and logistics
 h1_accent: distribution and logistics
@@ -33,7 +33,7 @@ Wholesalers, warehouses, and logistics companies move a lot of product on thin m
 
 ## Where these jobs are in metro Atlanta
 
-Staff Financial Group's [Duluth page](/atlanta/duluth-ga/) describes warehouses and distribution centers along I-85 and Peachtree Industrial that need AP and AR people comfortable with high invoice volume, freight, and inventory reconciliations. Its [Norcross page](/atlanta/norcross-ga/) describes wholesalers and logistics operators along Jimmy Carter Boulevard. In Duluth, bilingual English and Korean finance candidates are a frequent request. See the [Gwinnett area guide](/atlanta/gwinnett-norcross-duluth/).
+Staff Financial Group's [Duluth page](/atlanta/duluth-ga/) describes warehouses and distribution centers along I-85 and Peachtree Industrial that need AP and AR people comfortable with high invoice volume, freight, and inventory reconciliations. Its [Norcross page](/atlanta/norcross-ga/) describes wholesalers and logistics operators along Jimmy Carter Boulevard. In Duluth, bilingual English and Korean finance candidates are a frequent request. See the [Gwinnett County area guide](/atlanta/gwinnett-norcross-duluth/).
 
 ## Skills to screen for
 

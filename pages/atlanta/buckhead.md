@@ -1,5 +1,5 @@
 ---
-title: Bookkeeper Staffing in Buckhead, Atlanta | GetBookkeepers
+title: Hire a Bookkeeper in Buckhead, GA | GetBookkeepers
 description: Bookkeeper staffing in Buckhead, Atlanta: family offices, investment and real estate firms, and law firms. Confidential Direct Hire and Temp.
 h1: Hire a bookkeeper in Buckhead
 h1_accent: Buckhead
@@ -22,7 +22,7 @@ date: 2026-11-28
 anchor: Bookkeepers in Buckhead
 ---
 
-Staff Financial Group recruits bookkeepers and accountants in Buckhead, and this page draws on its [Buckhead recruiting page](https://www.stafffinancial.com/accounting-recruiters/buckhead-ga.html). Buckhead is part of the [Buckhead, Midtown, and Sandy Springs](/atlanta/buckhead-midtown-sandy-springs/) area guide.
+Staff Financial Group recruits bookkeepers and accountants in Buckhead, and this page draws on its [Buckhead recruiting page](https://www.stafffinancial.com/accounting-recruiters/buckhead-ga). Buckhead is part of the [Intown Atlanta and Perimeter](/atlanta/buckhead-midtown-sandy-springs/) area guide.
 
 ## Investment, real estate, and family office bookkeeping
 

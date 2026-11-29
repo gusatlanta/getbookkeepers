@@ -1,5 +1,5 @@
 ---
-title: Bookkeeper Staffing in Midtown, Atlanta | GetBookkeepers
+title: Hire a Bookkeeper in Midtown, GA | GetBookkeepers
 description: Hire a bookkeeper in Midtown Atlanta: startups near Tech Square, nonprofits and universities, and Peachtree Street headquarters. Temp and Direct Hire.
 h1: Hire a bookkeeper in Midtown
 h1_accent: Midtown
@@ -22,7 +22,7 @@ date: 2026-11-28
 anchor: Bookkeepers in Midtown
 ---
 
-Staff Financial Group recruits bookkeepers and accountants in Midtown, and this page draws on its [Midtown recruiting page](https://www.stafffinancial.com/accounting-recruiters/midtown-ga.html). Midtown is part of the [Buckhead, Midtown, and Sandy Springs](/atlanta/buckhead-midtown-sandy-springs/) area guide.
+Staff Financial Group recruits bookkeepers and accountants in Midtown, and this page draws on its [Midtown recruiting page](https://www.stafffinancial.com/accounting-recruiters/midtown-ga). Midtown is part of the [Intown Atlanta and Perimeter](/atlanta/buckhead-midtown-sandy-springs/) area guide.
 
 ## From Tech Square startups to Peachtree Street
 

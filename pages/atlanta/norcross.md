@@ -1,5 +1,5 @@
 ---
-title: Bookkeeper Staffing in Norcross, GA | GetBookkeepers
+title: Hire a Bookkeeper in Norcross, GA | GetBookkeepers
 description: Bookkeeper staffing in Norcross and Peachtree Corners, GA: AP and AR, payroll, and inventory bookkeeping for I-85 employers. Temp and Direct Hire.
 h1: Hire a bookkeeper in Norcross, GA
 h1_accent: Norcross, GA
@@ -22,7 +22,7 @@ date: 2026-11-28
 anchor: Bookkeepers in Norcross
 ---
 
-Staff Financial Group recruits bookkeepers and accountants in Norcross, and this page draws on its [Norcross recruiting page](https://www.stafffinancial.com/accounting-recruiters/norcross-ga.html). Norcross is part of the [Gwinnett: Norcross and Duluth](/atlanta/gwinnett-norcross-duluth/) area guide.
+Staff Financial Group recruits bookkeepers and accountants in Norcross, and this page draws on its [Norcross recruiting page](https://www.stafffinancial.com/accounting-recruiters/norcross-ga). Norcross is part of the [Gwinnett County](/atlanta/gwinnett-norcross-duluth/) area guide.
 
 ## Manufacturing, distribution, and tech parks along I-85
 

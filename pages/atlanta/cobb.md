@@ -1,54 +1,41 @@
 ---
-title: Bookkeepers in Cumberland and Marietta, GA | GetBookkeepers
-description: Hiring a bookkeeper in Cobb? What Cumberland shared-services teams and Marietta family companies need, where candidates live, and how to hire.
-h1: Hiring a bookkeeper in Cumberland and Marietta
-h1_accent: Cumberland and Marietta
-lede: Cobb County bookkeeping jobs split two ways: large shared-services AP teams around the Galleria, and family-owned companies around Marietta Square where one person runs the books.
+title: Bookkeepers in Cobb County, GA | GetBookkeepers
+description: Hire a bookkeeper in Cobb County. Shared-services teams near I-75 and family companies nearer the Square need different screens and hire types.
+h1: Hiring a bookkeeper in Cobb County
+h1_accent: Cobb County
+lede: Cobb County is two bookkeeping markets that share I-75. Near the interchange the teams are large and specialized. Nearer the Square, one person often runs the whole set of books.
 path: /atlanta/cumberland-marietta/
 kicker: Metro Atlanta area guide
-crumb: Cumberland and Marietta
+crumb: Cobb County
 kind: area
 order: 4
 service_type: Bookkeeper staffing in Cobb County
-area_served: Cumberland, Marietta, Smyrna, Vinings, Kennesaw, Acworth, East Cobb
+area_served: Cobb County, Cumberland, Marietta, Smyrna, Kennesaw
 image: area-cobb.svg
-image_alt: Map of Cobb along I-75 with Cumberland, Marietta, and Smyrna
-og: Hiring a bookkeeper in Cumberland and Marietta
-date: 2026-11-22
-anchor: Bookkeepers in Cumberland and Marietta
+image_alt: Map of Cobb County along I-75
+og: Hiring a bookkeeper in Cobb County
+date: 2026-11-29
+anchor: Bookkeepers in Cobb County
 ---
 
-This guide draws on Staff Financial Group's local recruiting pages for [Cumberland](https://www.stafffinancial.com/accounting-recruiters/cumberland-ga.html) and [Marietta](https://www.stafffinancial.com/accounting-recruiters/marietta-ga.html).
+Decide which side of the county the desk is on before you write the job. Interchange traffic pushes many Cumberland employers toward a hybrid week, because candidates will turn down a seat that means sitting in that merge every day. Roles nearer Marietta draw people who already live in Kennesaw, Acworth, Powder Springs, and east Cobb and who would rather not get on I-75 at all. Staff Financial Group confirms that preference before interviews.
 
-## Cumberland: shared services at scale
+Cumberland hiring looks like shared services: a high invoice count, an approval path, and a close calendar set somewhere else. Marietta hiring is wider. Family companies want a full-charge bookkeeper who can own the month and work with an outside CPA. Manufacturers and public employers want someone who has already seen job cost or fund accounting. Those are different screens, and mixing them produces a shortlist neither side wants.
 
-The Cumberland district at the I-75 and I-285 interchange is one of metro Atlanta's largest office markets, with corporate headquarters, shared-services centers, and regional finance hubs around the Galleria and Circle 75 Parkway. Finance teams here run on scale: intercompany accounting, lease accounting, and large AP operations. Employers usually want specialists who have worked inside a bigger close calendar rather than generalists. Growth around The Battery Atlanta and Truist Park has added mixed-use and hospitality employers whose needs include revenue audit and property-level accounting.
+Use Contract when a shared-services team needs extra hands for a quarter. Use Direct Hire when the person will own the close. Temp-to-Hire fits an owner who wants to watch the work before the bookkeeper joins the company payroll. The city guides carry the local detail.
 
-**What that means for a bookkeeping hire:** in a shared-services AP team, a clerk's speed, accuracy, and comfort with approval workflows matter more than breadth. Ask about weekly invoice volume, three-way match, and vendor master controls. See the [AP and AR clerk guide](/roles/accounts-payable-and-receivable-clerks/).
-
-## Marietta: family companies, manufacturers, and public sector
-
-As the Cobb County seat, Marietta mixes public-sector finance, aerospace and manufacturing suppliers, healthcare groups, and a large base of family-owned companies around the Square and East Cobb. Near Dobbins Air Reserve Base and along I-75, aerospace and defense suppliers need people who understand job costing and contract compliance. Government and education employers need governmental and fund accounting experience. Many family companies are second- or third-generation businesses where one finance person owns the books and manages the outside CPA relationship.
-
-Staff Financial Group's Marietta page lists staff accountants and bookkeepers moving up, cost accountants, and payroll specialists among the roles it fills. Recent graduates from the Kennesaw State University Marietta campus often fill entry roles, and early-career candidates can be included in a search.
-
-**What that means for a bookkeeping hire:** for a family company, look for a [full-charge bookkeeper](/roles/full-charge-bookkeeper/) who can own the close and work well with the outside CPA. For a manufacturer or contractor, screen for job costing. See the [construction bookkeeping guide](/industries/construction/).
-
-## Commute and work setup
-
-- Cumberland candidates mostly come from Smyrna, Vinings, Marietta, Kennesaw, and the west side of Sandy Springs. Traffic at the interchange shapes who will accept an offer, and many Cumberland employers offer hybrid schedules to offset the commute.
-- Marietta candidates come from Kennesaw, Acworth, Smyrna, Powder Springs, and East Cobb. East Cobb residents often prefer roles that avoid the I-75 merge, while west-side candidates reach the Square easily. Most Marietta finance roles are on site or lightly hybrid.
+This guide points to Staff Financial Group's recruiting notes for [Cumberland](https://www.stafffinancial.com/accounting-recruiters/cumberland-ga) and [Marietta](https://www.stafffinancial.com/accounting-recruiters/marietta-ga).
 
 ## Frequently asked questions
 
-### Can you fill AP clerk seats for a Cumberland shared-services team?
+### Why do bookkeeping jobs on the two sides of Cobb differ?
 
-Yes. Staff Financial Group recruits AP staff and AP managers who run shared-services teams, through Direct Hire or contract staffing.
-
-### Can an entry-level candidate fill a Marietta bookkeeping job?
-
-For staff-level roles, early-career candidates, including recent Kennesaw State graduates, can be included in the search. Say so on the Get Started form.
+One side is a large payables operation on a headquarters calendar. The other is often a single person and an outside CPA. Screening for both with one job description wastes the search. Pick the side first.
 
 ### Do Cobb employers offer hybrid schedules?
 
-Many Cumberland employers do, to offset interchange traffic. Most Marietta roles are on site or lightly hybrid. Candidate expectations are confirmed before interviews.
+Many interchange employers do, because of the traffic. Roles nearer the Square are more often on site or only lightly hybrid. Candidate expectations get confirmed before you meet anyone.
+
+### Can a family company start with Temp-to-Hire?
+
+Yes. You see the work while Staff Financial Group is the employer, then convert the bookkeeper onto your payroll with a simple conversion agreement when you are ready.

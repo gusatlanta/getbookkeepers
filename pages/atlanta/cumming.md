@@ -1,5 +1,5 @@
 ---
-title: Bookkeeper Staffing in Cumming, GA | GetBookkeepers
+title: Hire a Bookkeeper in Cumming, GA | GetBookkeepers
 description: Hire a bookkeeper in Cumming and Forsyth County, GA: construction, first in-house hires, payroll, and AP. Temp-to-Hire, Direct Hire, and more.
 h1: Hire a bookkeeper in Cumming, GA
 h1_accent: Cumming, GA
@@ -22,7 +22,7 @@ date: 2026-11-28
 anchor: Bookkeepers in Cumming
 ---
 
-Staff Financial Group recruits bookkeepers and accountants in Cumming, and this page draws on its [Cumming recruiting page](https://www.stafffinancial.com/accounting-recruiters/cumming-ga.html). Cumming is part of the [North Fulton and Forsyth](/atlanta/north-fulton-forsyth/) area guide.
+Staff Financial Group recruits bookkeepers and accountants in Cumming, and this page draws on its [Cumming recruiting page](https://www.stafffinancial.com/accounting-recruiters/cumming-ga). Cumming is part of the [North Fulton and Forsyth](/atlanta/north-fulton-forsyth/) area guide.
 
 ## Growth companies in Forsyth County
 

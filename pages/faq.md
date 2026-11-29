@@ -1,5 +1,5 @@
 ---
-title: Bookkeeper Hiring FAQ: Timing, Types, Payroll | GetBookkeepers
+title: Bookkeeper Hiring FAQ | GetBookkeepers
 description: Common questions about hiring a bookkeeper through Staff Financial Group: timing, billing, Employer of Record, conversions, guarantees, and screening.
 h1: Bookkeeper hiring FAQ
 lede: Straight answers about how hiring a bookkeeper through GetBookkeepers and Staff Financial Group works, from the first form to the first day.
@@ -21,7 +21,7 @@ Can't find your question? Send it through the Get Started form, or call Staff Fi
 
 ### Who runs GetBookkeepers?
 
-GetBookkeepers is a service of Staff Financial Group, a finance and accounting recruiting and staffing firm in metro Atlanta since 2005, powered by NorthPoint Search Group. Its main site is [stafffinancial.com](https://www.stafffinancial.com/).
+GetBookkeepers is a service of Staff Financial Group. Led by a Big 4 CPA who has been placing accounting and finance talent since 1998. Its main site is [stafffinancial.com](https://www.stafffinancial.com/).
 
 ### How fast will I see bookkeeper candidates?
 

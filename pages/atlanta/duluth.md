@@ -1,5 +1,5 @@
 ---
-title: Bookkeeper Staffing in Duluth, GA | GetBookkeepers
+title: Hire a Bookkeeper in Duluth, GA | GetBookkeepers
 description: Hire a bookkeeper in Duluth, GA: high-volume AP and AR, payroll, and bilingual English and Korean bookkeepers for Gwinnett employers.
 h1: Hire a bookkeeper in Duluth, GA
 h1_accent: Duluth, GA
@@ -22,7 +22,7 @@ date: 2026-11-28
 anchor: Bookkeepers in Duluth
 ---
 
-Staff Financial Group recruits bookkeepers and accountants in Duluth, and this page draws on its [Duluth recruiting page](https://www.stafffinancial.com/accounting-recruiters/duluth-ga.html). Duluth is part of the [Gwinnett: Norcross and Duluth](/atlanta/gwinnett-norcross-duluth/) area guide.
+Staff Financial Group recruits bookkeepers and accountants in Duluth, and this page draws on its [Duluth recruiting page](https://www.stafffinancial.com/accounting-recruiters/duluth-ga). Duluth is part of the [Gwinnett County](/atlanta/gwinnett-norcross-duluth/) area guide.
 
 ## Distribution, international offices, and the Gas South District
 

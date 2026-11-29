@@ -1,5 +1,5 @@
 ---
-title: Bookkeeper Staffing in Johns Creek, GA | GetBookkeepers
+title: Hire a Bookkeeper in Johns Creek, GA | GetBookkeepers
 description: Bookkeeper staffing in Johns Creek, GA for Technology Parkway, life sciences, and healthcare employers. Temp, Temp-to-Hire, and Direct Hire.
 h1: Hire a bookkeeper in Johns Creek, GA
 h1_accent: Johns Creek, GA
@@ -22,7 +22,7 @@ date: 2026-11-28
 anchor: Bookkeepers in Johns Creek
 ---
 
-Staff Financial Group recruits bookkeepers and accountants in Johns Creek, and this page draws on its [Johns Creek recruiting page](https://www.stafffinancial.com/accounting-recruiters/johns-creek-ga.html). Johns Creek is part of the [North Fulton and Forsyth](/atlanta/north-fulton-forsyth/) area guide.
+Staff Financial Group recruits bookkeepers and accountants in Johns Creek, and this page draws on its [Johns Creek recruiting page](https://www.stafffinancial.com/accounting-recruiters/johns-creek-ga). Johns Creek is part of the [North Fulton and Forsyth](/atlanta/north-fulton-forsyth/) area guide.
 
 ## Technology Parkway, life sciences, and healthcare
 

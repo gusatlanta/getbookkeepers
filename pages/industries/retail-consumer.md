@@ -1,5 +1,5 @@
 ---
-title: Retail and Restaurant Bookkeepers in Atlanta | GetBookkeepers
+title: Retail & Restaurant Bookkeepers, Atlanta | GetBookkeepers
 description: Hiring a bookkeeper for an Atlanta retailer, restaurant, or consumer brand: daily sales, card deposits, sales tax, and inventory.
 h1: Hiring bookkeepers for Atlanta retail and consumer businesses
 h1_accent: retail and consumer businesses
