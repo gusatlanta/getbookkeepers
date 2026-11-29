@@ -28,8 +28,8 @@ TEMPS_URL = "https://www.stafffinancial.com/temps.html"
 SALARY_GUIDE_URL = "https://www.stafffinancial.com/salary-guide.html"
 PHONES = ("404-250-0790", "678-777-5627")
 JOBS_URL = "https://100xjobs.com/"
-# Google Analytics 4 measurement ID for getbookkeepers.com. Empty until a property exists.
-GA_ID = ""
+# Google Analytics 4 measurement ID for getbookkeepers.com.
+GA_ID = "G-MY4ZXB0KK6"
 FAQ_HEADING = "## Frequently asked questions"
 MAX_DESC = 150
 KINDS = {"home", "service", "hub", "role", "local", "area", "city", "industry", "salary", "faq", "page"}
