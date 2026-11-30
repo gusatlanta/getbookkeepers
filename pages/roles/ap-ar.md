@@ -16,7 +16,7 @@ services: /temp-contract-bookkeepers/, /temp-to-hire-bookkeepers/, /direct-hire-
 order: 1
 h1_accent: accounts receivable clerk
 profiles: accounts payable|billing specialist|accounts receivable specialist
-profiles_heading: Blinded AP and AR profiles in our database
+profiles_heading: AP and AR profiles in our database
 ---
 
 ## What an AP clerk does

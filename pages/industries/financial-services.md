@@ -48,7 +48,7 @@ Staff Financial Group's [Sandy Springs page](/atlanta/sandy-springs-ga/) describ
 2. "Describe the approval steps for a payment at your last job."
 3. "What documentation did you prepare for an audit?"
 
-Staff Financial Group builds a screening questionnaire with you for every job, and every resume on the blinded shortlist comes with the candidate's answers. Pay ranges by title are on the [bookkeeper salary page](/bookkeeper-salary/).
+Staff Financial Group builds a screening questionnaire with you for every job, and every resume on the shortlist comes with the candidate's answers. Pay ranges by title are on the [bookkeeper salary page](/bookkeeper-salary/).
 
 ## Frequently asked questions
 

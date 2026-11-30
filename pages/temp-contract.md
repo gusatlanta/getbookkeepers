@@ -33,7 +33,7 @@ Temp usually means a short assignment with a known end date. Contract usually me
 ## How it works
 
 1. **Send the job.** On the Get Started form, choose "Contract / Interim" as the hire type, and tell us the start date, hours, location or remote setup, and systems.
-2. **Get available candidates.** We search accounting people who have flagged themselves as available now, so there is no notice period to wait out. You can also [browse blinded profiles of available temps](https://www.stafffinancial.com/temps.html) yourself.
+2. **Get available candidates.** We search accounting people who have flagged themselves as available now, so there is no notice period to wait out. You can also [browse profiles of available temps](https://www.stafffinancial.com/temps.html) yourself.
 3. **Interview and pick.** Every resume comes with answers to a screening questionnaire built around your job.
 4. **They start; we payroll them.** Staff Financial Group is the Employer of Record for every temp and contract placement.
 
@@ -64,7 +64,7 @@ If a temp or contract bookkeeper turns out to be the right long-term fit, you ca
 
 ### How quickly can a temp bookkeeper start?
 
-The candidates we market for temp work have flagged themselves as available now, with no notice period. Staff Financial Group sends a blinded shortlist 48 to 72 hours after your hiring request; start dates depend on your interviews and onboarding.
+The candidates we market for temp work have flagged themselves as available now, with no notice period. Staff Financial Group sends a shortlist 48 to 72 hours after your hiring request; start dates depend on your interviews and onboarding.
 
 ### Who is the employer of a temp bookkeeper?
 

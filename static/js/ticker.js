@@ -1,10 +1,10 @@
-/* Auto-scrolling strip of real, blinded bookkeeping and accounting profiles.
+/* Auto-scrolling strip of real bookkeeping and accounting profiles.
    Source: the same public candidate feed as the carousel (100xrecruiting.com/api/public/candidates/search,
    metro Atlanta), which stafffinancial.com/temps.html also uses. No names or contact details; each item opens
-   that candidate's blinded resume. Only bookkeeping and accounting titles are shown. If fewer than 3 profiles
+   that candidate's resume. Only bookkeeping and accounting titles are shown. If fewer than 3 profiles
    load, the strip stays hidden. Pauses on hover or focus; no motion under prefers-reduced-motion. */
 (function () {
-  var API = 'https://100xrecruiting.com/api/public/candidates/search';
+  var API = window.GB_CANDIDATE_SEARCH_URL || 'https://100xrecruiting.com/api/public/candidates/search';
   var MAX = 24;
   var EXCLUDE = /office manager|assistant|asst|owner|founder|co-owner|server|virtual|coach|operations manager|\bVA\b/i;
   var strip = document.querySelector('.ticker');

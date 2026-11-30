@@ -45,7 +45,7 @@ Roswell draws candidates from Alpharetta, Sandy Springs, Marietta, and East Cobb
 
 ## Ways to hire a bookkeeper in Roswell
 
-Staff Financial Group notes that contract help is common in Roswell for practice acquisitions, system changes, and year-end catch-up. That is a [Temp or Contract](/temp-contract-bookkeepers/) fit. If you want part-time help on someone else's payroll, [Payrolling](/payrolling/) and Temp both work, with Staff Financial Group as Employer of Record. Every search starts with a screening questionnaire built with you, and a blinded shortlist comes back in 48 to 72 hours.
+Staff Financial Group notes that contract help is common in Roswell for practice acquisitions, system changes, and year-end catch-up. That is a [Temp or Contract](/temp-contract-bookkeepers/) fit. If you want part-time help on someone else's payroll, [Payrolling](/payrolling/) and Temp both work, with Staff Financial Group as Employer of Record. Every search starts with a screening questionnaire built with you, and a shortlist comes back in 48 to 72 hours.
 
 Nearby: [Alpharetta](/atlanta/alpharetta-ga/), [Sandy Springs](/atlanta/sandy-springs-ga/), [Marietta](/atlanta/marietta-ga/), [Johns Creek](/atlanta/johns-creek-ga/).
 

@@ -45,7 +45,7 @@ Many Forsyth residents commute south on GA-400 every day, so a local job is a st
 
 ## Ways to hire a bookkeeper in Cumming
 
-Staff Financial Group calls [Temp-to-Hire](/temp-to-hire-bookkeepers/) a good fit for owners who want to see how someone works before committing. It is the Employer of Record during the temp period. When you already know what you need, use [Direct Hire](/direct-hire-bookkeepers/). Every search starts with a screening questionnaire built with you, and a blinded shortlist comes back in 48 to 72 hours.
+Staff Financial Group calls [Temp-to-Hire](/temp-to-hire-bookkeepers/) a good fit for owners who want to see how someone works before committing. It is the Employer of Record during the temp period. When you already know what you need, use [Direct Hire](/direct-hire-bookkeepers/). Every search starts with a screening questionnaire built with you, and a shortlist comes back in 48 to 72 hours.
 
 Nearby: [Alpharetta](/atlanta/alpharetta-ga/), [Johns Creek](/atlanta/johns-creek-ga/), [Duluth](/atlanta/duluth-ga/), [Roswell](/atlanta/roswell-ga/).
 

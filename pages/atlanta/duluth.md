@@ -45,7 +45,7 @@ Duluth draws from Lawrenceville, Suwanee, Norcross, Johns Creek, and Buford. Ple
 
 ## Ways to hire a bookkeeper in Duluth
 
-Staff Financial Group notes that contract help is common in Duluth for audit preparation and parent-company reporting deadlines, which is a [Temp and Contract](/temp-contract-bookkeepers/) fit. Bilingual searches for a long-term seat usually run as [Direct Hire](/direct-hire-bookkeepers/). Every search starts with a screening questionnaire built with you, and a blinded shortlist comes back in 48 to 72 hours.
+Staff Financial Group notes that contract help is common in Duluth for audit preparation and parent-company reporting deadlines, which is a [Temp and Contract](/temp-contract-bookkeepers/) fit. Bilingual searches for a long-term seat usually run as [Direct Hire](/direct-hire-bookkeepers/). Every search starts with a screening questionnaire built with you, and a shortlist comes back in 48 to 72 hours.
 
 Nearby: [Norcross](/atlanta/norcross-ga/), [Johns Creek](/atlanta/johns-creek-ga/), [Cumming](/atlanta/cumming-ga/), [Alpharetta](/atlanta/alpharetta-ga/).
 

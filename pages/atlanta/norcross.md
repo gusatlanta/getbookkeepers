@@ -45,7 +45,7 @@ Norcross draws candidates from Duluth, Lilburn, Doraville, Tucker, and Lawrencev
 
 ## Ways to hire a bookkeeper in Norcross
 
-Contract AP and AR staff can cover volume during a system conversion or a backlog through [Temp and Contract](/temp-contract-bookkeepers/), with Staff Financial Group as Employer of Record. Use [Direct Hire](/direct-hire-bookkeepers/) for the long-term seat. Every search starts with a screening questionnaire built with you, and a blinded shortlist comes back in 48 to 72 hours.
+Contract AP and AR staff can cover volume during a system conversion or a backlog through [Temp and Contract](/temp-contract-bookkeepers/), with Staff Financial Group as Employer of Record. Use [Direct Hire](/direct-hire-bookkeepers/) for the long-term seat. Every search starts with a screening questionnaire built with you, and a shortlist comes back in 48 to 72 hours.
 
 Nearby: [Duluth](/atlanta/duluth-ga/), [Johns Creek](/atlanta/johns-creek-ga/), [Sandy Springs](/atlanta/sandy-springs-ga/), [Alpharetta](/atlanta/alpharetta-ga/).
 

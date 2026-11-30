@@ -41,16 +41,19 @@ PHONES = ("404-250-0790", "678-777-5627")
 JOBS_URL = "https://100xjobs.com/"
 # Google Analytics 4 measurement ID for getbookkeepers.com.
 GA_ID = "G-MY4ZXB0KK6"
+# One switch for candidate search. Today this is the public metro feed.
+# Replace it when the shared full-database contract is ready.
+CANDIDATE_SEARCH_URL = "https://100xrecruiting.com/api/public/candidates/search"
 FAQ_HEADING = "## Frequently asked questions"
 MAX_DESC = 150
 MAX_TITLE = 60
-KINDS = {"home", "service", "hub", "role", "local", "area", "city", "industry", "salary", "faq", "page", "lead"}
+KINDS = {"home", "service", "hub", "role", "local", "area", "city", "industry", "salary", "faq", "page", "lead", "search"}
 # Pages that get Article schema (guides), matching how oneminuteinterviewtips marks up its guides.
 ARTICLE_KINDS = {"role", "local", "area", "city", "industry", "salary"}
 ATLANTA, FAQ, ROLES_HUB, IND_HUB, SALARY, JOBS_PAGE = (
     "/atlanta/", "/faq/", "/roles/", "/industries/", "/bookkeeper-salary/", "/job-seekers/")
 DEFAULT_PROFILE_QUERIES = "bookkeeper|full charge bookkeeper|accounting bookkeeper"
-FEED_API = "https://100xrecruiting.com/api/public/candidates/search"
+FEED_API = CANDIDATE_SEARCH_URL
 BOOKKEEP_RE = re.compile(r"bookkeep", re.I)
 CARD_EXCLUDE_RE = re.compile(
     r"office manager|assistant|asst|owner|founder|co-owner|server|virtual|coach|operations manager|\bVA\b", re.I)
@@ -95,6 +98,7 @@ BANNED = [
     (r"\bclaude\b", "no vendor names"),
     (r"since 2005", "no since 2005"), (r"over 20 years", "no over 20 years"),
     (r"almost 30 years", "no almost 30 years"), (r"\bNorthPoint\b", "NorthPoint stays in schema only"),
+    (r"\bblind", "no blind"),
 ]
 
 # Same @id stafffinancial.com already publishes, so this site does not mint a second organization.
@@ -365,7 +369,27 @@ def h1_html(page: dict) -> str:
     return h1
 
 
+def home_search_hero(page: dict) -> str:
+    """White hero with one job-title box and one green action."""
+    return f"""    <section class="hire-hero">
+      <div class="wrap hire-hero-inner">
+        <p class="eyebrow"><span class="dot"></span>{html.escape(page['kicker'])}</p>
+        <h1>{h1_html(page)}</h1>
+        <p class="lede">{html.escape(page['lede'])}</p>
+        <form class="hire-search" action="/candidates/" method="get">
+          <label class="hire-label" for="job-title">Job title</label>
+          <div class="hire-row">
+            <input id="job-title" name="title" type="search" placeholder="Bookkeeper" required autocomplete="off" enterkeyhint="search">
+            <button class="btn btn-go" type="submit">Preview candidates</button>
+          </div>
+        </form>
+      </div>
+    </section>"""
+
+
 def hero(page: dict) -> str:
+    if page["path"] == "/":
+        return home_search_hero(page)
     cta_url = page.get("cta_url") or started_url(page)
     cta_label = page.get("cta_label", "Get Started")
     crumbs = ""
@@ -380,11 +404,10 @@ def hero(page: dict) -> str:
           <p class="eyebrow"><span class="dot"></span>{html.escape(page['kicker'])}</p>
           <h1>{h1_html(page)}</h1>
           <p class="lede">{html.escape(page['lede'])}</p>
-          <div class="hero-actions">{cta_button(cta_label, cta_url, ' btn-lg')}<span class="hero-note">{html.escape(page.get('cta_note', 'Tell us about the job. A blinded shortlist comes back in 48 to 72 hours.'))}</span></div>
+          <div class="hero-actions">{cta_button(cta_label, cta_url, ' btn-lg')}<span class="hero-note">{html.escape(page.get('cta_note', 'Tell us about the job. A shortlist comes back in 48 to 72 hours.'))}</span></div>
         </div>
         <figure class="hero-art"><img src="/images/{page['image']}" alt="{html.escape(page.get('image_alt') or page['h1'])}" width="800" height="520"></figure>
       </div>
-      {promo_video_html(page)}
     </section>"""
 
 
@@ -399,17 +422,45 @@ VIDEO_POSTER = "/media/getbookkeepers-promo-poster.jpg"
 
 
 def promo_video_html(page: dict) -> str:
-    """Homepage promo, placed in the hero band. Controls only, no autoplay."""
+    """Homepage promo, below the search. Controls only, no autoplay."""
     if page["path"] != "/":
         return ""
     return (
+        '    <section class="promo-band">\n'
         '      <div class="wrap promo-video">\n'
         f'        <video class="promo-video-player" controls playsinline preload="metadata" poster="{VIDEO_POSTER}" width="1280" height="720">\n'
         f'          <source src="{VIDEO_MP4}" type="video/mp4">\n'
         f'          Your browser does not play this video. You can <a href="{VIDEO_MP4}">download it</a>.\n'
         "        </video>\n"
-        "      </div>"
+        "      </div>\n"
+        "    </section>"
     )
+
+
+def candidates_shell() -> str:
+    def pill(name: str, label: str) -> str:
+        return (
+            f'<div class="talent-pill-wrap"><button type="button" class="talent-pill" data-filter="{name}" aria-expanded="false">{label} '
+            f'<span class="facet-count" data-count="{name}">0</span></button>'
+            f'<div class="talent-panel" id="panel-{name}" hidden></div></div>'
+        )
+    return f"""    <section class="talent-results" id="talentApp" data-search-url="{html.escape(CANDIDATE_SEARCH_URL)}">
+      <div class="wrap">
+        <h2>Explore our talent network</h2>
+        <div class="talent-filters" id="talentFilters">
+          {pill("location", "Location")}
+          {pill("skills", "Skills")}
+          {pill("edu", "Education")}
+          {pill("years", "Years of Experience")}
+          <button type="button" class="talent-clear" id="clearFilters">Clear Filters <span class="facet-count" data-count="clear">0</span></button>
+        </div>
+        <p class="talent-count" id="talentCount" aria-live="polite">Loading candidates.</p>
+        <p class="talent-busy" id="talentBusy" hidden>Search is busy, try again in a moment <button type="button" class="btn btn-go" id="tryAgain">Try again</button></p>
+        <div class="talent-grid" id="talentGrid"></div>
+        <p class="talent-empty" id="talentEmpty" hidden></p>
+        <noscript><p>Call <a href="tel:+14042500790">{PHONES[0]}</a> or <a href="tel:+16787775627">{PHONES[1]}</a> to preview candidates.</p></noscript>
+      </div>
+    </section>"""
 
 
 
@@ -529,6 +580,12 @@ def fetch_query(q: str) -> list[dict]:
             try:
                 with urllib.request.urlopen(req, timeout=40) as resp:
                     data = json.loads(resp.read().decode())
+            except urllib.error.HTTPError as exc:
+                if exc.code in (429, 502, 503) and _ < 3:
+                    time.sleep(1.5 * (_ + 1))
+                    continue
+                print(f"  feed warning: {q} page {page}: {exc}")
+                return rows
             except Exception as exc:
                 print(f"  feed warning: {q} page {page}: {exc}")
                 return rows
@@ -649,11 +706,11 @@ def card_html(c: dict) -> str:
     return (
         f'<a class="profile" href="{html.escape(c["resume_url"])}" target="_blank" rel="noopener nofollow">'
         '<img class="card-logo" src="/images/logo.svg" alt="" width="210" height="28">'
-        '<span class="profile-kicker">Blinded profile</span>'
+        '<span class="profile-kicker">Profile</span>'
         f'<strong class="profile-title">{html.escape(title)}</strong>'
         + (f'<span class="profile-meta">{meta}</span>' if meta else "")
         + (f'<span class="chips">{chip_html}</span>' if chip_html else "")
-        + '<span class="profile-cta">View blinded resume &rarr;</span></a>'
+        + '<span class="profile-cta">View resume &rarr;</span></a>'
     )
 
 
@@ -699,7 +756,7 @@ def profiles_html(page: dict, cards: list[dict]) -> str:
     return f"""    <section class="profiles" data-queries="{queries}"{cities}{must} aria-labelledby="profiles-h"{hidden}>
       <div class="wrap profiles-head">
         <div><h2 id="profiles-h">{html.escape(profiles_heading(page))}</h2>
-        <p>Real, blinded profiles from Staff Financial Group's metro Atlanta candidate database. No names, employers, or schools. Click a card to see the blinded resume.</p>
+        <p>Real, profiles from Staff Financial Group's metro Atlanta candidate database. No names, employers, or schools. Click a card to see the resume.</p>
         {supply}</div>
         <div class="profiles-ctrl"><button type="button" class="pbtn" data-dir="-1" aria-label="Previous profiles">&#8249;</button><button type="button" class="pbtn" data-dir="1" aria-label="Next profiles">&#8250;</button></div>
       </div>
@@ -720,7 +777,7 @@ def ticker_html(page: dict, cards: list[dict]) -> str:
     rail = f'<div class="ticker-set">{once}</div><div class="ticker-set" aria-hidden="true">{copy}</div>' if show else ""
     seconds = max(40, len(shown) * 5)
     style = f' style="--ticker-time: {seconds}s"' if show else ""
-    return f"""    <section class="ticker" data-queries="{html.escape(TICKER_QUERIES)}" aria-label="Blinded bookkeeper profiles available in metro Atlanta"{hidden}>
+    return f"""    <section class="ticker" data-queries="{html.escape(TICKER_QUERIES)}" aria-label="Bookkeeper profiles available in metro Atlanta"{hidden}>
       <div class="ticker-label"><a href="{TEMPS_URL}">Available now<span> in metro Atlanta</span></a></div>
       <div class="ticker-window"><div class="ticker-rail"{style}>{rail}</div></div>
     </section>"""
@@ -880,7 +937,7 @@ def aside_html(page: dict) -> str:
         return f"""<aside class="side"><div class="side-card"><h2>Find your next job</h2>
 <p>{html.escape(page.get('cta_note', ''))}</p>{cta_button(page['cta_label'], page['cta_url'])}</div></aside>"""
     return f"""<aside class="side"><div class="side-card"><p class="side-eyebrow">For hiring managers</p><h2>Start a bookkeeper search</h2>
-<ul><li>Blinded shortlist in 48 to 72 hours</li><li>A screening questionnaire built with you</li><li>Temp, Contract, Temp-to-Hire, Direct Hire, or Payrolling</li></ul>
+<ul><li>Shortlist in 48 to 72 hours</li><li>A screening questionnaire built with you</li><li>Temp, Contract, Temp-to-Hire, Direct Hire, or Payrolling</li></ul>
 {cta_button(url=started_url(page))}<p class="side-phone">Prefer to talk? <a href="tel:+14042500790">{PHONES[0]}</a> or <a href="tel:+16787775627">{PHONES[1]}</a></p></div></aside>"""
 
 
@@ -889,7 +946,7 @@ def cta_band(page: dict) -> str:
         return ""
     return f"""    <section class="cta-band">
       <div class="wrap cta-inner">
-        <div><p class="eyebrow eyebrow-dark"><span class="dot"></span>Ready to hire?</p><h2>Tell us about your bookkeeping job</h2><p>Send it through the Get Started form. Staff Financial Group follows up, builds a screening questionnaire with you, and sends a blinded shortlist in 48 to 72 hours.</p></div>
+        <div><p class="eyebrow eyebrow-dark"><span class="dot"></span>Ready to hire?</p><h2>Tell us about your bookkeeping job</h2><p>Send it through the Get Started form. Staff Financial Group follows up, builds a screening questionnaire with you, and sends a shortlist in 48 to 72 hours.</p></div>
         {cta_button(url=started_url(page), extra=' btn-lg btn-light')}
       </div>
     </section>"""
@@ -994,7 +1051,7 @@ def llms_txt(pages: list[dict]) -> str:
              "## Key facts",
              f"- Start a search: Get Started form at {SITE_URL}{GET_STARTED_URL}",
              f"- Phone: {PHONES[0]} or {PHONES[1]}",
-             "- Shortlist timing: a blinded shortlist 48 to 72 hours after the hiring request",
+             "- Shortlist timing: a shortlist 48 to 72 hours after the hiring request",
              "- Screening: a questionnaire built with the employer for each job; answers come with every resume",
              "- Video intros: every candidate is invited to record an optional video intro",
              "- Direct Hire placements carry Staff Financial Group's replacement guarantee",
@@ -1030,12 +1087,17 @@ def build() -> int:
         profiles = profiles_html(page, by_cards.get(page["path"], []))
         ticker = ticker_html(page, metro_cards)
         form = form_html() if page["path"] == GET_STARTED_URL else ""
-        content = (ticker + "\n" + hero(page) + "\n" + profiles
+        video = promo_video_html(page)
+        search = candidates_shell() if page["path"] == "/candidates/" else ""
+        content = (ticker + "\n" + hero(page) + "\n" + video + "\n" + search + "\n" + profiles
                    + f'\n    <div class="wrap content-grid"><article class="prose">{body_html}{form}{faq_html(page["faqs"])}</article>{aside_html(page)}</div>\n'
                    + f'    <div class="wrap">{related_html(page, pages, by_path)}</div>\n' + cta_band(page))
-        scripts = '\n  <script src="/js/profiles.js" defer></script>' if profiles else ""
+        scripts = f'\n  <script>window.GB_CANDIDATE_SEARCH_URL={json.dumps(CANDIDATE_SEARCH_URL)};</script>'
+        scripts += '\n  <script src="/js/profiles.js" defer></script>' if profiles else ""
         if ticker:
             scripts += '\n  <script src="/js/ticker.js" defer></script>'
+        if page["path"] == "/candidates/":
+            scripts += '\n  <script src="/js/candidates.js" defer></script>'
         if TURNSTILE_SITEKEY and form:
             scripts += '\n  <script src="/js/human-check.js" defer></script>\n  <script src="/js/get-started.js" defer></script>'
         out = page_shell(page, content, schema_for(page, pages), pages, scripts)

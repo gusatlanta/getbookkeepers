@@ -16,7 +16,7 @@ services: /direct-hire-bookkeepers/, /temp-to-hire-bookkeepers/, /temp-contract-
 order: 2
 h1_accent: full-charge bookkeeper
 profiles: full charge bookkeeper|bookkeeper
-profiles_heading: Blinded bookkeeper profiles in our database
+profiles_heading: Bookkeeper profiles in our database
 ---
 
 ## What "full-charge" means

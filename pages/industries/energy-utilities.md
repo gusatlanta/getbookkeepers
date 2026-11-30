@@ -48,7 +48,7 @@ Staff Financial Group lists energy and utilities among the industries it serves.
 2. "What did you do when a vehicle was sold or retired?"
 3. "How did you handle payroll for a crew that worked on three jobs in one week?"
 
-Staff Financial Group builds a screening questionnaire with you for every job, and every resume on the blinded shortlist comes with the candidate's answers. Pay ranges by title are on the [bookkeeper salary page](/bookkeeper-salary/).
+Staff Financial Group builds a screening questionnaire with you for every job, and every resume on the shortlist comes with the candidate's answers. Pay ranges by title are on the [bookkeeper salary page](/bookkeeper-salary/).
 
 ## Frequently asked questions
 

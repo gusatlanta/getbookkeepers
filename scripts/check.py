@@ -147,12 +147,17 @@ def site_checks() -> list[str]:
             errors += [f"{path} ({k}): missing internal link to {m}" for m in missing]
     total = sum(len(v) for v in links.values())
     print(f"in-content internal links: {total} unique across {len(links)} pages; orphans, link rules, descriptions, pricing guard checked")
+    for f in DIST.rglob("*"):
+        if not f.is_file() or f.suffix.lower() not in {".html", ".js", ".css", ".txt", ".xml"}:
+            continue
+        if re.search(r"\bblind", f.read_text(errors="ignore"), re.I):
+            errors.append(f"{f.relative_to(DIST)}: contains blind")
     return errors
 
 
 def profile_feed_check() -> list[str]:
     js = (DIST / "js" / "profiles.js").read_text()
-    api = re.search(r"var API = '([^']+)'", js).group(1)
+    api = re.search(r"CANDIDATE_SEARCH_URL \|\| '([^']+)'", js).group(1)
     errs, n = [], 0
     for q in ("bookkeeper", "accounts payable", "payroll", "staff accountant"):
         url = api + "?" + urllib.parse.urlencode({"q": q, "keywords": q, "page": 1, "metro": "atlanta", "af": "1"})
@@ -165,7 +170,7 @@ def profile_feed_check() -> list[str]:
             n += sum(1 for r in data.get("results", []) if r.get("resume_url"))
         except Exception as e:
             errs.append(f"profile feed error for {q}: {e}")
-    print(f"  profile feed: {n} blinded profiles with resume links across 4 queries")
+    print(f"  profile feed: {n} profiles with resume links across 4 queries")
     if n < 3:
         errs.append("profile feed returned fewer than 3 profiles (carousel will stay hidden)")
     return errs

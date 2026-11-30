@@ -1,9 +1,9 @@
 ---
-title: Hire a Bookkeeper in Atlanta Fast | GetBookkeepers
-description: Hire a bookkeeper through Temp, Contract, Temp-to-Hire, Direct Hire, or Payrolling. Staff Financial Group sends a blinded shortlist in 48 to 72 hours.
-h1: Hire a bookkeeper who fits your books
-h1_accent: fits your books
-lede: Temp, Contract, Temp-to-Hire, Direct Hire, or Payrolling. Tell us what your books need. Led by a Big 4 CPA who has been placing accounting and finance talent since 1998. A blinded shortlist comes back in 48 to 72 hours.
+title: Find Your Next Hire | GetBookkeepers
+description: Preview candidates and explore our talent network. Hire a bookkeeper through Temp, Contract, Temp-to-Hire, Direct Hire, or Payrolling.
+h1: Find Your Next Hire
+h1_accent: Next Hire
+lede: Explore our talent network. Led by a Big 4 CPA who has been placing accounting and finance talent since 1998.
 path: /
 kicker: Bookkeepers for growing businesses
 crumb: Home
@@ -24,7 +24,7 @@ Your bookkeeper touches every dollar that comes in and goes out. A weak hire sho
 <ol class="steps">
 <li><strong>Tell us about the job.</strong> Use the Get Started form: the role, the hire type, your location, and your timeline. A recruiter follows up to learn your systems, team, and schedule.</li>
 <li><strong>We build your screening questionnaire.</strong> You help write the questions that matter for your books. Every resume we send comes with the candidate's answers.</li>
-<li><strong>You get a blinded shortlist.</strong> Screened candidates in 48 to 72 hours. Profiles show skills and experience without names until you want to meet someone. Every candidate is invited to record an optional video intro.</li>
+<li><strong>Preview candidates.</strong> <a href="/candidates/">Explore our talent network</a>, then get screened candidates in 48 to 72 hours. Profiles show skills and experience without names until you want to meet someone. Every candidate is invited to record an optional video intro.</li>
 <li><strong>You interview, we handle the rest.</strong> We coordinate interviews and offers. For Temp, Contract, and Payrolling, we onboard the bookkeeper and handle payroll and compliance.</li>
 </ol>
 
@@ -59,9 +59,9 @@ Direct Hire placements join your payroll from day one and are backed by Staff Fi
 
 - **Finance and accounting only.** Staff Financial Group recruits in finance and accounting, and it does not staff other fields.
 - **Your questions, answered up front.** A screening questionnaire built with you for each job.
-- **Blinded profiles.** You see skills, systems, and experience first. Names come when you are ready to meet.
+- **Profiles.** You see skills, systems, and experience first. Names come when you are ready to meet.
 - **Optional video intros.** See how a candidate comes across before the first call.
-- **Bookkeepers available now.** [Browse blinded profiles](https://www.stafffinancial.com/temps.html) of accounting people who flagged themselves as available for temp or contract work.
+- **Bookkeepers available now.** [Browse profiles](https://www.stafffinancial.com/temps.html) of accounting people who flagged themselves as available for temp or contract work.
 
 <div class="callout" markdown="1">
 **Example: a screening questionnaire built around one job.** A client running five different systems wanted to select and implement one new system. Implementation experience was the key skill, so we built the screening questionnaire around it. Every resume arrived with the candidate's answers about the system selections and implementations they had led, so the client could see who had that experience before the first call.
@@ -71,7 +71,7 @@ Direct Hire placements join your payroll from day one and are backed by Staff Fi
 
 ### How fast can I get bookkeeper candidates?
 
-Staff Financial Group delivers a blinded shortlist of screened candidates 48 to 72 hours after it receives your hiring request through the Get Started form.
+Staff Financial Group delivers a shortlist of screened candidates 48 to 72 hours after it receives your hiring request through the Get Started form.
 
 ### Can I start with a temp bookkeeper and hire them later?
 

@@ -45,7 +45,7 @@ Buckhead is on the MARTA Red Line at the Buckhead and Lenox stations and on GA-4
 
 ## Ways to hire a bookkeeper in Buckhead
 
-For a confidential replacement, [Direct Hire](/direct-hire-bookkeepers/) with a blinded shortlist keeps the search quiet. To cover a gap while you search, use [Temp and Contract](/temp-contract-bookkeepers/). Every search starts with a screening questionnaire built with you, and a blinded shortlist comes back in 48 to 72 hours.
+For a confidential replacement, [Direct Hire](/direct-hire-bookkeepers/) with a shortlist keeps the search quiet. To cover a gap while you search, use [Temp and Contract](/temp-contract-bookkeepers/). Every search starts with a screening questionnaire built with you, and a shortlist comes back in 48 to 72 hours.
 
 Nearby: [Midtown](/atlanta/midtown-ga/), [Sandy Springs](/atlanta/sandy-springs-ga/), [Cumberland](/atlanta/cumberland-ga/), [Roswell](/atlanta/roswell-ga/).
 
@@ -53,7 +53,7 @@ Nearby: [Midtown](/atlanta/midtown-ga/), [Sandy Springs](/atlanta/sandy-springs-
 
 ### Can you run a confidential bookkeeper search in Buckhead?
 
-Yes. Shortlists are blinded, and Staff Financial Group runs confidential replacements regularly in Buckhead.
+Yes. Shortlists leave off names, and Staff Financial Group runs confidential replacements regularly in Buckhead.
 
 ### Do you place family office bookkeepers?
 

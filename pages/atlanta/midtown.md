@@ -45,7 +45,7 @@ Midtown is served by MARTA's North Avenue, Midtown, and Arts Center stations, so
 
 ## Ways to hire a bookkeeper in Midtown
 
-A startup that is not ready for a full-time hire can start with [Temp or Contract](/temp-contract-bookkeepers/) help. Nonprofits that want to see grant work first can use [Temp-to-Hire](/temp-to-hire-bookkeepers/). Headquarters filling a long-term seat use [Direct Hire](/direct-hire-bookkeepers/). Every search starts with a screening questionnaire built with you, and a blinded shortlist comes back in 48 to 72 hours.
+A startup that is not ready for a full-time hire can start with [Temp or Contract](/temp-contract-bookkeepers/) help. Nonprofits that want to see grant work first can use [Temp-to-Hire](/temp-to-hire-bookkeepers/). Headquarters filling a long-term seat use [Direct Hire](/direct-hire-bookkeepers/). Every search starts with a screening questionnaire built with you, and a shortlist comes back in 48 to 72 hours.
 
 Nearby: [Buckhead](/atlanta/buckhead-ga/), [Cumberland](/atlanta/cumberland-ga/), [Sandy Springs](/atlanta/sandy-springs-ga/), [Norcross](/atlanta/norcross-ga/).
 
