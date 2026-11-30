@@ -6,7 +6,7 @@
 (function () {
   var API = 'https://100xrecruiting.com/api/public/candidates/search';
   var MAX = 24;
-  var FIELD = /bookkeep|account|payroll|billing|\bA\/?P\b|\bA\/?R\b|controller|finance|financial|tax|audit|collections|reconcil/i;
+  var EXCLUDE = /office manager|assistant|asst|owner|founder|co-owner|server|virtual|coach|operations manager|\bVA\b/i;
   var strip = document.querySelector('.ticker');
   if (!strip || !window.fetch) return;
   var rail = strip.querySelector('.ticker-rail');
@@ -27,7 +27,7 @@
   function usable(c) {
     var t = cleanTitle(c.title);
     return c.resume_url && /^https:\/\/100xrecruiting\.com\//.test(c.resume_url) && t && t.length <= 48 &&
-      !/\s(at|@)\s|@/i.test(t) && FIELD.test(t);
+      !/\s(at|@)\s|@/i.test(t) && /bookkeep/i.test(t) && !EXCLUDE.test(t);
   }
   function item(c, hide) {
     var bits = [city(c.location), Number(c.years) > 0 ? c.years + ' yrs' : ''].filter(Boolean).map(esc).join(' &middot; ');
@@ -54,7 +54,8 @@
       });
       i++;
     }
-    if (out.length < 3) {               /* the feed answers "warming" while its cache fills; try again shortly */
+    if (out.length < 3) {               /* keep the build snapshot when a refresh comes back short */
+      if (rail.querySelector('.tick')) return;
       if (warming && tries < 4) { warming = false; setTimeout(load, 5000); }
       return;
     }

@@ -72,7 +72,7 @@ def main_links(text: str) -> set[str]:
         if h.startswith(SITE):
             h = h[len(SITE):] or "/"
         if h.startswith("/"):
-            out.add(h.split("#")[0])
+            out.add(h.split("#")[0].split("?")[0])
     return out
 
 
@@ -119,6 +119,8 @@ def site_checks() -> list[str]:
                 errors.append(f"{path}: title is {len(title_text)} characters (max {MAX_TITLE})")
         if "AggregateRating" in text or '"@type": "Review"' in text or '"@type":"Review"' in text:
             errors.append(f"{path}: AggregateRating or Review schema is not allowed")
+        if "mailto:" in text.lower():
+            errors.append(f"{path}: mailto fallback is not allowed")
         errors += [f"{path}: {h}" for h in pricing_hits(visible_text(text))]
         if kinds[path] in ("home", "role") or path == "/roles/":
             if 'class="ticker"' not in text or "/js/ticker.js" not in text:

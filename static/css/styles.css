@@ -91,7 +91,21 @@ h1, h2, h3 { font-family: var(--font-head); color: var(--ink); line-height: 1.2;
 .profiles-track { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: 1.1rem max(1.25rem, calc((100vw - var(--wrap)) / 2 + 1.25rem)); scrollbar-width: thin; }
 .profile { flex: 0 0 260px; scroll-snap-align: start; display: flex; flex-direction: column; gap: .4rem; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 1.1rem 1.1rem 1rem; text-decoration: none; color: var(--text); box-shadow: var(--shadow-sm); transition: transform .15s, box-shadow .15s, border-color .15s; }
 .profile:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--teal); color: var(--text); }
+.profile-logo { width: 28px; height: auto; margin-bottom: .15rem; }
 .profile-kicker { font-size: .68rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); }
+.profiles-supply { margin: .35rem 0 0; color: var(--ink); font-size: .95rem; }
+.lead-form { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 1.1rem 1.15rem 1.25rem; box-shadow: var(--shadow-sm); margin: 1.2rem 0 0; }
+.lead-form label { display: block; font-weight: 600; font-size: .9rem; margin: .85rem 0 0; }
+.lead-form input, .lead-form select, .lead-form textarea { display: block; width: 100%; margin-top: .3rem; font: inherit; padding: .6rem .7rem; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--text); }
+.lead-form .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 .9rem; }
+.lead-form .btn { margin-top: 1rem; border: 0; cursor: pointer; }
+.lead-form .form-note, .lead-form .form-error { font-size: .92rem; }
+.lead-form .form-error { color: #8a2b2b; }
+.lead-form .alert-success { color: #146c36; font-weight: 600; }
+.hp { position: absolute; left: -9999px; }
+.human-check { margin-top: 1rem; }
+.human-check-msg { color: #8a2b2b; font-size: .92rem; }
+@media (max-width: 640px) { .lead-form .form-row { grid-template-columns: 1fr; } }
 .profile-title { font-family: var(--font-head); font-size: 1.12rem; color: var(--ink); line-height: 1.25; }
 .profile-meta { font-size: .85rem; color: var(--muted); }
 .chips { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .2rem; }

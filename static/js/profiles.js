@@ -24,19 +24,29 @@
       return part.replace(/\b[a-z]/g, function (c) { return c.toUpperCase(); });
     }).join(', ');
   }
+  var EXCLUDE = /office manager|assistant|asst|owner|founder|co-owner|server|virtual|coach|operations manager|\bVA\b/i;
+  var must = section.getAttribute('data-title-must');
+  var mustRe = must ? new RegExp(must, 'i') : null;
+  function cityOf(l) { return String(l || '').split(',')[0].trim().toLowerCase(); }
+  function inCities(c) {
+    var raw = section.getAttribute('data-cities');
+    if (!raw) return true;
+    return raw.split('|').indexOf(cityOf(c.location)) >= 0;
+  }
   function usable(c) {
     var t = cleanTitle(c.title);
-    return c.resume_url && /^https:\/\/100xrecruiting\.com\//.test(c.resume_url) && t && t.length <= 60 &&
-      !/\s(at|@)\s|@/i.test(t);
+    return c.resume_url && /^https:\/\/100xrecruiting\.com\//.test(c.resume_url) && t && t.length <= 48 &&
+      !/\s(at|@)\s|@/i.test(t) && /bookkeep/i.test(t) && !EXCLUDE.test(t) && (!mustRe || mustRe.test(t)) && inCities(c);
   }
   function card(c) {
     var chips = [];
     (c.systems || []).concat(c.skills || []).forEach(function (s) {
-      if (chips.length < 4 && chips.indexOf(s) < 0 && String(s).length <= 28) chips.push(s);
+      if (chips.length < 4 && chips.indexOf(s) < 0 && String(s).length <= 28 && !/[$]|rate|per hour|\bfee\b/i.test(s)) chips.push(s);
     });
     var years = Number(c.years) > 0 ? c.years + ' yrs experience' : '';
     var meta = [cleanLoc(c.location), years].filter(Boolean).map(esc).join(' &middot; ');
     return '<a class="profile" href="' + esc(c.resume_url) + '" target="_blank" rel="noopener nofollow">' +
+      '<img class="profile-logo" src="/images/sfg-mark.png" alt="" width="28" height="33">' +
       '<span class="profile-kicker">Blinded profile</span>' +
       '<strong class="profile-title">' + esc(cleanTitle(c.title)) + '</strong>' +
       (meta ? '<span class="profile-meta">' + meta + '</span>' : '') +
@@ -62,7 +72,8 @@
       });
       i++;
     }
-    if (out.length < 3) {               /* the feed answers "warming" while its cache fills; try again shortly */
+    if (out.length < 3) {               /* keep the build snapshot when a refresh comes back short */
+      if (track.querySelector('.profile')) return;
       if (warming && tries < 4) { warming = false; setTimeout(load, 5000); }
       return;
     }
