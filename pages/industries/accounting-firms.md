@@ -1,5 +1,5 @@
 ---
-title: Bookkeepers for Atlanta CPA and Accounting Firms | GetBookkeepers
+title: Bookkeepers for Atlanta CPA Firms | GetBookkeepers
 description: What a CPA firm bookkeeper does: client write-up, payroll and sales tax for clients, busy season. Skills to screen for and how to cover peak months.
 h1: Hiring bookkeepers for accounting and CPA firms
 h1_accent: accounting and CPA firms
@@ -32,7 +32,7 @@ In industry, a bookkeeper keeps one company's books. At an accounting firm, a bo
 
 - **Many files, many deadlines.** A good firm bookkeeper tracks which clients are due for what, and switches between charts of accounts without mixing them up.
 - **Peaks.** Work spikes before tax deadlines. Year-end payroll and 1099 work also lands in January, right as tax season starts.
-- **Turnover.** In Staff Financial Group's [2026 Salary Guide](https://www.stafffinancial.com/salary-guide.html), BLS turnover data showed 55 departures per 100 jobs a year in professional services (which includes CPA firms), compared with 43 for all private employers. Planning ahead for open seats matters more here than in most industries.
+- **Turnover.** In Staff Financial Group's [2026 Salary Guide](https://www.stafffinancial.com/salary-guide-2027), BLS turnover data showed 55 departures per 100 jobs a year in professional services (which includes CPA firms), compared with 43 for all private employers. Planning ahead for open seats matters more here than in most industries.
 
 ## Skills to screen for
 

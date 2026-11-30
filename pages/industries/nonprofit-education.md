@@ -1,5 +1,5 @@
 ---
-title: Nonprofit and Education Bookkeepers in Atlanta | GetBookkeepers
+title: Nonprofit Bookkeepers in Atlanta | GetBookkeepers
 description: Hiring a nonprofit or school bookkeeper in metro Atlanta: fund accounting, donor restrictions, grant tracking, and audit support.
 h1: Hiring bookkeepers for Atlanta nonprofits and schools
 h1_accent: nonprofits and schools

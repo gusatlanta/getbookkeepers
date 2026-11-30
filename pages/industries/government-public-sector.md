@@ -1,5 +1,5 @@
 ---
-title: Government and Public Sector Bookkeepers in Atlanta | GetBookkeepers
+title: Public Sector Bookkeepers in Atlanta | GetBookkeepers
 description: Hiring bookkeepers for Atlanta government agencies and government contractors: fund accounting, budgets, purchase orders, and compliance.
 h1: Hiring bookkeepers for government and public sector work
 h1_accent: government and public sector
@@ -33,7 +33,7 @@ State and local governments keep their books by fund under standards from the Go
 
 ## Where these jobs are in metro Atlanta
 
-Staff Financial Group's [Marietta page](/atlanta/marietta-ga/) notes government and education employers in and around the county seat that need governmental and fund accounting, and aerospace and defense suppliers near Dobbins Air Reserve Base that need job costing, contract compliance, and indirect rate work. Its [Athens page](/atlanta/athens-ga/) describes university and research accounting. See the [Cumberland and Marietta area guide](/atlanta/cumberland-marietta/).
+Staff Financial Group's [Marietta page](/atlanta/marietta-ga/) notes government and education employers in and around the county seat that need governmental and fund accounting, and aerospace and defense suppliers near Dobbins Air Reserve Base that need job costing, contract compliance, and indirect rate work. Its [Athens page](/atlanta/athens-ga/) describes university and research accounting. See the [Cobb County area guide](/atlanta/cumberland-marietta/).
 
 ## Skills to screen for
 

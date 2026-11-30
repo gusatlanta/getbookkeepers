@@ -1,5 +1,5 @@
 ---
-title: Hire Your First Bookkeeper: Atlanta Small Business Guide | GetBookkeepers
+title: Hire Your First Bookkeeper in Atlanta | GetBookkeepers
 description: When a small business should hire its first in-house bookkeeper, what the job covers, how to work with your outside CPA, and which hire type fits.
 h1: Hiring your first bookkeeper for a small business
 h1_accent: first bookkeeper

@@ -1,5 +1,5 @@
 ---
-title: Bookkeeper Staffing in Alpharetta, GA | GetBookkeepers
+title: Hire a Bookkeeper in Alpharetta, GA | GetBookkeepers
 description: Bookkeeper staffing in Alpharetta, GA: full-charge bookkeepers, AP and AR, and payroll for GA-400 employers. Temp, Temp-to-Hire, and Direct Hire.
 h1: Hire a bookkeeper in Alpharetta, GA
 h1_accent: Alpharetta, GA
@@ -22,7 +22,7 @@ date: 2026-11-28
 anchor: Bookkeepers in Alpharetta
 ---
 
-Staff Financial Group recruits bookkeepers and accountants in Alpharetta, and this page draws on its [Alpharetta recruiting page](https://www.stafffinancial.com/accounting-recruiters/alpharetta-ga.html). Alpharetta is part of the [North Fulton and Forsyth](/atlanta/north-fulton-forsyth/) area guide.
+Staff Financial Group recruits bookkeepers and accountants in Alpharetta, and this page draws on its [Alpharetta recruiting page](https://www.stafffinancial.com/accounting-recruiters/alpharetta-ga). Alpharetta is part of the [North Fulton and Forsyth](/atlanta/north-fulton-forsyth/) area guide.
 
 ## Where the bookkeeping jobs are in Alpharetta
 

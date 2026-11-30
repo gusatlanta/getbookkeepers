@@ -3,7 +3,7 @@ title: Hire a Bookkeeper in Atlanta Fast | GetBookkeepers
 description: Hire a bookkeeper through Temp, Contract, Temp-to-Hire, Direct Hire, or Payrolling. Staff Financial Group sends a blinded shortlist in 48 to 72 hours.
 h1: Hire a bookkeeper who fits your books
 h1_accent: fits your books
-lede: Temp, Contract, Temp-to-Hire, Direct Hire, or Payrolling. Tell us what your books need, and a finance and accounting recruiting firm in metro Atlanta since 2005 sends you screened candidates in 48 to 72 hours.
+lede: Temp, Contract, Temp-to-Hire, Direct Hire, or Payrolling. Tell us what your books need. Led by a Big 4 CPA who has been placing accounting and finance talent since 1998. A blinded shortlist comes back in 48 to 72 hours.
 path: /
 kicker: Bookkeepers for growing businesses
 crumb: Home
@@ -52,12 +52,12 @@ When Staff Financial Group is the Employer of Record, the bookkeeper works for y
 Direct Hire placements join your payroll from day one and are backed by Staff Financial Group's replacement guarantee.
 
 <div class="salary-data" markdown="1">
-**Pay context.** Staff Financial Group's [2026 Salary Guide](https://www.stafffinancial.com/salary-guide.html) shows what accounting people are asking to be paid. The median desired base for bookkeepers was $70K, from 805 candidates between January and October 2026. See the full [bookkeeper salary breakdown](/bookkeeper-salary/).
+**Pay context.** Staff Financial Group's [2026 Salary Guide](https://www.stafffinancial.com/salary-guide-2027) shows what accounting people are asking to be paid. The median desired base for bookkeepers was $70K, from 805 candidates between January and October 2026. See the full [bookkeeper salary breakdown](/bookkeeper-salary/).
 </div>
 
 ## What makes our shortlist different
 
-- **Finance and accounting only.** Staff Financial Group has recruited in finance and accounting since 2005.
+- **Finance and accounting only.** Staff Financial Group recruits in finance and accounting, and it does not staff other fields.
 - **Your questions, answered up front.** A screening questionnaire built with you for each job.
 - **Blinded profiles.** You see skills, systems, and experience first. Names come when you are ready to meet.
 - **Optional video intros.** See how a candidate comes across before the first call.

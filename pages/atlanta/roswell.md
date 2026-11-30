@@ -1,5 +1,5 @@
 ---
-title: Bookkeeper Staffing in Roswell, GA | GetBookkeepers
+title: Hire a Bookkeeper in Roswell, GA | GetBookkeepers
 description: Hire a bookkeeper in Roswell, GA: medical practice, professional firm, and Main Street bookkeeping. Temp, Temp-to-Hire, Direct Hire, and Payrolling.
 h1: Hire a bookkeeper in Roswell, GA
 h1_accent: Roswell, GA
@@ -22,7 +22,7 @@ date: 2026-11-28
 anchor: Bookkeepers in Roswell
 ---
 
-Staff Financial Group recruits bookkeepers and accountants in Roswell, and this page draws on its [Roswell recruiting page](https://www.stafffinancial.com/accounting-recruiters/roswell-ga.html). Roswell is part of the [North Fulton and Forsyth](/atlanta/north-fulton-forsyth/) area guide.
+Staff Financial Group recruits bookkeepers and accountants in Roswell, and this page draws on its [Roswell recruiting page](https://www.stafffinancial.com/accounting-recruiters/roswell-ga). Roswell is part of the [North Fulton and Forsyth](/atlanta/north-fulton-forsyth/) area guide.
 
 ## Healthcare, professional firms, and Canton Street
 

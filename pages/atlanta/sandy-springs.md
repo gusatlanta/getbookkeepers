@@ -1,5 +1,5 @@
 ---
-title: Bookkeeper Staffing in Sandy Springs, GA | GetBookkeepers
+title: Hire a Bookkeeper in Sandy Springs, GA | GetBookkeepers
 description: Bookkeeper staffing in Sandy Springs and Perimeter Center, GA: headquarters, franchise systems, the Medical Center, and real estate firms.
 h1: Hire a bookkeeper in Sandy Springs, GA
 h1_accent: Sandy Springs, GA
@@ -22,7 +22,7 @@ date: 2026-11-28
 anchor: Bookkeepers in Sandy Springs
 ---
 
-Staff Financial Group recruits bookkeepers and accountants in Sandy Springs, and this page draws on its [Sandy Springs recruiting page](https://www.stafffinancial.com/accounting-recruiters/sandy-springs-ga.html). Sandy Springs is part of the [Buckhead, Midtown, and Sandy Springs](/atlanta/buckhead-midtown-sandy-springs/) area guide.
+Staff Financial Group recruits bookkeepers and accountants in Sandy Springs, and this page draws on its [Sandy Springs recruiting page](https://www.stafffinancial.com/accounting-recruiters/sandy-springs-ga). Sandy Springs is part of the [Intown Atlanta and Perimeter](/atlanta/buckhead-midtown-sandy-springs/) area guide.
 
 ## Perimeter Center headquarters and the Medical Center
 

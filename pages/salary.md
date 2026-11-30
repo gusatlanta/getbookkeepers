@@ -15,7 +15,7 @@ date: 2026-11-22
 anchor: Bookkeeper salary data for 2026
 ---
 
-Every number on this page comes from Staff Financial Group's [2026 Salary Guide](https://www.stafffinancial.com/salary-guide.html) ([PDF](https://www.stafffinancial.com/downloads/Staff-Financial-Group-Salary-Guide-2026-Accounting-Finance.pdf)). The guide is built from 1,447 Staff Financial Group and NorthPoint Search Group candidate questionnaires and job applications from January 1 to October 2, 2026, plus U.S. Bureau of Labor Statistics data. These figures are what candidates ask to be paid. They are not offers, and they are not what an employer pays Staff Financial Group.
+Every number on this page comes from Staff Financial Group's [2026 Salary Guide](https://www.stafffinancial.com/salary-guide-2027) ([PDF](https://www.stafffinancial.com/downloads/Staff-Financial-Group-Salary-Guide-2026-Accounting-Finance.pdf)). The guide is built from 1,447 candidate questionnaires and job applications from January 1 to October 2, 2026, plus U.S. Bureau of Labor Statistics data. These figures are what candidates ask to be paid. They are not offers, and they are not what an employer pays Staff Financial Group.
 
 ## What bookkeeping and accounting candidates ask for
 

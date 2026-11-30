@@ -1,5 +1,5 @@
 ---
-title: Bookkeeper Staffing in Athens, GA | GetBookkeepers
+title: Hire a Bookkeeper in Athens, GA | GetBookkeepers
 description: Bookkeeper staffing in Athens, GA: university and grant accounting, hospital billing, manufacturing, and remote help for Atlanta employers.
 h1: Hire a bookkeeper in Athens, GA
 h1_accent: Athens, GA
@@ -22,7 +22,7 @@ date: 2026-11-28
 anchor: Bookkeepers in Athens
 ---
 
-Staff Financial Group recruits bookkeepers and accountants in Athens, and this page draws on its [Athens recruiting page](https://www.stafffinancial.com/accounting-recruiters/athens-ga.html). Athens is outside the metro, but Staff Financial Group serves it alongside [metro Atlanta](/atlanta/).
+Staff Financial Group recruits bookkeepers and accountants in Athens, and this page draws on its [Athens recruiting page](https://www.stafffinancial.com/accounting-recruiters/athens-ga). Athens is outside the metro, but Staff Financial Group serves it alongside [metro Atlanta](/atlanta/).
 
 ## University, hospitals, and manufacturing in Athens-Clarke County
 

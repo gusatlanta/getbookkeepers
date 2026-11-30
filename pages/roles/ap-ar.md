@@ -67,7 +67,7 @@ Smaller companies often combine both into one AP and AR clerk, or fold them into
 ## Pay context
 
 <div class="salary-data" markdown="1">
-In Staff Financial Group's [2026 Salary Guide](https://www.stafffinancial.com/salary-guide.html), the median desired base salary for AP, AR, and billing roles was $67K (805 candidates, January to October 2026). See the [bookkeeper salary breakdown](/bookkeeper-salary/).
+In Staff Financial Group's [2026 Salary Guide](https://www.stafffinancial.com/salary-guide-2027), the median desired base salary for AP, AR, and billing roles was $67K (805 candidates, January to October 2026). See the [bookkeeper salary breakdown](/bookkeeper-salary/).
 </div>
 
 ## Frequently asked questions

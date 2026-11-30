@@ -1,9 +1,9 @@
 ---
 title: Bookkeeper Staffing Agency in Atlanta, GA | GetBookkeepers
-description: Hire a bookkeeper in metro Atlanta: Temp, Contract, Temp-to-Hire, Direct Hire, or Payrolling with Staff Financial Group, in Atlanta since 2005.
+description: Hire a bookkeeper in metro Atlanta through Temp, Contract, Temp-to-Hire, Direct Hire, or Payrolling with Staff Financial Group.
 h1: Hire a bookkeeper in metro Atlanta
 h1_accent: metro Atlanta
-lede: Staff Financial Group has recruited finance and accounting people in metro Atlanta since 2005. Bookkeeping needs change across the metro, so here is how hiring differs by area and city, with a guide for each.
+lede: Bookkeeping needs change across the metro. Here is how hiring differs by area and city, with a guide for each. Led by a Big 4 CPA who has been placing accounting and finance talent since 1998.
 path: /atlanta/
 kicker: Metro Atlanta
 crumb: Metro Atlanta
@@ -19,7 +19,7 @@ anchor: Hiring a bookkeeper in metro Atlanta
 
 ## A local firm for Atlanta bookkeeping hires
 
-Staff Financial Group is a finance and accounting recruiting and staffing firm based in metro Atlanta, in business since 2005 and powered by NorthPoint Search Group. It mostly serves companies across Atlanta and the Southeast and also runs remote searches nationwide. Outside Georgia, it has placed finance and accounting people in Charlotte, Nashville, Tampa, and other Southeast markets.
+Staff Financial Group is a finance and accounting recruiting and staffing firm based in metro Atlanta. It mostly serves companies across Atlanta and the Southeast and also runs remote searches nationwide. Outside Georgia, it has placed finance and accounting people in Charlotte, Nashville, Tampa, and other Southeast markets.
 
 Metro Atlanta is not one bookkeeping market. A distributor in Norcross, a family office in Buckhead, and a homebuilder in Cumming all need a bookkeeper, but they need different ones. The guides below are built from Staff Financial Group's local recruiting pages for each market.
 
@@ -28,9 +28,9 @@ Metro Atlanta is not one bookkeeping market. A distributor in Norcross, a family
 | Area | What drives bookkeeping work | Roles asked for most | Guide |
 |---|---|---|---|
 | North Fulton and Forsyth (GA-400) | Growing tech companies, medical practices, homebuilders, owner-led businesses | Full-charge bookkeepers, payroll administrators, AP and AR staff | [North Fulton and Forsyth](/atlanta/north-fulton-forsyth/) |
-| Gwinnett along I-85 | Manufacturers, distributors, logistics, U.S. offices of international companies | High-volume AP and AR, payroll for hourly workforces, bilingual staff | [Gwinnett: Norcross and Duluth](/atlanta/gwinnett-norcross-duluth/) |
-| Buckhead, Midtown, and Perimeter | Investment firms, family offices, law firms, headquarters, hospitals | Entity bookkeeping, trust accounting, revenue cycle and billing staff | [Buckhead, Midtown, and Sandy Springs](/atlanta/buckhead-midtown-sandy-springs/) |
-| Cobb along I-75 | Shared-services centers, family-owned companies, aerospace suppliers | Large AP teams, bookkeepers moving up, payroll specialists | [Cumberland and Marietta](/atlanta/cumberland-marietta/) |
+| Gwinnett along I-85 | Manufacturers, distributors, logistics, U.S. offices of international companies | High-volume AP and AR, payroll for hourly workforces, bilingual staff | [Gwinnett County](/atlanta/gwinnett-norcross-duluth/) |
+| Buckhead, Midtown, and Perimeter | Investment firms, family offices, law firms, headquarters, hospitals | Entity bookkeeping, trust accounting, revenue cycle and billing staff | [Intown Atlanta and Perimeter](/atlanta/buckhead-midtown-sandy-springs/) |
+| Cobb along I-75 | Shared-services centers, family-owned companies, aerospace suppliers | Large AP teams, bookkeepers moving up, payroll specialists | [Cobb County](/atlanta/cumberland-marietta/) |
 
 ## Bookkeeper hiring by city
 
@@ -42,13 +42,13 @@ Each city page follows Staff Financial Group's local recruiting page for that ma
 | [Roswell](/atlanta/roswell-ga/) | Fulton | [North Fulton and Forsyth](/atlanta/north-fulton-forsyth/) |
 | [Johns Creek](/atlanta/johns-creek-ga/) | Fulton | [North Fulton and Forsyth](/atlanta/north-fulton-forsyth/) |
 | [Cumming](/atlanta/cumming-ga/) | Forsyth | [North Fulton and Forsyth](/atlanta/north-fulton-forsyth/) |
-| [Norcross and Peachtree Corners](/atlanta/norcross-ga/) | Gwinnett | [Gwinnett: Norcross and Duluth](/atlanta/gwinnett-norcross-duluth/) |
-| [Duluth](/atlanta/duluth-ga/) | Gwinnett | [Gwinnett: Norcross and Duluth](/atlanta/gwinnett-norcross-duluth/) |
-| [Buckhead](/atlanta/buckhead-ga/) | Fulton | [Buckhead, Midtown, and Sandy Springs](/atlanta/buckhead-midtown-sandy-springs/) |
-| [Midtown](/atlanta/midtown-ga/) | Fulton | [Buckhead, Midtown, and Sandy Springs](/atlanta/buckhead-midtown-sandy-springs/) |
-| [Sandy Springs and Perimeter](/atlanta/sandy-springs-ga/) | Fulton | [Buckhead, Midtown, and Sandy Springs](/atlanta/buckhead-midtown-sandy-springs/) |
-| [Cumberland](/atlanta/cumberland-ga/) | Cobb | [Cumberland and Marietta](/atlanta/cumberland-marietta/) |
-| [Marietta and East Cobb](/atlanta/marietta-ga/) | Cobb | [Cumberland and Marietta](/atlanta/cumberland-marietta/) |
+| [Norcross and Peachtree Corners](/atlanta/norcross-ga/) | Gwinnett | [Gwinnett County](/atlanta/gwinnett-norcross-duluth/) |
+| [Duluth](/atlanta/duluth-ga/) | Gwinnett | [Gwinnett County](/atlanta/gwinnett-norcross-duluth/) |
+| [Buckhead](/atlanta/buckhead-ga/) | Fulton | [Intown Atlanta and Perimeter](/atlanta/buckhead-midtown-sandy-springs/) |
+| [Midtown](/atlanta/midtown-ga/) | Fulton | [Intown Atlanta and Perimeter](/atlanta/buckhead-midtown-sandy-springs/) |
+| [Sandy Springs and Perimeter](/atlanta/sandy-springs-ga/) | Fulton | [Intown Atlanta and Perimeter](/atlanta/buckhead-midtown-sandy-springs/) |
+| [Cumberland](/atlanta/cumberland-ga/) | Cobb | [Cobb County](/atlanta/cumberland-marietta/) |
+| [Marietta and East Cobb](/atlanta/marietta-ga/) | Cobb | [Cobb County](/atlanta/cumberland-marietta/) |
 | [Athens](/atlanta/athens-ga/) | Athens-Clarke | Outside the metro |
 
 [Athens](/atlanta/athens-ga/) is also a source of candidates for metro Atlanta employers who hire remote or hybrid. Athens connects to the metro by GA-316 and US-78, and daily commutes into Atlanta are long, so Athens candidates usually want local, hybrid, or fully remote jobs.
@@ -79,9 +79,9 @@ Yes. It has local recruiting pages for Alpharetta, Norcross, Cumberland, Buckhea
 
 Yes. Staff Financial Group handles remote searches nationwide. Say on the Get Started form that the job is remote.
 
-### How long has Staff Financial Group been recruiting in Atlanta?
+### Who leads the firm behind GetBookkeepers?
 
-Since 2005.
+Led by a Big 4 CPA who has been placing accounting and finance talent since 1998.
 
 ### Do candidates expect hybrid schedules?
 

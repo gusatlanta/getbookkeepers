@@ -27,7 +27,7 @@ anchor: Which bookkeeping role to hire
 | [Payroll specialist](/roles/payroll-specialist/) | Accurate, on-time payroll, tax filings, and records | Headcount, states, or pay complexity outgrew a side task | $70K (payroll) |
 | [Staff accountant](/roles/staff-accountant/) | Journal entries, reconciliations, and closes under GAAP | You need accrual accounting, reporting, and audit support | $70K (staff accountant) |
 
-*Median desired base salary from Staff Financial Group's [2026 Salary Guide](https://www.stafffinancial.com/salary-guide.html), 805 candidates, January to October 2026. These are what candidates asked for, not offers. Full numbers: [bookkeeper salary breakdown](/bookkeeper-salary/).
+*Median desired base salary from Staff Financial Group's [2026 Salary Guide](https://www.stafffinancial.com/salary-guide-2027), 805 candidates, January to October 2026. These are what candidates asked for, not offers. Full numbers: [bookkeeper salary breakdown](/bookkeeper-salary/).
 
 </div>
 

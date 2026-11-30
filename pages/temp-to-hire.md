@@ -43,7 +43,7 @@ Plan the contract period around the work that matters most, so the decision is e
 - **Include at least one month-end close.** It is where most bookkeeping problems show up.
 - **Write down what "good" looks like.** For example: bank and card reconciliations done by the fifth business day, AP aging reviewed weekly, no unexplained balances in suspense accounts.
 - **Check in at the halfway point.** Share feedback with the bookkeeper and with your recruiter, so there are no surprises at conversion time.
-- **Talk about pay early.** Know the salary you will offer at conversion before the trial starts. Staff Financial Group's [2026 Salary Guide](https://www.stafffinancial.com/salary-guide.html) can help.
+- **Talk about pay early.** Know the salary you will offer at conversion before the trial starts. Staff Financial Group's [2026 Salary Guide](https://www.stafffinancial.com/salary-guide-2027) can help.
 
 ## Frequently asked questions
 

@@ -6,7 +6,7 @@
 (function () {
   var API = 'https://100xrecruiting.com/api/public/candidates/search';
   var MAX = 24;
-  var FIELD = /bookkeep|account|payroll|billing|\bA\/?P\b|\bA\/?R\b|controller|finance|financial|tax|audit|collections|reconcil/i;
+  var EXCLUDE = /office manager|assistant|asst|owner|founder|co-owner|server|virtual|coach|operations manager|\bVA\b/i;
   var strip = document.querySelector('.ticker');
   if (!strip || !window.fetch) return;
   var rail = strip.querySelector('.ticker-rail');
@@ -24,10 +24,16 @@
     var c = parts[0].replace(/\b[a-z]/g, function (x) { return x.toUpperCase(); });
     return parts[1] && /^[a-z]{2}$/i.test(parts[1]) ? c + ', ' + parts[1].toUpperCase() : c;
   }
+  function linkOk(url) {
+    return fetch(url, { redirect: 'follow' }).then(function (r) {
+      if (!r.ok || /\/login(?:\?|$)/.test(r.url)) return false;
+      return r.text().then(function (t) { return t.toLowerCase().indexOf('profile not found') < 0; });
+    }).catch(function () { return false; });
+  }
   function usable(c) {
     var t = cleanTitle(c.title);
     return c.resume_url && /^https:\/\/100xrecruiting\.com\//.test(c.resume_url) && t && t.length <= 48 &&
-      !/\s(at|@)\s|@/i.test(t) && FIELD.test(t);
+      !/\s(at|@)\s|@/i.test(t) && /bookkeep/i.test(t) && !EXCLUDE.test(t);
   }
   function item(c, hide) {
     var bits = [city(c.location), Number(c.years) > 0 ? c.years + ' yrs' : ''].filter(Boolean).map(esc).join(' &middot; ');
@@ -54,15 +60,22 @@
       });
       i++;
     }
-    if (out.length < 3) {               /* the feed answers "warming" while its cache fills; try again shortly */
+    function show(kept) {
+    if (kept.length < 3) {               /* keep the build snapshot when a refresh comes back short */
+      if (rail.querySelector('.tick')) return;
       if (warming && tries < 4) { warming = false; setTimeout(load, 5000); }
       return;
     }
-    var once = out.map(function (c) { return item(c, false); }).join('');
-    var copy = out.map(function (c) { return item(c, true); }).join('');
+    var once = kept.map(function (c) { return item(c, false); }).join('');
+    var copy = kept.map(function (c) { return item(c, true); }).join('');
     rail.innerHTML = '<div class="ticker-set">' + once + '</div><div class="ticker-set" aria-hidden="true">' + copy + '</div>';
-    rail.style.setProperty('--ticker-time', Math.max(40, out.length * 5) + 's');
+    rail.style.setProperty('--ticker-time', Math.max(40, kept.length * 5) + 's');
     strip.hidden = false;
+    }
+    if (out.length < 3) { show(out); return; }
+    Promise.all(out.map(function (c) {
+      return linkOk(c.resume_url).then(function (ok) { return ok ? c : null; });
+    })).then(function (checked) { show(checked.filter(Boolean)); });
   });
   }
   load();

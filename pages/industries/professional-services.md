@@ -1,5 +1,5 @@
 ---
-title: Professional Services Bookkeepers in Atlanta | GetBookkeepers
+title: Bookkeepers for Atlanta Service Firms | GetBookkeepers
 description: Hiring bookkeepers for Atlanta consulting, engineering, architecture, and agency firms: time and billing, retainers, and collections.
 h1: Hiring bookkeepers for Atlanta professional services firms
 h1_accent: professional services firms

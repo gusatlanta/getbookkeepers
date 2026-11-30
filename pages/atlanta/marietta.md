@@ -1,5 +1,5 @@
 ---
-title: Bookkeeper Staffing in Marietta, GA | GetBookkeepers
+title: Hire a Bookkeeper in Marietta, GA | GetBookkeepers
 description: Hire a bookkeeper in Marietta and East Cobb, GA: family-owned companies, government and education, and aerospace suppliers. Temp and Direct Hire.
 h1: Hire a bookkeeper in Marietta, GA
 h1_accent: Marietta, GA
@@ -22,7 +22,7 @@ date: 2026-11-28
 anchor: Bookkeepers in Marietta
 ---
 
-Staff Financial Group recruits bookkeepers and accountants in Marietta, and this page draws on its [Marietta recruiting page](https://www.stafffinancial.com/accounting-recruiters/marietta-ga.html). Marietta is part of the [Cumberland and Marietta](/atlanta/cumberland-marietta/) area guide.
+Staff Financial Group recruits bookkeepers and accountants in Marietta, and this page draws on its [Marietta recruiting page](https://www.stafffinancial.com/accounting-recruiters/marietta-ga). Marietta is part of the [Cobb County](/atlanta/cumberland-marietta/) area guide.
 
 ## Government, aerospace suppliers, and family-owned companies
 

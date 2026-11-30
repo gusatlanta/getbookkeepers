@@ -35,5 +35,5 @@ For short, practical interview advice, see [One Minute Interview Tips](https://w
 ## Know what the market pays
 
 <div class="salary-data" markdown="1">
-Staff Financial Group's [2026 Salary Guide](https://www.stafffinancial.com/salary-guide.html) shows what accounting people are asking to be paid. The median desired base salary was $70K for bookkeepers, $67K for AP, AR, and billing roles, and $70K for payroll and staff accountant roles, from 805 candidates between January and October 2026. See the [bookkeeper salary breakdown](/bookkeeper-salary/).
+Staff Financial Group's [2026 Salary Guide](https://www.stafffinancial.com/salary-guide-2027) shows what accounting people are asking to be paid. The median desired base salary was $70K for bookkeepers, $67K for AP, AR, and billing roles, and $70K for payroll and staff accountant roles, from 805 candidates between January and October 2026. See the [bookkeeper salary breakdown](/bookkeeper-salary/).
 </div>

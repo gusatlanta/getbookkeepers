@@ -7,9 +7,15 @@ import base64
 import datetime as dt
 import html
 import json
+import os
 import re
 import shutil
 import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import markdown
@@ -22,47 +28,90 @@ DIST_DIR = ROOT / "dist"
 SITE_NAME = "GetBookkeepers"
 SITE_URL = "https://www.getbookkeepers.com"
 # The real Staff Financial Group hiring request form (Get Started). Every page's one CTA points here.
-GET_STARTED_URL = "https://www.stafffinancial.com/opt-in.html"
+GET_STARTED_URL = "/get-started/"
 SF_URL = "https://www.stafffinancial.com/"
+SF_ORG_ID = "https://www.stafffinancial.com/#organization"
+PROOF = "Led by a Big 4 CPA who has been placing accounting and finance talent since 1998."
 TEMPS_URL = "https://www.stafffinancial.com/temps.html"
-SALARY_GUIDE_URL = "https://www.stafffinancial.com/salary-guide.html"
+SALARY_GUIDE_URL = "https://www.stafffinancial.com/salary-guide-2027"
+BOOKKEEPER_RECRUITERS_URL = "https://www.stafffinancial.com/bookkeeper-recruiters"
+# Public Turnstile site key for this site's own widget. Unset until it is saved on Render.
+TURNSTILE_SITEKEY = os.environ.get("GETBOOKKEEPERS_TURNSTILE_SITEKEY", "").strip()
 PHONES = ("404-250-0790", "678-777-5627")
 JOBS_URL = "https://100xjobs.com/"
 # Google Analytics 4 measurement ID for getbookkeepers.com.
 GA_ID = "G-MY4ZXB0KK6"
 FAQ_HEADING = "## Frequently asked questions"
 MAX_DESC = 150
-KINDS = {"home", "service", "hub", "role", "local", "area", "city", "industry", "salary", "faq", "page"}
+MAX_TITLE = 60
+KINDS = {"home", "service", "hub", "role", "local", "area", "city", "industry", "salary", "faq", "page", "lead"}
 # Pages that get Article schema (guides), matching how oneminuteinterviewtips marks up its guides.
 ARTICLE_KINDS = {"role", "local", "area", "city", "industry", "salary"}
 ATLANTA, FAQ, ROLES_HUB, IND_HUB, SALARY, JOBS_PAGE = (
     "/atlanta/", "/faq/", "/roles/", "/industries/", "/bookkeeper-salary/", "/job-seekers/")
-DEFAULT_PROFILE_QUERIES = "bookkeeper|accounts payable|accounts receivable|payroll specialist|staff accountant"
+DEFAULT_PROFILE_QUERIES = "bookkeeper|full charge bookkeeper|accounting bookkeeper"
+FEED_API = "https://100xrecruiting.com/api/public/candidates/search"
+BOOKKEEP_RE = re.compile(r"bookkeep", re.I)
+CARD_EXCLUDE_RE = re.compile(
+    r"office manager|assistant|asst|owner|founder|co-owner|server|virtual|coach|operations manager|\bVA\b", re.I)
+CARD_AT_RE = re.compile(r"\s(at|@)\s|@", re.I)
+CARD_MIN = 3
+CARD_MAX = 12
+TICKER_MAX = 24
+FULL_CHARGE_RE = re.compile(r"full.?charge", re.I)
+
+
+def _towns(*names: str) -> tuple[str, ...]:
+    return tuple(n.lower() for n in names)
+
+
+# Home city plus towns a bookkeeper would realistically commute from. See the city page plan.
+CITY_CATCHMENT = {
+    "/atlanta/alpharetta-ga/": _towns("Alpharetta", "Milton"),
+    "/atlanta/athens-ga/": _towns("Athens", "Watkinsville"),
+    "/atlanta/buckhead-ga/": _towns("Buckhead", "Atlanta"),
+    "/atlanta/cumberland-ga/": _towns("Cumberland", "Smyrna", "Mableton", "Vinings", "Austell"),
+    "/atlanta/cumming-ga/": _towns("Cumming", "Forsyth"),
+    "/atlanta/duluth-ga/": _towns("Duluth", "Suwanee", "Lawrenceville", "Buford", "Snellville"),
+    "/atlanta/johns-creek-ga/": _towns("Johns Creek"),
+    "/atlanta/marietta-ga/": _towns("Marietta", "Kennesaw", "Acworth", "Woodstock", "Powder Springs", "Canton"),
+    "/atlanta/midtown-ga/": _towns("Midtown", "Atlanta"),
+    "/atlanta/norcross-ga/": _towns("Norcross", "Peachtree Corners", "Lilburn", "Tucker"),
+    "/atlanta/roswell-ga/": _towns("Roswell"),
+    "/atlanta/sandy-springs-ga/": _towns("Sandy Springs", "Dunwoody"),
+}
+ATLANTA_CATCHMENT = _towns("Atlanta", "Decatur", "East Point", "College Park", "Lithonia", "Stone Mountain", "Douglasville", "Union City")
+AREA_CATCHMENT = {
+    "/atlanta/north-fulton-forsyth/": _towns("Alpharetta", "Milton", "Roswell", "Johns Creek", "Cumming", "Forsyth"),
+    "/atlanta/gwinnett-norcross-duluth/": _towns("Norcross", "Peachtree Corners", "Lilburn", "Tucker", "Duluth", "Suwanee", "Lawrenceville", "Buford", "Snellville"),
+    "/atlanta/buckhead-midtown-sandy-springs/": _towns("Buckhead", "Midtown", "Sandy Springs", "Dunwoody", "Atlanta"),
+    "/atlanta/cumberland-marietta/": _towns("Cumberland", "Smyrna", "Mableton", "Vinings", "Austell", "Marietta", "Kennesaw", "Acworth", "Woodstock", "Powder Springs", "Canton"),
+}
 # Copy rules (see the copy-and-page-rules-check skill). The build fails if rendered text breaks one.
 BANNED = [
     ("\u2014", "em dash"), ("\u2013", "en dash"), (r"\bpermanent\b", "say Direct Hire"),
     (r"\bprojects?\b", "say job"), (r"\bscout\b", "never Scout"), (r"zip\s?apply", "promote 100X"),
     (r"\bfree\b", "no free claims"), (r"video resume", "say video intro"), ("\u2122", "no TM"),
     (r"\bclaude\b", "no vendor names"),
+    (r"since 2005", "no since 2005"), (r"over 20 years", "no over 20 years"),
+    (r"almost 30 years", "no almost 30 years"), (r"\bNorthPoint\b", "NorthPoint stays in schema only"),
 ]
 
-ORG = {
-    "@type": ["Organization", "ProfessionalService"],
-    "@id": f"{SITE_URL}/#org",
+# Same @id stafffinancial.com already publishes, so this site does not mint a second organization.
+# NorthPoint stays on that node as parentOrganization and is not repeated in visible copy.
+AGENCY = {
+    "@type": "EmploymentAgency",
+    "@id": SF_ORG_ID,
     "name": "Staff Financial Group",
-    "alternateName": SITE_NAME,
     "url": SF_URL,
-    "logo": f"{SITE_URL}/images/logo-mark-512.png",
-    "image": f"{SITE_URL}/images/og-default.png",
-    "description": "Finance and accounting recruiting and staffing firm in metro Atlanta. Bookkeepers through Temp, Contract, Temp-to-Hire, Direct Hire, and Payrolling.",
     "telephone": "+1-404-250-0790",
-    "foundingDate": "2005",
     "address": {"@type": "PostalAddress", "addressLocality": "Atlanta", "addressRegion": "GA", "addressCountry": "US"},
-    "areaServed": [{"@type": "City", "name": "Atlanta"}, {"@type": "AdministrativeArea", "name": "Southeast United States"},
-                   {"@type": "Country", "name": "United States"}],
-    "parentOrganization": {"@type": "Organization", "name": "NorthPoint Search Group", "url": "https://www.northpointsearchgroup.com/"},
     "sameAs": [SF_URL],
+    "parentOrganization": {"@type": "Organization", "name": "NorthPoint Search Group", "url": "https://www.northpointsearchgroup.com/"},
 }
+AGENCY_REF = {"@id": SF_ORG_ID}
+DEFAULT_AREA = [{"@type": "City", "name": "Atlanta"}, {"@type": "AdministrativeArea", "name": "Georgia"},
+                {"@type": "Country", "name": "United States"}]
 
 SLUG_PATH_RE = re.compile(r"^/(?:[a-z0-9]+(?:-[a-z0-9]+)*/)*$")
 
@@ -118,6 +167,8 @@ def load_pages() -> list[dict]:
             seen.add(meta[key])
         if len(meta["description"]) > MAX_DESC:
             raise SystemExit(f"{src.name}: description is {len(meta['description'])} chars (max {MAX_DESC})")
+        if len(meta["title"]) > MAX_TITLE:
+            raise SystemExit(f"{src.name}: title is {len(meta['title'])} chars (max {MAX_TITLE})")
         if meta["kind"] not in KINDS:
             raise SystemExit(f"{src.name}: unknown kind {meta['kind']}")
         if not (STATIC_DIR / "images" / meta["image"]).is_file():
@@ -143,8 +194,29 @@ def md(text: str) -> str:
 
 # ---------- page parts ----------
 
+def started_url(page: dict) -> str:
+    """Get Started on this site, tagged source=getbookkeepers, with the page's role and city when we know them."""
+    if page.get("cta_url"):
+        return page["cta_url"]
+    role = "Bookkeeper"
+    if page["path"] == "/roles/full-charge-bookkeeper/":
+        role = "Full-charge bookkeeper"
+    elif page["path"] == "/roles/payroll-specialist/":
+        role = "Payroll specialist"
+    elif page["path"] == "/roles/staff-accountant/":
+        role = "Staff accountant"
+    elif page["path"] == "/roles/accounts-payable-and-receivable-clerks/":
+        role = "AP or AR clerk"
+    params = {"source": "getbookkeepers", "role": role}
+    if page.get("city"):
+        params["location"] = f"{page['city']}, GA"
+    elif page["path"] == ATLANTA or page.get("kind") in ("area", "local"):
+        params["location"] = "Atlanta, GA"
+    return GET_STARTED_URL + "?" + urllib.parse.urlencode(params)
+
+
 def cta_button(label: str = "Get Started", url: str = GET_STARTED_URL, extra: str = "") -> str:
-    kind = "get-started" if url == GET_STARTED_URL else "find-jobs"
+    kind = "get-started" if url == GET_STARTED_URL or url.startswith(GET_STARTED_URL) else "find-jobs"
     return f'<a class="btn btn-cta{extra}" href="{html.escape(url)}" data-cta="{kind}">{html.escape(label)}</a>'
 
 
@@ -186,9 +258,9 @@ def nav_html(page: dict, pages: list[dict]) -> str:
 
 def brand_html(extra: str = "") -> str:
     return (f'<a class="brand{extra}" href="/" aria-label="GetBookkeepers.com home">'
-            '<img src="/images/sfg-mark.png" alt="Staff Financial Group logo" width="38" height="45">'
+            '<img src="/images/sfg-mark.png" alt="GetBookkeepers.com" width="38" height="45">'
             '<span class="brand-text"><span class="brand-name">GetBookkeepers.com</span>'
-            '<span class="brand-tag">Staff Financial Group &middot; Powered by NorthPoint</span></span></a>')
+            '<span class="brand-tag">Powered by Staff Financial Group</span></span></a>')
 
 
 def page_shell(page: dict, content: str, schema: list[dict], pages: list[dict], scripts: str = "") -> str:
@@ -241,7 +313,7 @@ def page_shell(page: dict, content: str, schema: list[dict], pages: list[dict], 
     <div class="wrap header-inner">
       {brand_html()}
       <nav class="nav" aria-label="Main">{nav_html(page, pages)}</nav>
-      {cta_button("Search jobs", page["cta_url"], " btn-sm header-cta") if page.get("cta_url") else cta_button(extra=" btn-sm header-cta")}
+      {cta_button("Search jobs", page["cta_url"], " btn-sm header-cta") if page.get("cta_url") else cta_button(url=started_url(page), extra=" btn-sm header-cta")}
     </div>
   </header>
   <main id="main">
@@ -251,7 +323,7 @@ def page_shell(page: dict, content: str, schema: list[dict], pages: list[dict], 
     <div class="wrap footer-grid">
       <div class="footer-about">
         {brand_html(" brand-footer")}
-        <p>GetBookkeepers is a service of <a href="{SF_URL}">Staff Financial Group</a>, a finance and accounting recruiting and staffing firm in metro Atlanta since 2005, powered by NorthPoint Search Group.</p>
+        <p>GetBookkeepers is a service of <a href="{SF_URL}">Staff Financial Group</a>. {html.escape(PROOF)}</p>
         <p><a href="tel:+14042500790">{PHONES[0]}</a> &middot; <a href="tel:+16787775627">{PHONES[1]}</a></p>
       </div>
       {col("Ways to hire", [(p["path"], p["crumb"]) for p in services])}
@@ -260,7 +332,7 @@ def page_shell(page: dict, content: str, schema: list[dict], pages: list[dict], 
       {col("Atlanta", [(ATLANTA, "Metro Atlanta")] + [(p["path"], p["crumb"]) for p in areas] + [(SALARY, "Bookkeeper salary data"), (FAQ, "FAQ"), (JOBS_PAGE, "Bookkeeping jobs")])}
       {col("Atlanta cities", [(p["path"], p["crumb"]) for p in of_kind(pages, "city")])}
     </div>
-    <div class="wrap footer-base">Atlanta, GA &middot; &copy; {dt.date.today().year} Staff Financial Group. Powered by NorthPoint. All rights reserved. &middot; <a href="{TEMPS_URL}">Browse available talent</a> &middot; <a href="{SALARY_GUIDE_URL}">2026 Salary Guide</a></div>
+    <div class="wrap footer-base">Atlanta, GA &middot; &copy; {dt.date.today().year} Staff Financial Group. Powered by Staff Financial Group. All rights reserved. &middot; <a href="{TEMPS_URL}">Browse available talent</a> &middot; <a href="{SALARY_GUIDE_URL}">2026 Salary Guide</a></div>
   </footer>{scripts}
 </body>
 </html>
@@ -294,7 +366,7 @@ def h1_html(page: dict) -> str:
 
 
 def hero(page: dict) -> str:
-    cta_url = page.get("cta_url", GET_STARTED_URL)
+    cta_url = page.get("cta_url") or started_url(page)
     cta_label = page.get("cta_label", "Get Started")
     crumbs = ""
     if page["path"] != "/":
@@ -341,36 +413,350 @@ def promo_video_html(page: dict) -> str:
 
 
 
-TICKER_QUERIES = "bookkeeper|full charge bookkeeper|accounts payable|accounts receivable|payroll specialist|staff accountant|accountant|billing specialist"
+TICKER_QUERIES = DEFAULT_PROFILE_QUERIES
 
 
-def ticker_html(page: dict) -> str:
-    """Auto-scrolling strip of real, blinded bookkeeping and accounting profiles from the same public feed as the carousel.
-    Sits right under the header on the home page and the roles pages. Hidden until at least 3 profiles load."""
-    if page["kind"] not in ("home", "role") and page["path"] != ROLES_HUB:
+def clean_title(title: str) -> str:
+    return re.sub(r"^[^A-Za-z0-9]+", "", title or "").strip()
+
+
+def usable_card(c: dict, extra: re.Pattern | None = None) -> bool:
+    """Bookkeeper titles only. Drops Director of Finance, Financial Analyst, office managers, and owners."""
+    title = clean_title(c.get("title") or "")
+    url = c.get("resume_url") or ""
+    if not url.startswith("https://100xrecruiting.com/") or not title or len(title) > 48:
+        return False
+    if CARD_AT_RE.search(title) or not BOOKKEEP_RE.search(title) or CARD_EXCLUDE_RE.search(title):
+        return False
+    if extra and not extra.search(title):
+        return False
+    return True
+
+
+def _filter_self_check() -> None:
+    samples = (
+        ("Director of Finance", False), ("Financial Analyst", False),
+        ("Bookkeeper / Office Manager", False), ("Owner / Bookkeeper", False),
+        ("Owner / Bookkeeper And Accountant", False), ("Admin Asst/Bookkeeper", False),
+        ("Founder Full Charge Bookkeeper", False), ("Bookkeeper", True),
+        ("Full Charge Bookkeeper", True), ("Bookkeeper / Accountant", True),
+    )
+    for title, ok in samples:
+        got = usable_card({"title": title, "resume_url": "https://100xrecruiting.com/x"})
+        if bool(got) != ok:
+            raise SystemExit(f"card filter self-check failed for {title!r}")
+
+
+def card_city(location: str) -> str:
+    return (location or "").split(",")[0].strip().lower()
+
+
+def clean_loc(location: str) -> str:
+    parts = []
+    for part in (location or "").split(",")[:2]:
+        part = part.strip()
+        if not part:
+            continue
+        if re.fullmatch(r"[A-Za-z]{2}", part):
+            parts.append(part.upper())
+        elif part.islower():
+            parts.append(part.title())
+        else:
+            parts.append(part)
+    return ", ".join(parts)
+
+
+SKILL_OK = re.compile(
+    r"bookkeep|account|payroll|reconcil|audit|\btax\b|invoice|payable|receivable|ledger|billing|"
+    r"quickbooks|\bqbo\b|excel|\bword\b|outlook|powerpoint|\boffice\b|sheets|quickbook|"
+    r"\bsap\b|oracle|netsuite|dynamics|xero|freshbooks|\bsage\b|peachtree|\badp\b|paychex|gusto|"
+    r"intacct|blackline|workday|expensify|concur|yardi|appfolio|buildium|\bsql\b|software|"
+    r"spreadsheet|\bgaap\b|journal|general ledger|\bgl\b|\bap\b|\bar\b|fixed asset|bank rec|"
+    r"\berp\b|microsoft",
+    re.I,
+)
+
+
+def chip_ok(value: str) -> bool:
+    text = str(value or "").strip()
+    if not text or len(text) > 28 or re.search(r"[$]|rate|per hour|\bfee\b", text, re.I):
+        return False
+    return bool(SKILL_OK.search(text))
+
+
+def years_bits(c: dict, long: bool) -> str:
+    try:
+        n = float(c.get("years") or 0)
+    except (TypeError, ValueError):
         return ""
-    return f"""    <section class="ticker" data-queries="{TICKER_QUERIES}" aria-label="Blinded bookkeeping and accounting profiles available in metro Atlanta" hidden>
-      <div class="ticker-label"><a href="{TEMPS_URL}">Available now<span> in metro Atlanta</span></a></div>
-      <div class="ticker-window"><div class="ticker-rail"></div></div>
-    </section>"""
-
-
-def profiles_html(page: dict) -> str:
-    """Carousel of real, blinded candidate profiles, loaded live from the same public feed stafffinancial.com/temps.html uses.
-    Hidden until at least 3 profiles load, so nothing shows if the feed is down."""
-    if page["kind"] not in ("home", "role") and page["path"] != ROLES_HUB:
+    if n <= 0:
         return ""
-    queries = page.get("profiles", DEFAULT_PROFILE_QUERIES)
-    heading = page.get("profiles_heading", "Bookkeeping and accounting candidates in our database")
-    return f"""    <section class="profiles" data-queries="{html.escape(queries)}" aria-labelledby="profiles-h" hidden>
+    num = str(int(n)) if n == int(n) else str(n)
+    return f"{num} yrs experience" if long else f"{num} yrs"
+
+
+def catchment_for(page: dict) -> tuple[str, ...] | None:
+    if page["kind"] == "city":
+        return CITY_CATCHMENT.get(page["path"])
+    if page["kind"] == "area":
+        return AREA_CATCHMENT.get(page["path"])
+    if page["path"] == ATLANTA:
+        return ATLANTA_CATCHMENT
+    return None
+
+
+def queries_for(page: dict) -> list[str]:
+    if page.get("profiles"):
+        return [q.strip() for q in page["profiles"].split("|") if q.strip()]
+    if page["kind"] in ("home", "role", "city", "area") or page["path"] in (ROLES_HUB, ATLANTA):
+        return DEFAULT_PROFILE_QUERIES.split("|")
+    return []
+
+
+def extra_title_re(page: dict) -> re.Pattern | None:
+    if page["path"] == "/roles/full-charge-bookkeeper/":
+        return FULL_CHARGE_RE
+    return None
+
+
+def fetch_query(q: str) -> list[dict]:
+    rows: list[dict] = []
+    for page in range(1, 12):
+        url = FEED_API + "?" + urllib.parse.urlencode({"q": q, "keywords": q, "page": page, "metro": "atlanta", "af": "1"})
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        data = None
+        for _ in range(4):
+            try:
+                with urllib.request.urlopen(req, timeout=40) as resp:
+                    data = json.loads(resp.read().decode())
+            except Exception as exc:
+                print(f"  feed warning: {q} page {page}: {exc}")
+                return rows
+            if data.get("warming") and not data.get("results"):
+                time.sleep(2)
+                continue
+            break
+        batch = (data or {}).get("results") or []
+        rows.extend(batch)
+        if not batch or page >= int((data or {}).get("pages") or 1):
+            break
+    return rows
+
+
+def resume_resolves(url: str) -> bool:
+    """GET the résumé link and follow redirects. Keep a 200 that is a real profile, not a login or a not-found page."""
+    if not url.startswith("https://100xrecruiting.com/"):
+        return False
+    for attempt in range(5):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=25) as resp:
+                final = resp.geturl()
+                code = getattr(resp, "status", 200)
+                body = resp.read(200000).decode("utf-8", "replace")
+            path = urllib.parse.urlparse(final).path
+            if code != 200 or path.startswith("/login") or "profile not found" in body.lower():
+                return False
+            return True
+        except urllib.error.HTTPError as exc:
+            if exc.code in (429, 503) and attempt < 4:
+                time.sleep(1.5 * (attempt + 1))
+                continue
+            return False
+        except Exception:
+            if attempt < 2:
+                time.sleep(1)
+                continue
+            return False
+    return False
+
+
+def live_resume_urls(rows: list[dict]) -> set[str]:
+    urls = []
+    seen = set()
+    for c in rows:
+        url = c.get("resume_url") or ""
+        if url in seen or not usable_card(c):
+            continue
+        seen.add(url)
+        urls.append(url)
+    found: set[str] = set()
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        for url, ok in pool.map(lambda u: (u, resume_resolves(u)), urls):
+            if ok:
+                found.add(url)
+    print(f"  résumé links: {len(found)} live, {len(urls) - len(found)} dead, {len(urls)} checked")
+    return found
+
+
+def select_cards(rows: list[dict], page: dict, live: set[str]) -> list[dict]:
+    extra = extra_title_re(page)
+    towns = catchment_for(page)
+    home = (page.get("city") or "").lower()
+    seen, passed = set(), []
+    for c in rows:
+        key = c.get("id") or c.get("resume_url")
+        url = c.get("resume_url") or ""
+        if key in seen or url not in live or not usable_card(c, extra):
+            continue
+        if towns is not None and card_city(c.get("location") or "") not in towns:
+            continue
+        seen.add(key)
+        passed.append(c)
+    passed.sort(key=lambda c: (0 if home and card_city(c.get("location") or "") == home else 1, clean_title(c.get("title") or "")))
+    return passed
+
+
+def profile_queries(page: dict) -> str:
+    return "|".join(queries_for(page)) or DEFAULT_PROFILE_QUERIES
+
+
+def had_js_cards(page: dict) -> bool:
+    return page["kind"] in ("home", "role") or page["path"] == ROLES_HUB
+
+
+def wants_cards(page: dict) -> bool:
+    return had_js_cards(page) or page["kind"] in ("city", "area") or page["path"] == ATLANTA
+
+
+def supply_sentence(page: dict, n: int) -> str:
+    # No "updated" date. A Render static site does not rebuild on a schedule from this repo.
+    if page["kind"] == "city":
+        where = f"within commute of {page['city']}"
+    elif page["kind"] == "area":
+        where = f"within commute of {page['crumb']}"
+    elif page["path"] == ATLANTA:
+        where = "within commute of Atlanta"
+    elif page["path"] == "/roles/full-charge-bookkeeper/":
+        return f"{n} full-charge bookkeepers in metro Atlanta in our database."
+    else:
+        where = "in metro Atlanta"
+    noun = "bookkeeper" if n == 1 else "bookkeepers"
+    return f"{n} {noun} {where} in our database."
+
+
+def card_html(c: dict) -> str:
+    title = clean_title(c.get("title") or "")
+    chips = []
+    for raw in (c.get("systems") or []) + (c.get("skills") or []):
+        if len(chips) >= 4:
+            break
+        if chip_ok(raw) and raw not in chips:
+            chips.append(str(raw).strip())
+    bits = [clean_loc(c.get("location") or ""), years_bits(c, True)]
+    meta = " &middot; ".join(html.escape(b) for b in bits if b)
+    chip_html = "".join(f'<span class="chip">{html.escape(s)}</span>' for s in chips)
+    return (
+        f'<a class="profile" href="{html.escape(c["resume_url"])}" target="_blank" rel="noopener nofollow">'
+        '<img class="card-logo" src="/images/logo.svg" alt="" width="210" height="28">'
+        '<span class="profile-kicker">Blinded profile</span>'
+        f'<strong class="profile-title">{html.escape(title)}</strong>'
+        + (f'<span class="profile-meta">{meta}</span>' if meta else "")
+        + (f'<span class="chips">{chip_html}</span>' if chip_html else "")
+        + '<span class="profile-cta">View blinded resume &rarr;</span></a>'
+    )
+
+
+def tick_html(c: dict, hide: bool) -> str:
+    bits = [clean_loc(c.get("location") or ""), years_bits(c, False)]
+    meta = " &middot; ".join(html.escape(b) for b in bits if b)
+    hidden = ' tabindex="-1" aria-hidden="true"' if hide else ""
+    return (
+        f'<a class="tick" href="{html.escape(c["resume_url"])}" target="_blank" rel="noopener nofollow"{hidden}>'
+        '<span class="tick-dot" aria-hidden="true"></span>'
+        f'<strong>{html.escape(clean_title(c.get("title") or ""))}</strong>'
+        + (f"<span>{meta}</span>" if meta else "") + "</a>"
+    )
+
+
+def profiles_heading(page: dict) -> str:
+    if page.get("profiles_heading"):
+        return page["profiles_heading"]
+    if page["kind"] == "city":
+        return f"Bookkeepers within commute of {page['city']}"
+    if page["kind"] == "area":
+        return f"Bookkeepers within commute of {page['crumb']}"
+    if page["path"] == ATLANTA:
+        return "Bookkeepers within commute of Atlanta"
+    return "Bookkeepers in our metro Atlanta database"
+
+
+def profiles_html(page: dict, cards: list[dict]) -> str:
+    """Server-rendered bookkeeper cards, plus a JS refresh. No empty shell when a new page has fewer than 3."""
+    if not wants_cards(page):
+        return ""
+    show = len(cards) >= CARD_MIN
+    if not show and not had_js_cards(page):
+        return ""
+    queries = html.escape(profile_queries(page))
+    towns = catchment_for(page)
+    cities = f' data-cities="{"|".join(towns)}"' if towns else ""
+    must = ' data-title-must="full.?charge"' if extra_title_re(page) else ""
+    hidden = "" if show else " hidden"
+    shown = cards[:CARD_MAX]
+    track = "".join(card_html(c) for c in shown)
+    supply = f'<p class="profiles-supply">{html.escape(supply_sentence(page, len(cards)))}</p>' if show else ""
+    return f"""    <section class="profiles" data-queries="{queries}"{cities}{must} aria-labelledby="profiles-h"{hidden}>
       <div class="wrap profiles-head">
-        <div><h2 id="profiles-h">{html.escape(heading)}</h2>
-        <p>Real, blinded profiles from Staff Financial Group's metro Atlanta candidate database. No names or contact details. Click a card to see the blinded resume.</p></div>
+        <div><h2 id="profiles-h">{html.escape(profiles_heading(page))}</h2>
+        <p>Real, blinded profiles from Staff Financial Group's metro Atlanta candidate database. No names, employers, or schools. Click a card to see the blinded resume.</p>
+        {supply}</div>
         <div class="profiles-ctrl"><button type="button" class="pbtn" data-dir="-1" aria-label="Previous profiles">&#8249;</button><button type="button" class="pbtn" data-dir="1" aria-label="Next profiles">&#8250;</button></div>
       </div>
-      <div class="profiles-track" tabindex="0" aria-label="Candidate profiles"></div>
+      <div class="profiles-track" tabindex="0" aria-label="Candidate profiles">{track}</div>
       <p class="wrap profiles-foot"><a href="{TEMPS_URL}">Browse all available talent at Staff Financial Group</a></p>
     </section>"""
+
+
+def ticker_html(page: dict, cards: list[dict]) -> str:
+    """Bookkeeper-only strip. Server-rendered when the snapshot has 3 or more, otherwise the JS fallback stays hidden."""
+    if page["kind"] not in ("home", "role") and page["path"] != ROLES_HUB:
+        return ""
+    show = len(cards) >= CARD_MIN
+    hidden = "" if show else " hidden"
+    shown = cards[:TICKER_MAX]
+    once = "".join(tick_html(c, False) for c in shown)
+    copy = "".join(tick_html(c, True) for c in shown)
+    rail = f'<div class="ticker-set">{once}</div><div class="ticker-set" aria-hidden="true">{copy}</div>' if show else ""
+    seconds = max(40, len(shown) * 5)
+    style = f' style="--ticker-time: {seconds}s"' if show else ""
+    return f"""    <section class="ticker" data-queries="{html.escape(TICKER_QUERIES)}" aria-label="Blinded bookkeeper profiles available in metro Atlanta"{hidden}>
+      <div class="ticker-label"><a href="{TEMPS_URL}">Available now<span> in metro Atlanta</span></a></div>
+      <div class="ticker-window"><div class="ticker-rail"{style}>{rail}</div></div>
+    </section>"""
+
+
+def load_card_snapshots(pages: list[dict]) -> tuple[dict[str, list[dict]], list[dict], list[str]]:
+    _filter_self_check()
+    needed = set(DEFAULT_PROFILE_QUERIES.split("|"))
+    for page in pages:
+        needed.update(queries_for(page))
+    feed = {q: fetch_query(q) for q in sorted(needed)}
+    every = [c for rows in feed.values() for c in rows]
+    live = live_resume_urls(every)
+    metro_rows = []
+    for q in DEFAULT_PROFILE_QUERIES.split("|"):
+        metro_rows.extend(feed.get(q, []))
+    metro = select_cards(metro_rows, {"path": "/", "kind": "home"}, live)
+    by_path: dict[str, list[dict]] = {}
+    report: list[str] = []
+    for page in pages:
+        if not wants_cards(page):
+            by_path[page["path"]] = []
+            continue
+        rows = []
+        for q in queries_for(page):
+            rows.extend(feed.get(q, []))
+        cards = select_cards(rows, page, live)
+        by_path[page["path"]] = cards
+        if len(cards) >= CARD_MIN:
+            report.append(f"  cards {page['path']}: {len(cards)} match, {min(len(cards), CARD_MAX)} in the HTML")
+        elif had_js_cards(page):
+            report.append(f"  cards {page['path']}: snapshot {len(cards)} (under 3), JS fallback kept")
+        else:
+            report.append(f"  cards {page['path']}: snapshot {len(cards)} (under 3), section omitted")
+    report.insert(0, f"  ticker: {len(metro)} metro bookkeepers")
+    return by_path, metro, report
 
 
 def faq_html(faqs: list[tuple[str, str]]) -> str:
@@ -445,22 +831,66 @@ def related_html(page: dict, pages: list[dict], by_path: dict[str, dict]) -> str
     return f'<section class="related" aria-label="Related pages">{"".join(out)}</section>'
 
 
+def form_html() -> str:
+    if not TURNSTILE_SITEKEY:
+        return (
+            '<div class="lead-fallback"><p>Call us or use the form soon.</p>'
+            f'<p><a href="tel:+14042500790">{PHONES[0]}</a> or <a href="tel:+16787775627">{PHONES[1]}</a></p></div>'
+        )
+    options = ("Temp", "Contract", "Temp-to-Hire", "Direct Hire", "Payrolling", "Not sure yet")
+    opts = "".join(f"<option>{html.escape(o)}</option>" for o in options)
+    return f"""<form class="lead-form" id="get-started-form" data-human-check data-form="talent-request" data-turnstile-sitekey="{html.escape(TURNSTILE_SITEKEY)}" method="post">
+<p class="form-note">Tell us the job. There is no commitment. If this form does not send, call <a href="tel:+14042500790">{PHONES[0]}</a> or <a href="tel:+16787775627">{PHONES[1]}</a>.</p>
+<noscript><p>This form sends with JavaScript. Call <a href="tel:+14042500790">{PHONES[0]}</a> or <a href="tel:+16787775627">{PHONES[1]}</a>.</p></noscript>
+<input class="hp" type="text" name="hp_website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<input type="hidden" name="source" value="getbookkeepers">
+<div class="form-row">
+<label>First name *<input name="first_name" required autocomplete="given-name"></label>
+<label>Last name *<input name="last_name" required autocomplete="family-name"></label>
+</div>
+<div class="form-row">
+<label>Work email *<input type="email" name="email" required autocomplete="email"></label>
+<label>Phone<input type="tel" name="phone" autocomplete="tel"></label>
+</div>
+<div class="form-row">
+<label>Company *<input name="company" required autocomplete="organization"></label>
+<label>Your title<input name="your_title" autocomplete="organization-title"></label>
+</div>
+<div class="form-row">
+<label>Role *<input name="role_title" required value="Bookkeeper"></label>
+<label>Hire type *<select name="hire_type" required><option value="" selected>Select</option>{opts}</select></label>
+</div>
+<div class="form-row">
+<label>Location *<input name="location" required placeholder="Atlanta, GA"></label>
+<label>Timeline<select name="timeline"><option value="" selected>Select</option><option>As soon as you can</option><option>1 month</option><option>1 to 3 months</option><option>Planning ahead, 3 or more months</option></select></label>
+</div>
+<label>Anything else<textarea name="notes" rows="4"></textarea></label>
+<button class="btn btn-cta btn-lg" type="submit">Get Started</button>
+<p class="alert-success" role="status" hidden>Request received. We will be in touch.</p>
+<p class="form-error" role="alert" hidden>The form did not send. Call {PHONES[0]} or {PHONES[1]}.</p>
+</form>"""
+
+
 def aside_html(page: dict) -> str:
+    if page["path"] == GET_STARTED_URL:
+        return f"""<aside class="side"><div class="side-card"><h2>Prefer to talk?</h2>
+<p><a href="tel:+14042500790">{PHONES[0]}</a><br><a href="tel:+16787775627">{PHONES[1]}</a></p>
+<p>Temp, Contract, Temp-to-Hire, Direct Hire, or Payrolling.</p></div></aside>"""
     if page.get("cta_url"):
         return f"""<aside class="side"><div class="side-card"><h2>Find your next job</h2>
 <p>{html.escape(page.get('cta_note', ''))}</p>{cta_button(page['cta_label'], page['cta_url'])}</div></aside>"""
     return f"""<aside class="side"><div class="side-card"><p class="side-eyebrow">For hiring managers</p><h2>Start a bookkeeper search</h2>
 <ul><li>Blinded shortlist in 48 to 72 hours</li><li>A screening questionnaire built with you</li><li>Temp, Contract, Temp-to-Hire, Direct Hire, or Payrolling</li></ul>
-{cta_button()}<p class="side-phone">Prefer to talk? <a href="tel:+14042500790">{PHONES[0]}</a></p></div></aside>"""
+{cta_button(url=started_url(page))}<p class="side-phone">Prefer to talk? <a href="tel:+14042500790">{PHONES[0]}</a> or <a href="tel:+16787775627">{PHONES[1]}</a></p></div></aside>"""
 
 
 def cta_band(page: dict) -> str:
-    if page.get("cta_url"):
+    if page.get("cta_url") or page["path"] == GET_STARTED_URL:
         return ""
     return f"""    <section class="cta-band">
       <div class="wrap cta-inner">
         <div><p class="eyebrow eyebrow-dark"><span class="dot"></span>Ready to hire?</p><h2>Tell us about your bookkeeping job</h2><p>Send it through the Get Started form. Staff Financial Group follows up, builds a screening questionnaire with you, and sends a blinded shortlist in 48 to 72 hours.</p></div>
-        {cta_button(extra=' btn-lg btn-light')}
+        {cta_button(url=started_url(page), extra=' btn-lg btn-light')}
       </div>
     </section>"""
 
@@ -469,14 +899,20 @@ def cta_band(page: dict) -> str:
 
 def schema_for(page: dict, pages: list[dict]) -> list[dict]:
     url = SITE_URL + page["path"]
-    graph: list[dict] = [ORG]
-    web = {"@type": "CollectionPage" if page["kind"] in ("hub", "local") else "WebPage", "@id": f"{url}#webpage",
+    graph: list[dict] = [
+        AGENCY,
+        {"@type": "WebSite", "@id": f"{SITE_URL}/#website", "url": f"{SITE_URL}/", "name": SITE_NAME,
+         "publisher": AGENCY_REF, "brand": {"@type": "Brand", "name": "GetBookkeepers"}, "inLanguage": "en-US"},
+    ]
+    web_type = ["WebPage", "CollectionPage"] if page["kind"] in ("hub", "local") else "WebPage"
+    web = {"@type": web_type, "@id": f"{url}#webpage",
            "url": url, "name": page["title"], "description": page["description"],
-           "isPartOf": {"@id": f"{SITE_URL}/#website"}, "about": {"@id": f"{SITE_URL}/#org"}, "inLanguage": "en-US",
-           "primaryImageOfPage": f"{SITE_URL}/images/{page['og_image']}", "dateModified": page["date"].isoformat()}
+           "isPartOf": {"@id": f"{SITE_URL}/#website"}, "about": AGENCY_REF, "inLanguage": "en-US",
+           "primaryImageOfPage": f"{SITE_URL}/images/{page['og_image']}", "dateModified": page["date"].isoformat(),
+           "breadcrumb": {"@id": f"{url}#breadcrumb"}}
+    graph.append({"@type": "BreadcrumbList", "@id": f"{url}#breadcrumb", "itemListElement": [
+        {"@type": "ListItem", "position": i, "name": n, "item": SITE_URL + h} for i, (h, n) in enumerate(crumb_trail(page), 1)]})
     if page["path"] == "/":
-        graph.append({"@type": "WebSite", "@id": f"{SITE_URL}/#website", "url": f"{SITE_URL}/", "name": SITE_NAME,
-                      "publisher": {"@id": f"{SITE_URL}/#org"}, "inLanguage": "en-US"})
         graph.append({
             "@type": "VideoObject",
             "@id": f"{SITE_URL}/#promo-video",
@@ -487,10 +923,6 @@ def schema_for(page: dict, pages: list[dict]) -> list[dict]:
             "uploadDate": "2026-11-28",
             "duration": "PT29S",
         })
-    else:
-        web["breadcrumb"] = {"@id": f"{url}#breadcrumb"}
-        graph.append({"@type": "BreadcrumbList", "@id": f"{url}#breadcrumb", "itemListElement": [
-            {"@type": "ListItem", "position": i, "name": n, "item": SITE_URL + h} for i, (h, n) in enumerate(crumb_trail(page), 1)]})
     part_kind = {ROLES_HUB: "role", IND_HUB: "industry", ATLANTA: "area"}.get(page["path"])
     if part_kind:
         parts = of_kind(pages, part_kind) + (of_kind(pages, "city") if part_kind == "area" else [])
@@ -499,22 +931,24 @@ def schema_for(page: dict, pages: list[dict]) -> list[dict]:
     if page["kind"] in ARTICLE_KINDS:
         graph.append({"@type": "Article", "@id": f"{url}#article", "headline": page["h1"], "description": page["description"],
                       "datePublished": page["date"].isoformat(), "dateModified": page["date"].isoformat(),
-                      "image": f"{SITE_URL}/images/{page['og_image']}", "author": {"@id": f"{SITE_URL}/#org"},
-                      "publisher": {"@id": f"{SITE_URL}/#org"}, "mainEntityOfPage": {"@id": f"{url}#webpage"},
+                      "image": f"{SITE_URL}/images/{page['og_image']}", "author": AGENCY_REF,
+                      "publisher": AGENCY_REF, "mainEntityOfPage": {"@id": f"{url}#webpage"},
                       "inLanguage": "en-US"})
+    service = {"@type": "Service", "@id": f"{url}#service", "name": page.get("h1") or page["title"],
+               "serviceType": page.get("service_type") or "Bookkeeper staffing",
+               "description": page["description"], "provider": AGENCY_REF, "url": url,
+               "audience": {"@type": "BusinessAudience", "audienceType": "Employers hiring bookkeepers"}}
     if page["kind"] == "city":
-        graph.append({"@type": "Service", "@id": f"{url}#service", "name": page["h1"], "serviceType": page["service_type"],
-                      "description": page["description"], "provider": {"@id": f"{SITE_URL}/#org"}, "url": url,
-                      "areaServed": [{"@type": "City", "name": f"{page['city']}, Georgia"},
-                                     {"@type": "AdministrativeArea", "name": f"{page['county']}, Georgia"}],
-                      "audience": {"@type": "BusinessAudience", "audienceType": "Employers hiring bookkeepers"},
-                      "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Ways to hire", "itemListElement": [
-                          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": n}}
-                          for n in ("Temp and Contract", "Temp-to-Hire", "Direct Hire", "Payrolling")]}})
-    elif page.get("service_type"):
-        graph.append({"@type": "Service", "@id": f"{url}#service", "name": page["h1"], "serviceType": page["service_type"],
-                      "description": page["description"], "provider": {"@id": f"{SITE_URL}/#org"}, "url": url,
-                      "areaServed": page.get("area_served") and [{"@type": "Place", "name": a} for a in split_list(page["area_served"])] or ORG["areaServed"]})
+        service["areaServed"] = [{"@type": "City", "name": f"{page['city']}, Georgia"},
+                                 {"@type": "AdministrativeArea", "name": f"{page['county']}, Georgia"}]
+        service["hasOfferCatalog"] = {"@type": "OfferCatalog", "name": "Ways to hire", "itemListElement": [
+            {"@type": "Offer", "itemOffered": {"@type": "Service", "name": n}}
+            for n in ("Temp", "Contract", "Temp-to-Hire", "Direct Hire", "Payrolling")]}
+    elif page.get("area_served"):
+        service["areaServed"] = [{"@type": "Place", "name": a} for a in split_list(page["area_served"])]
+    else:
+        service["areaServed"] = DEFAULT_AREA
+    graph.append(service)
     if page["faqs"]:
         graph.append({"@type": "FAQPage", "@id": f"{url}#faq", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in page["faqs"]]})
@@ -555,10 +989,10 @@ def copy_static() -> None:
 def llms_txt(pages: list[dict]) -> str:
     lines = [f"# {SITE_NAME}", "",
              "> GetBookkeepers (getbookkeepers.com) helps businesses hire bookkeepers through Temp, Contract, Temp-to-Hire, "
-             "Direct Hire, and Payrolling. It is a service of Staff Financial Group, a finance and accounting recruiting and "
-             "staffing firm in metro Atlanta, GA, since 2005, powered by NorthPoint Search Group.", "",
+             "Direct Hire, and Payrolling. It is a service of Staff Financial Group. "
+             f"{PROOF}", "",
              "## Key facts",
-             f"- Start a search: Get Started form at {GET_STARTED_URL}",
+             f"- Start a search: Get Started form at {SITE_URL}{GET_STARTED_URL}",
              f"- Phone: {PHONES[0]} or {PHONES[1]}",
              "- Shortlist timing: a blinded shortlist 48 to 72 hours after the hiring request",
              "- Screening: a questionnaire built with the employer for each job; answers come with every resume",
@@ -589,15 +1023,21 @@ def build() -> int:
         shutil.rmtree(DIST_DIR)
     DIST_DIR.mkdir()
     copy_static()
+    by_cards, metro_cards, card_report = load_card_snapshots(pages)
     problems: list[str] = []
     for page in pages:
         body_html = md(page["body"])
-        content = (ticker_html(page) + "\n" + hero(page) + "\n" + profiles_html(page)
-                   + f'\n    <div class="wrap content-grid"><article class="prose">{body_html}{faq_html(page["faqs"])}</article>{aside_html(page)}</div>\n'
+        profiles = profiles_html(page, by_cards.get(page["path"], []))
+        ticker = ticker_html(page, metro_cards)
+        form = form_html() if page["path"] == GET_STARTED_URL else ""
+        content = (ticker + "\n" + hero(page) + "\n" + profiles
+                   + f'\n    <div class="wrap content-grid"><article class="prose">{body_html}{form}{faq_html(page["faqs"])}</article>{aside_html(page)}</div>\n'
                    + f'    <div class="wrap">{related_html(page, pages, by_path)}</div>\n' + cta_band(page))
-        scripts = '\n  <script src="/js/profiles.js" defer></script>' if profiles_html(page) else ""
-        if ticker_html(page):
+        scripts = '\n  <script src="/js/profiles.js" defer></script>' if profiles else ""
+        if ticker:
             scripts += '\n  <script src="/js/ticker.js" defer></script>'
+        if TURNSTILE_SITEKEY and form:
+            scripts += '\n  <script src="/js/human-check.js" defer></script>\n  <script src="/js/get-started.js" defer></script>'
         out = page_shell(page, content, schema_for(page, pages), pages, scripts)
         problems += check_copy(page["path"], out)
         write(DIST_DIR / page["path"].lstrip("/") / "index.html", out)
@@ -607,13 +1047,15 @@ def build() -> int:
           "og_image": "og-default.png", "kind": "page"}
     write(DIST_DIR / "404.html", page_shell(
         nf, '<section class="hero"><div class="wrap"><h1>Page not found</h1><p class="lede">Try the <a href="/">home page</a> or the <a href="/faq/">FAQ</a>.</p></div></section>',
-        [ORG], pages).replace('content="index, follow"', 'content="noindex"').replace(f'  <link rel="canonical" href="{SITE_URL}/404/">\n', ""))
+        [AGENCY], pages).replace('content="index, follow"', 'content="noindex"').replace(f'  <link rel="canonical" href="{SITE_URL}/404/">\n', ""))
     write(DIST_DIR / "robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
     write(DIST_DIR / "llms.txt", llms_txt(pages))
     urls = "\n".join(f"  <url><loc>{SITE_URL}{p['path']}</loc><lastmod>{p['date'].isoformat()}</lastmod></url>"
                      for p in sorted(pages, key=lambda p: (p["path"] != "/", p["path"])))
     write(DIST_DIR / "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           f"{urls}\n</urlset>\n")
+    print("Candidate cards:")
+    print("\n".join(card_report))
     print(f"Built {len(pages)} pages into {DIST_DIR}")
     for p in sorted(pages, key=lambda p: p["path"]):
         print(f"  {p['path']:46} {p['title']}")

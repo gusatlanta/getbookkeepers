@@ -36,7 +36,7 @@ Patient payment and billing records are protected health information under HIPAA
 
 ## Where these jobs are in metro Atlanta
 
-Staff Financial Group's local pages describe healthcare finance hiring near Holcomb Bridge Road in [Roswell](/atlanta/roswell-ga/) (physician practice accounting, patient billing oversight, and revenue cycle), around the [Johns Creek](/atlanta/johns-creek-ga/) hospital campus, and along Peachtree Dunwoody Road in [Sandy Springs](/atlanta/sandy-springs-ga/), the hospital cluster known as Pill Hill. Cumming adds dental and veterinary groups. See the [North Fulton and Forsyth](/atlanta/north-fulton-forsyth/) and [Buckhead, Midtown, and Sandy Springs](/atlanta/buckhead-midtown-sandy-springs/) area guides.
+Staff Financial Group's local pages describe healthcare finance hiring near Holcomb Bridge Road in [Roswell](/atlanta/roswell-ga/) (physician practice accounting, patient billing oversight, and revenue cycle), around the [Johns Creek](/atlanta/johns-creek-ga/) hospital campus, and along Peachtree Dunwoody Road in [Sandy Springs](/atlanta/sandy-springs-ga/), the hospital cluster known as Pill Hill. Cumming adds dental and veterinary groups. See the [North Fulton and Forsyth](/atlanta/north-fulton-forsyth/) and [Intown Atlanta and Perimeter](/atlanta/buckhead-midtown-sandy-springs/) area guides.
 
 ## Skills to screen for
 
