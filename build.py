@@ -586,7 +586,7 @@ def card_html(c: dict) -> str:
     chip_html = "".join(f'<span class="chip">{html.escape(s)}</span>' for s in chips)
     return (
         f'<a class="profile" href="{html.escape(c["resume_url"])}" target="_blank" rel="noopener nofollow">'
-        '<img class="profile-logo" src="/images/sfg-mark.png" alt="" width="28" height="33">'
+        '<img class="card-logo" src="/images/logo.svg" alt="" width="210" height="28">'
         '<span class="profile-kicker">Blinded profile</span>'
         f'<strong class="profile-title">{html.escape(title)}</strong>'
         + (f'<span class="profile-meta">{meta}</span>' if meta else "")

@@ -46,7 +46,7 @@
     var years = Number(c.years) > 0 ? c.years + ' yrs experience' : '';
     var meta = [cleanLoc(c.location), years].filter(Boolean).map(esc).join(' &middot; ');
     return '<a class="profile" href="' + esc(c.resume_url) + '" target="_blank" rel="noopener nofollow">' +
-      '<img class="profile-logo" src="/images/sfg-mark.png" alt="" width="28" height="33">' +
+      '<img class="card-logo" src="/images/logo.svg" alt="" width="210" height="28">' +
       '<span class="profile-kicker">Blinded profile</span>' +
       '<strong class="profile-title">' + esc(cleanTitle(c.title)) + '</strong>' +
       (meta ? '<span class="profile-meta">' + meta + '</span>' : '') +

@@ -90,8 +90,8 @@ h1, h2, h3 { font-family: var(--font-head); color: var(--ink); line-height: 1.2;
 .pbtn:hover { border-color: var(--teal); color: var(--blue); }
 .profiles-track { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: 1.1rem max(1.25rem, calc((100vw - var(--wrap)) / 2 + 1.25rem)); scrollbar-width: thin; }
 .profile { flex: 0 0 260px; scroll-snap-align: start; display: flex; flex-direction: column; gap: .4rem; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 1.1rem 1.1rem 1rem; text-decoration: none; color: var(--text); box-shadow: var(--shadow-sm); transition: transform .15s, box-shadow .15s, border-color .15s; }
+.card-logo { display: block; height: 28px; width: auto; max-width: 210px; object-fit: contain; object-position: left center; margin: 0 0 8px; background: #fff; }
 .profile:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--teal); color: var(--text); }
-.profile-logo { width: 28px; height: auto; margin-bottom: .15rem; }
 .profile-kicker { font-size: .68rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); }
 .profiles-supply { margin: .35rem 0 0; color: var(--ink); font-size: .95rem; }
 .lead-form { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 1.1rem 1.15rem 1.25rem; box-shadow: var(--shadow-sm); margin: 1.2rem 0 0; }
