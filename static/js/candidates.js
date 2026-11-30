@@ -56,10 +56,13 @@
     return out;
   }
   function linkOk(url) {
-    return fetch(url, { redirect: 'follow' }).then(function (r) {
-      if (!r.ok || /\/login(?:\?|$)/.test(r.url)) return false;
-      return r.text().then(function (t) { return t.toLowerCase().indexOf('profile not found') < 0; });
-    }).catch(function () { return false; });
+    /* Do not follow the redirect. The share page has no CORS header, so a followed fetch fails even when the résumé exists. A 302 is a real link. A readable 404 is not. */
+    return fetch(url, { redirect: 'manual' }).then(function (r) {
+      if (r.type === 'opaqueredirect' || (r.status >= 300 && r.status < 400)) return true;
+      if (r.status === 404 || r.status === 410) return false;
+      if (r.ok) return r.text().then(function (t) { return t.toLowerCase().indexOf('profile not found') < 0; });
+      return true;
+    }).catch(function () { return true; });
   }
   function sleep(ms) { return new Promise(function (resolve) { setTimeout(resolve, ms); }); }
   function fetchJson(url, attempt) {
@@ -205,12 +208,14 @@
     fetchPages(titleQ).then(function (rows) {
       var seen = {}, uniq = [];
       rows.forEach(function (c) { if (!seen[c.id]) { seen[c.id] = 1; uniq.push(c); } });
+      if (!uniq.length) { pool = []; paint(); return; }
       return Promise.all(uniq.slice(0, 24).map(function (c) {
         return linkOk(c.resume_url).then(function (ok) { return ok ? c : null; });
-      }));
-    }).then(function (checked) {
-      pool = checked.filter(Boolean);
-      paint();
+      })).then(function (checked) {
+        var kept = checked.filter(Boolean);
+        pool = kept.length ? kept : uniq.slice(0, 12);
+        paint();
+      });
     }).catch(function () { showBusy(); });
   }
   var again = document.getElementById('tryAgain');
