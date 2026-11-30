@@ -1,18 +1,16 @@
-/* Cloudflare Turnstile box for the Get Started form.
-   Same public site key the Staff Financial form uses. www.getbookkeepers.com has to be on that
-   key's hostname list or the box shows error 110200 and the inquiry API answers human_check.
-   If the box cannot load, the form still tries to send and the API decides. */
+/* Cloudflare Turnstile box. The site key is this site's own widget, written into the form at build time. */
 (function () {
   if (window.HumanCheck) return;
-  var SITE_KEY = '0x4AAAAAAFVLCgI7uu3nWXEb';
+  function siteKey(form) { return (form.getAttribute('data-turnstile-sitekey') || '').trim(); }
   var WAIT_MSG = 'Please complete the "Verify you are human" box above, then send again.';
   var checks = [];
 
   function render(c) {
-    if (c.id != null || !window.turnstile) return;
+    var key = siteKey(c.form);
+    if (!key || c.id != null || !window.turnstile) return;
     var narrow = window.matchMedia('(max-width: 400px)').matches;
     c.id = window.turnstile.render(c.box, {
-      sitekey: SITE_KEY, theme: 'light', size: narrow ? 'compact' : 'normal', 'response-field': false
+      sitekey: key, theme: 'light', size: narrow ? 'compact' : 'normal', 'response-field': false
     });
   }
   window.__humanCheckReady = function () { checks.forEach(render); };
@@ -27,7 +25,7 @@
     document.head.appendChild(s);
   }
   function attach(form) {
-    if (form.querySelector('.human-check')) return;
+    if (!siteKey(form) || form.querySelector('.human-check')) return;
     var box = document.createElement('div');
     box.className = 'human-check';
     var msg = document.createElement('p');

@@ -20,7 +20,7 @@ h1_accent: Direct Hire
 
 ## Direct Hire, explained
 
-In a Direct Hire search, the bookkeeper you choose joins your payroll as your own employee from day one. Staff Financial Group does the recruiting and screening, and every Direct Hire placement is backed by Staff Financial Group's replacement guarantee: if the person leaves within the guarantee period, we replace them.
+In a Direct Hire search, the bookkeeper you choose joins your payroll as your own employee from day one. Staff Financial Group does the recruiting and screening, and every Direct Hire placement is backed by Staff Financial Group's replacement guarantee: if the person leaves within the guarantee period, we replace them. See [Direct Hire bookkeeper recruiting at Staff Financial Group](https://www.stafffinancial.com/bookkeeper-recruiters).
 
 Direct Hire is the right choice when:
 
@@ -51,7 +51,7 @@ See [bookkeeper roles](/roles/) for what to screen for by job, from AP and AR cl
 ## Set the salary with real numbers
 
 <div class="salary-data" markdown="1">
-Offers get turned down when the pay is off. In Staff Financial Group's [2026 Salary Guide](https://www.stafffinancial.com/salary-guide.html), the median desired base salary was $70K for bookkeepers, $67K for AP, AR, and billing roles, and $70K for payroll roles, from 805 candidates between January and October 2026. Use it as a starting point and adjust for the scope of your role. See the [bookkeeper salary breakdown](/bookkeeper-salary/).
+Offers get turned down when the pay is off. In Staff Financial Group's [2026 Salary Guide](https://www.stafffinancial.com/salary-guide-2027), the median desired base salary was $70K for bookkeepers, $67K for AP, AR, and billing roles, and $70K for payroll roles, from 805 candidates between January and October 2026. Use it as a starting point and adjust for the scope of your role. See the [bookkeeper salary breakdown](/bookkeeper-salary/).
 </div>
 
 ## Frequently asked questions

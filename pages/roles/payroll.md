@@ -59,7 +59,7 @@ profiles_heading: Blinded payroll profiles in our database
 ## Pay context
 
 <div class="salary-data" markdown="1">
-In Staff Financial Group's [2026 Salary Guide](https://www.stafffinancial.com/salary-guide.html), the median desired base salary for payroll roles was $70K (805 candidates, January to October 2026). Multistate payroll, union rules, and supervising others all move the number. See the [bookkeeper salary breakdown](/bookkeeper-salary/).
+In Staff Financial Group's [2026 Salary Guide](https://www.stafffinancial.com/salary-guide-2027), the median desired base salary for payroll roles was $70K (805 candidates, January to October 2026). Multistate payroll, union rules, and supervising others all move the number. See the [bookkeeper salary breakdown](/bookkeeper-salary/).
 </div>
 
 ## Frequently asked questions

@@ -7,12 +7,15 @@ import base64
 import datetime as dt
 import html
 import json
+import os
 import re
 import shutil
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import markdown
@@ -30,7 +33,10 @@ SF_URL = "https://www.stafffinancial.com/"
 SF_ORG_ID = "https://www.stafffinancial.com/#organization"
 PROOF = "Led by a Big 4 CPA who has been placing accounting and finance talent since 1998."
 TEMPS_URL = "https://www.stafffinancial.com/temps.html"
-SALARY_GUIDE_URL = "https://www.stafffinancial.com/salary-guide.html"
+SALARY_GUIDE_URL = "https://www.stafffinancial.com/salary-guide-2027"
+BOOKKEEPER_RECRUITERS_URL = "https://www.stafffinancial.com/bookkeeper-recruiters"
+# Public Turnstile site key for this site's own widget. Unset until it is saved on Render.
+TURNSTILE_SITEKEY = os.environ.get("GETBOOKKEEPERS_TURNSTILE_SITEKEY", "").strip()
 PHONES = ("404-250-0790", "678-777-5627")
 JOBS_URL = "https://100xjobs.com/"
 # Google Analytics 4 measurement ID for getbookkeepers.com.
@@ -99,6 +105,7 @@ AGENCY = {
     "name": "Staff Financial Group",
     "url": SF_URL,
     "telephone": "+1-404-250-0790",
+    "address": {"@type": "PostalAddress", "addressLocality": "Atlanta", "addressRegion": "GA", "addressCountry": "US"},
     "sameAs": [SF_URL],
     "parentOrganization": {"@type": "Organization", "name": "NorthPoint Search Group", "url": "https://www.northpointsearchgroup.com/"},
 }
@@ -459,9 +466,22 @@ def clean_loc(location: str) -> str:
     return ", ".join(parts)
 
 
+SKILL_OK = re.compile(
+    r"bookkeep|account|payroll|reconcil|audit|\btax\b|invoice|payable|receivable|ledger|billing|"
+    r"quickbooks|\bqbo\b|excel|\bword\b|outlook|powerpoint|\boffice\b|sheets|quickbook|"
+    r"\bsap\b|oracle|netsuite|dynamics|xero|freshbooks|\bsage\b|peachtree|\badp\b|paychex|gusto|"
+    r"intacct|blackline|workday|expensify|concur|yardi|appfolio|buildium|\bsql\b|software|"
+    r"spreadsheet|\bgaap\b|journal|general ledger|\bgl\b|\bap\b|\bar\b|fixed asset|bank rec|"
+    r"\berp\b|microsoft",
+    re.I,
+)
+
+
 def chip_ok(value: str) -> bool:
     text = str(value or "").strip()
-    return bool(text) and len(text) <= 28 and not re.search(r"[$]|rate|per hour|\bfee\b", text, re.I)
+    if not text or len(text) > 28 or re.search(r"[$]|rate|per hour|\bfee\b", text, re.I):
+        return False
+    return bool(SKILL_OK.search(text))
 
 
 def years_bits(c: dict, long: bool) -> str:
@@ -523,14 +543,61 @@ def fetch_query(q: str) -> list[dict]:
     return rows
 
 
-def select_cards(rows: list[dict], page: dict) -> list[dict]:
+def resume_resolves(url: str) -> bool:
+    """GET the résumé link and follow redirects. Keep a 200 that is a real profile, not a login or a not-found page."""
+    if not url.startswith("https://100xrecruiting.com/"):
+        return False
+    for attempt in range(5):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=25) as resp:
+                final = resp.geturl()
+                code = getattr(resp, "status", 200)
+                body = resp.read(200000).decode("utf-8", "replace")
+            path = urllib.parse.urlparse(final).path
+            if code != 200 or path.startswith("/login") or "profile not found" in body.lower():
+                return False
+            return True
+        except urllib.error.HTTPError as exc:
+            if exc.code in (429, 503) and attempt < 4:
+                time.sleep(1.5 * (attempt + 1))
+                continue
+            return False
+        except Exception:
+            if attempt < 2:
+                time.sleep(1)
+                continue
+            return False
+    return False
+
+
+def live_resume_urls(rows: list[dict]) -> set[str]:
+    urls = []
+    seen = set()
+    for c in rows:
+        url = c.get("resume_url") or ""
+        if url in seen or not usable_card(c):
+            continue
+        seen.add(url)
+        urls.append(url)
+    found: set[str] = set()
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        for url, ok in pool.map(lambda u: (u, resume_resolves(u)), urls):
+            if ok:
+                found.add(url)
+    print(f"  résumé links: {len(found)} live, {len(urls) - len(found)} dead, {len(urls)} checked")
+    return found
+
+
+def select_cards(rows: list[dict], page: dict, live: set[str]) -> list[dict]:
     extra = extra_title_re(page)
     towns = catchment_for(page)
     home = (page.get("city") or "").lower()
     seen, passed = set(), []
     for c in rows:
         key = c.get("id") or c.get("resume_url")
-        if key in seen or not usable_card(c, extra):
+        url = c.get("resume_url") or ""
+        if key in seen or url not in live or not usable_card(c, extra):
             continue
         if towns is not None and card_city(c.get("location") or "") not in towns:
             continue
@@ -553,12 +620,7 @@ def wants_cards(page: dict) -> bool:
 
 
 def supply_sentence(page: dict, n: int) -> str:
-    try:
-        from zoneinfo import ZoneInfo
-        when = dt.datetime.now(ZoneInfo("America/New_York"))
-    except Exception:
-        when = dt.datetime.now(dt.timezone(dt.timedelta(hours=-5)))
-    when = when.strftime("%b %d, %Y").replace(" 0", " ")
+    # No "updated" date. A Render static site does not rebuild on a schedule from this repo.
     if page["kind"] == "city":
         where = f"within commute of {page['city']}"
     elif page["kind"] == "area":
@@ -566,11 +628,11 @@ def supply_sentence(page: dict, n: int) -> str:
     elif page["path"] == ATLANTA:
         where = "within commute of Atlanta"
     elif page["path"] == "/roles/full-charge-bookkeeper/":
-        return f"{n} full-charge bookkeepers in metro Atlanta in our database (updated {when})."
+        return f"{n} full-charge bookkeepers in metro Atlanta in our database."
     else:
         where = "in metro Atlanta"
     noun = "bookkeeper" if n == 1 else "bookkeepers"
-    return f"{n} {noun} {where} in our database (updated {when})."
+    return f"{n} {noun} {where} in our database."
 
 
 def card_html(c: dict) -> str:
@@ -670,10 +732,12 @@ def load_card_snapshots(pages: list[dict]) -> tuple[dict[str, list[dict]], list[
     for page in pages:
         needed.update(queries_for(page))
     feed = {q: fetch_query(q) for q in sorted(needed)}
+    every = [c for rows in feed.values() for c in rows]
+    live = live_resume_urls(every)
     metro_rows = []
     for q in DEFAULT_PROFILE_QUERIES.split("|"):
         metro_rows.extend(feed.get(q, []))
-    metro = select_cards(metro_rows, {"path": "/", "kind": "home"})
+    metro = select_cards(metro_rows, {"path": "/", "kind": "home"}, live)
     by_path: dict[str, list[dict]] = {}
     report: list[str] = []
     for page in pages:
@@ -683,7 +747,7 @@ def load_card_snapshots(pages: list[dict]) -> tuple[dict[str, list[dict]], list[
         rows = []
         for q in queries_for(page):
             rows.extend(feed.get(q, []))
-        cards = select_cards(rows, page)
+        cards = select_cards(rows, page, live)
         by_path[page["path"]] = cards
         if len(cards) >= CARD_MIN:
             report.append(f"  cards {page['path']}: {len(cards)} match, {min(len(cards), CARD_MAX)} in the HTML")
@@ -768,9 +832,14 @@ def related_html(page: dict, pages: list[dict], by_path: dict[str, dict]) -> str
 
 
 def form_html() -> str:
+    if not TURNSTILE_SITEKEY:
+        return (
+            '<div class="lead-fallback"><p>Call us or use the form soon.</p>'
+            f'<p><a href="tel:+14042500790">{PHONES[0]}</a> or <a href="tel:+16787775627">{PHONES[1]}</a></p></div>'
+        )
     options = ("Temp", "Contract", "Temp-to-Hire", "Direct Hire", "Payrolling", "Not sure yet")
     opts = "".join(f"<option>{html.escape(o)}</option>" for o in options)
-    return f"""<form class="lead-form" id="get-started-form" data-human-check data-form="talent-request" method="post" action="{GET_STARTED_URL}">
+    return f"""<form class="lead-form" id="get-started-form" data-human-check data-form="talent-request" data-turnstile-sitekey="{html.escape(TURNSTILE_SITEKEY)}" method="post">
 <p class="form-note">Tell us the job. There is no commitment. If this form does not send, call <a href="tel:+14042500790">{PHONES[0]}</a> or <a href="tel:+16787775627">{PHONES[1]}</a>.</p>
 <noscript><p>This form sends with JavaScript. Call <a href="tel:+14042500790">{PHONES[0]}</a> or <a href="tel:+16787775627">{PHONES[1]}</a>.</p></noscript>
 <input class="hp" type="text" name="hp_website" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -967,7 +1036,7 @@ def build() -> int:
         scripts = '\n  <script src="/js/profiles.js" defer></script>' if profiles else ""
         if ticker:
             scripts += '\n  <script src="/js/ticker.js" defer></script>'
-        if form:
+        if TURNSTILE_SITEKEY and form:
             scripts += '\n  <script src="/js/human-check.js" defer></script>\n  <script src="/js/get-started.js" defer></script>'
         out = page_shell(page, content, schema_for(page, pages), pages, scripts)
         problems += check_copy(page["path"], out)

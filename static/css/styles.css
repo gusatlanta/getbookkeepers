@@ -105,6 +105,8 @@ h1, h2, h3 { font-family: var(--font-head); color: var(--ink); line-height: 1.2;
 .hp { position: absolute; left: -9999px; }
 .human-check { margin-top: 1rem; }
 .human-check-msg { color: #8a2b2b; font-size: .92rem; }
+.lead-fallback { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 1.1rem 1.15rem; margin: 1.2rem 0 0; }
+.lead-fallback p { margin: 0 0 .4rem; }
 @media (max-width: 640px) { .lead-form .form-row { grid-template-columns: 1fr; } }
 .profile-title { font-family: var(--font-head); font-size: 1.12rem; color: var(--ink); line-height: 1.25; }
 .profile-meta { font-size: .85rem; color: var(--muted); }

@@ -52,7 +52,7 @@ When Staff Financial Group is the Employer of Record, the bookkeeper works for y
 Direct Hire placements join your payroll from day one and are backed by Staff Financial Group's replacement guarantee.
 
 <div class="salary-data" markdown="1">
-**Pay context.** Staff Financial Group's [2026 Salary Guide](https://www.stafffinancial.com/salary-guide.html) shows what accounting people are asking to be paid. The median desired base for bookkeepers was $70K, from 805 candidates between January and October 2026. See the full [bookkeeper salary breakdown](/bookkeeper-salary/).
+**Pay context.** Staff Financial Group's [2026 Salary Guide](https://www.stafffinancial.com/salary-guide-2027) shows what accounting people are asking to be paid. The median desired base for bookkeepers was $70K, from 805 candidates between January and October 2026. See the full [bookkeeper salary breakdown](/bookkeeper-salary/).
 </div>
 
 ## What makes our shortlist different

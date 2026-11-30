@@ -67,7 +67,7 @@ Every resume Staff Financial Group sends comes with the candidate's answers, so 
 ## Pay context
 
 <div class="salary-data" markdown="1">
-In Staff Financial Group's [2026 Salary Guide](https://www.stafffinancial.com/salary-guide.html), the median desired base salary for staff accountants was $70K, and $95K for senior accountants (805 candidates, January to October 2026). See the [bookkeeper salary breakdown](/bookkeeper-salary/).
+In Staff Financial Group's [2026 Salary Guide](https://www.stafffinancial.com/salary-guide-2027), the median desired base salary for staff accountants was $70K, and $95K for senior accountants (805 candidates, January to October 2026). See the [bookkeeper salary breakdown](/bookkeeper-salary/).
 </div>
 
 ## Frequently asked questions

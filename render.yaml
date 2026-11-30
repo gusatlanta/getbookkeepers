@@ -7,6 +7,9 @@ services:
     domains:
       - www.getbookkeepers.com
       - getbookkeepers.com
+    envVars:
+      - key: GETBOOKKEEPERS_TURNSTILE_SITEKEY
+        sync: false
     routes:
       - type: redirect
         source: /index.html
