@@ -73,23 +73,32 @@
         throw err;
       }
       return r.json();
-    }).then(function (j) {
-      if (j && j.warming && !(j.results && j.results.length)) {
-        var warm = new Error('warming');
-        warm.status = 503;
-        throw warm;
-      }
-      return j;
     }).catch(function (err) {
       if ((attempt || 0) < 2) return sleep(400 * Math.pow(2, attempt || 0)).then(function () { return fetchJson(url, (attempt || 0) + 1); });
       throw err;
+    });
+  }
+  function fetchWarm(url, started) {
+    if (!started) started = Date.now();
+    countEl.textContent = 'Loading candidates\u2026';
+    if (busyEl) busyEl.hidden = true;
+    emptyEl.hidden = true;
+    return fetchJson(url).then(function (j) {
+      if (j && j.warming && !(j.results && j.results.length)) {
+        if (Date.now() - started >= 60000) {
+          var warm = new Error('warming');
+          throw warm;
+        }
+        return sleep(3000).then(function () { return fetchWarm(url, started); });
+      }
+      return j;
     });
   }
   function fetchPages(q) {
     var rows = [];
     function one(n) {
       var p = new URLSearchParams({ q: q, keywords: q, page: String(n), metro: 'atlanta', af: '1' });
-      return fetchJson(API + '?' + p).then(function (j) {
+      return fetchWarm(API + '?' + p).then(function (j) {
         (j.results || []).forEach(function (c) { if (usable(c)) rows.push(c); });
         if (n < (j.pages || 1) && n < 6 && (j.results || []).length) return one(n + 1);
       }).catch(function (err) {
@@ -204,7 +213,7 @@
     if (busyEl) busyEl.hidden = true;
     emptyEl.hidden = true;
     grid.innerHTML = '';
-    countEl.textContent = 'Loading ' + titleQ + ' candidates.';
+    countEl.textContent = 'Loading candidates\u2026';
     fetchPages(titleQ).then(function (rows) {
       var seen = {}, uniq = [];
       rows.forEach(function (c) { if (!seen[c.id]) { seen[c.id] = 1; uniq.push(c); } });
