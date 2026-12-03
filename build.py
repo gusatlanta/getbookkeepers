@@ -30,6 +30,7 @@ SITE_URL = "https://www.getbookkeepers.com"
 # The real Staff Financial Group hiring request form (Get Started). Every page's one CTA points here.
 GET_STARTED_URL = "/get-started/"
 SF_URL = "https://www.stafffinancial.com/"
+HIRING_CLUB_URL = "https://100xrecruiting.com/hiring-club/join?b=stafffinancial"
 SF_ORG_ID = "https://www.stafffinancial.com/#organization"
 PROOF = "Led by a Big 4 CPA who has been placing accounting and finance talent since 1998."
 TEMPS_URL = "https://www.stafffinancial.com/temps.html"
@@ -237,8 +238,9 @@ def article_meta(page: dict) -> str:
 
 
 def nav_html(page: dict, pages: list[dict]) -> str:
-    def menu(label: str, href: str, items: list[dict], current: bool) -> str:
+    def menu(label: str, href: str, items: list[dict], current: bool, extra: tuple[tuple[str, str], ...] = ()) -> str:
         links = "".join(f'<a href="{p["path"]}">{html.escape(p["crumb"])}</a>' for p in items)
+        links += "".join(f'<a href="{url}">{html.escape(text)}</a>' for text, url in extra)
         cur = ' aria-current="page"' if current else ""
         return (f'<div class="nav-item has-menu"><a class="nav-top" href="{href}"{cur}>{label}</a>'
                 f'<div class="nav-menu{" nav-menu-wide" if len(items) > 8 else ""}">{links}</div></div>')
@@ -247,7 +249,7 @@ def nav_html(page: dict, pages: list[dict]) -> str:
     areas = of_kind(pages, "area")
     atl_items = [p for p in pages if p["path"] == ATLANTA] + areas + of_kind(pages, "city")
     return (
-        menu("Ways to hire", "/#ways-to-hire", of_kind(pages, "service"), kind == "service")
+        menu("Ways to hire", "/#ways-to-hire", of_kind(pages, "service"), kind == "service", (("Hiring Club", HIRING_CLUB_URL),))
         + menu("Roles", ROLES_HUB, of_kind(pages, "role"), path.startswith(ROLES_HUB))
         + menu("Industries", IND_HUB, of_kind(pages, "industry"), path.startswith(IND_HUB))
         + menu("Atlanta", ATLANTA, atl_items, path.startswith(ATLANTA))
@@ -332,7 +334,7 @@ def page_shell(page: dict, content: str, schema: list[dict], pages: list[dict], 
       {col("Atlanta", [(ATLANTA, "Metro Atlanta")] + [(p["path"], p["crumb"]) for p in areas] + [(SALARY, "Bookkeeper salary data"), (FAQ, "FAQ"), (JOBS_PAGE, "Bookkeeping jobs")])}
       {col("Atlanta cities", [(p["path"], p["crumb"]) for p in of_kind(pages, "city")])}
     </div>
-    <div class="wrap footer-base">Atlanta, GA &middot; &copy; {dt.date.today().year} Staff Financial Group. Powered by Staff Financial Group. All rights reserved. &middot; <a href="{TEMPS_URL}">Browse available talent</a> &middot; <a href="{SALARY_GUIDE_URL}">2026 Salary Guide</a></div>
+    <div class="wrap footer-base">Atlanta, GA &middot; &copy; {dt.date.today().year} Staff Financial Group. Powered by Staff Financial Group. All rights reserved. &middot; <a href="{TEMPS_URL}">Browse available talent</a> &middot; <a href="{SALARY_GUIDE_URL}">2026 Salary Guide</a> &middot; <a href="{HIRING_CLUB_URL}">Hiring Club</a></div>
   </footer>{scripts}
 </body>
 </html>
