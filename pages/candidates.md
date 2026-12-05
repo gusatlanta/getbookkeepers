@@ -1,6 +1,6 @@
 ---
 title: Preview Candidates | GetBookkeepers
-description: Preview bookkeeper and accounting-support candidates. Filter by location, skills, education, and years, then open a resume.
+description: Preview bookkeeper and accounting-support candidates. Filter by location, skills, education, and years, then request a résumé.
 h1: Preview candidates
 h1_accent: candidates
 lede: Explore our talent network. These are bookkeeper and accounting-support candidates only.

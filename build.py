@@ -439,6 +439,44 @@ def promo_video_html(page: dict) -> str:
     )
 
 
+def request_dialog_html() -> str:
+    """Request résumé: candidate on the left, a short two-column form on the right, one green Submit.
+    Same public inquiry API Staff Financial uses. Like the Get Started form, it needs this site's Turnstile key;
+    without it the right side shows the phone numbers instead of a form that 100X would refuse."""
+    calls = (f'<p>Call <a href="tel:+14042500790">{PHONES[0]}</a> or <a href="tel:+16787775627">{PHONES[1]}</a> '
+             "and tell us which candidate you want.</p>")
+    if TURNSTILE_SITEKEY:
+        right = f"""<form id="requestForm" data-turnstile-sitekey="{html.escape(TURNSTILE_SITEKEY)}" method="post" novalidate>
+            <div class="form-row">
+              <label>Your name *<input name="name" required autocomplete="name"></label>
+              <label>Company *<input name="company" required autocomplete="organization"></label>
+            </div>
+            <div class="form-row">
+              <label>Work email *<input type="email" name="email" required autocomplete="email"></label>
+              <label>Phone<input type="tel" name="phone" autocomplete="tel"></label>
+            </div>
+            <label>What do you need?<textarea name="need" rows="3" placeholder="The job, the start date, anything we should know"></textarea></label>
+            <p class="form-error" id="requestError" role="alert" hidden></p>
+            <button class="btn-go" type="submit">Submit</button>
+          </form>
+          <p class="alert-success" id="requestSent" role="status" hidden>Request received. Our team will send the résumé and follow up.</p>"""
+    else:
+        right = f'<div class="lead-fallback">{calls}</div>'
+    return f"""    <div class="request-dialog" id="requestDialog" role="dialog" aria-modal="true" aria-labelledby="requestTitle" hidden>
+      <div class="request-box">
+        <button type="button" class="request-close" data-close-request aria-label="Close">&times;</button>
+        <div class="request-grid">
+          <div class="request-candidate" id="requestCandidate"></div>
+          <div class="request-side">
+            <h2 id="requestTitle">Request résumé</h2>
+            <p class="request-sub">Tell us who you are and what you need. We will know which candidate you asked about.</p>
+            {right}
+          </div>
+        </div>
+      </div>
+    </div>"""
+
+
 def candidates_shell() -> str:
     def pill(name: str, label: str) -> str:
         return (
@@ -462,7 +500,8 @@ def candidates_shell() -> str:
         <p class="talent-empty" id="talentEmpty" hidden></p>
         <noscript><p>Call <a href="tel:+14042500790">{PHONES[0]}</a> or <a href="tel:+16787775627">{PHONES[1]}</a> to preview candidates.</p></noscript>
       </div>
-    </section>"""
+    </section>
+{request_dialog_html()}"""
 
 
 
@@ -1099,6 +1138,8 @@ def build() -> int:
         if ticker:
             scripts += '\n  <script src="/js/ticker.js" defer></script>'
         if page["path"] == "/candidates/":
+            if TURNSTILE_SITEKEY:
+                scripts += '\n  <script src="/js/human-check.js" defer></script>'
             scripts += '\n  <script src="/js/candidates.js" defer></script>'
         if TURNSTILE_SITEKEY and form:
             scripts += '\n  <script src="/js/human-check.js" defer></script>\n  <script src="/js/get-started.js" defer></script>'
