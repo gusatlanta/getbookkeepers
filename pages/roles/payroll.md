@@ -16,7 +16,7 @@ services: /temp-contract-bookkeepers/, /direct-hire-bookkeepers/, /payrolling/
 order: 3
 h1_accent: payroll specialist
 profiles: payroll specialist|payroll administrator|payroll
-profiles_heading: Blinded payroll profiles in our database
+profiles_heading: Payroll profiles in our database
 ---
 
 ## What a payroll specialist owns

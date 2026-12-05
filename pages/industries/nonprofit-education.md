@@ -48,7 +48,7 @@ Staff Financial Group's [Midtown page](/atlanta/midtown-ga/) notes Midtown's non
 2. "How did you allocate shared costs across programs?"
 3. "What did you prepare for your last audit?"
 
-Staff Financial Group builds a screening questionnaire with you for every job, and every resume on the blinded shortlist comes with the candidate's answers. Pay ranges by title are on the [bookkeeper salary page](/bookkeeper-salary/).
+Staff Financial Group builds a screening questionnaire with you for every job, and every resume on the shortlist comes with the candidate's answers. Pay ranges by title are on the [bookkeeper salary page](/bookkeeper-salary/).
 
 ## Frequently asked questions
 

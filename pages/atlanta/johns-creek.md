@@ -45,7 +45,7 @@ Johns Creek is not on GA-400. People get there on Medlock Bridge Road, State Bri
 
 ## Ways to hire a bookkeeper in Johns Creek
 
-Staff Financial Group places contract help in Johns Creek for audits and supporting documentation, a good fit for [Temp and Contract](/temp-contract-bookkeepers/). For the long-term seat, use [Direct Hire](/direct-hire-bookkeepers/) or try the person first with [Temp-to-Hire](/temp-to-hire-bookkeepers/). Every search starts with a screening questionnaire built with you, and a blinded shortlist comes back in 48 to 72 hours.
+Staff Financial Group places contract help in Johns Creek for audits and supporting documentation, a good fit for [Temp and Contract](/temp-contract-bookkeepers/). For the long-term seat, use [Direct Hire](/direct-hire-bookkeepers/) or try the person first with [Temp-to-Hire](/temp-to-hire-bookkeepers/). Every search starts with a screening questionnaire built with you, and a shortlist comes back in 48 to 72 hours.
 
 Nearby: [Alpharetta](/atlanta/alpharetta-ga/), [Duluth](/atlanta/duluth-ga/), [Roswell](/atlanta/roswell-ga/), [Cumming](/atlanta/cumming-ga/).
 

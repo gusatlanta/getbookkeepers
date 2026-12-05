@@ -16,7 +16,7 @@ services: /direct-hire-bookkeepers/, /temp-contract-bookkeepers/, /temp-to-hire-
 order: 4
 h1_accent: staff accountant
 profiles: staff accountant
-profiles_heading: Blinded staff accountant profiles in our database
+profiles_heading: Staff accountant profiles in our database
 ---
 
 ## Bookkeeper or staff accountant?

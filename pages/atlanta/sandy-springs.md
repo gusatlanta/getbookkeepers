@@ -45,7 +45,7 @@ The MARTA Red Line serves the area at the Medical Center, Dunwoody, Sandy Spring
 
 ## Ways to hire a bookkeeper in Sandy Springs
 
-Staff Financial Group notes that interim help is common here during system implementations and leadership transitions. That is a [Temp and Contract](/temp-contract-bookkeepers/) fit, followed by [Direct Hire](/direct-hire-bookkeepers/) for the long-term seat. Every search starts with a screening questionnaire built with you, and a blinded shortlist comes back in 48 to 72 hours.
+Staff Financial Group notes that interim help is common here during system implementations and leadership transitions. That is a [Temp and Contract](/temp-contract-bookkeepers/) fit, followed by [Direct Hire](/direct-hire-bookkeepers/) for the long-term seat. Every search starts with a screening questionnaire built with you, and a shortlist comes back in 48 to 72 hours.
 
 Nearby: [Buckhead](/atlanta/buckhead-ga/), [Roswell](/atlanta/roswell-ga/), [Alpharetta](/atlanta/alpharetta-ga/), [Norcross](/atlanta/norcross-ga/).
 

@@ -45,7 +45,7 @@ Candidates come from Kennesaw, Acworth, Smyrna, Powder Springs, and East Cobb. E
 
 ## Ways to hire a bookkeeper in Marietta
 
-Family companies hiring their first modern bookkeeper often use [Temp-to-Hire](/temp-to-hire-bookkeepers/). Early-career AP and staff jobs can run as [Direct Hire](/direct-hire-bookkeepers/) with recent graduates included on the shortlist. Every search starts with a screening questionnaire built with you, and a blinded shortlist comes back in 48 to 72 hours.
+Family companies hiring their first modern bookkeeper often use [Temp-to-Hire](/temp-to-hire-bookkeepers/). Early-career AP and staff jobs can run as [Direct Hire](/direct-hire-bookkeepers/) with recent graduates included on the shortlist. Every search starts with a screening questionnaire built with you, and a shortlist comes back in 48 to 72 hours.
 
 Nearby: [Cumberland](/atlanta/cumberland-ga/), [Roswell](/atlanta/roswell-ga/), [Buckhead](/atlanta/buckhead-ga/), [Alpharetta](/atlanta/alpharetta-ga/).
 

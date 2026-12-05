@@ -48,13 +48,13 @@ Staff Financial Group's [Buckhead page](/atlanta/buckhead-ga/) describes small t
 2. "Walk us through how you recorded a capital call."
 3. "What went into the monthly package you sent to owners or lenders?"
 
-Staff Financial Group builds a screening questionnaire with you for every job, and every resume on the blinded shortlist comes with the candidate's answers. Pay ranges by title are on the [bookkeeper salary page](/bookkeeper-salary/).
+Staff Financial Group builds a screening questionnaire with you for every job, and every resume on the shortlist comes with the candidate's answers. Pay ranges by title are on the [bookkeeper salary page](/bookkeeper-salary/).
 
 ## Frequently asked questions
 
 ### Can you run a confidential search for a family office bookkeeper?
 
-Yes. Shortlists are blinded, and Staff Financial Group runs confidential replacements in Buckhead regularly.
+Yes. Shortlists leave off names, and Staff Financial Group runs confidential replacements in Buckhead regularly.
 
 ### Do portfolio companies use Temp and Contract help?
 

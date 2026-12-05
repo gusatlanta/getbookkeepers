@@ -45,7 +45,7 @@ Athens connects to metro Atlanta by GA-316 and US-78, through Gwinnett and Barro
 
 ## Ways to hire a bookkeeper in Athens
 
-Atlanta employers hiring remote bookkeeping help from Athens can use [Temp and Contract](/temp-contract-bookkeepers/) or [Direct Hire](/direct-hire-bookkeepers/). For a remote temp, [Payrolling](/payrolling/) or Temp keeps Staff Financial Group as Employer of Record. Every search starts with a screening questionnaire built with you, and a blinded shortlist comes back in 48 to 72 hours.
+Atlanta employers hiring remote bookkeeping help from Athens can use [Temp and Contract](/temp-contract-bookkeepers/) or [Direct Hire](/direct-hire-bookkeepers/). For a remote temp, [Payrolling](/payrolling/) or Temp keeps Staff Financial Group as Employer of Record. Every search starts with a screening questionnaire built with you, and a shortlist comes back in 48 to 72 hours.
 
 Nearby: [Duluth](/atlanta/duluth-ga/), [Norcross](/atlanta/norcross-ga/), [Johns Creek](/atlanta/johns-creek-ga/).
 

@@ -34,7 +34,7 @@ Yes. An office near a Red Line station can draw people who will not drive the in
 
 ### Can a family-office bookkeeper search stay confidential?
 
-Yes. Many of these searches replace someone who is still in the seat. Profiles stay blinded until you want to meet a person, and the outreach does not name you.
+Yes. Many of these searches replace someone who is still in the seat. Profiles leave off names until you want to meet a person, and the outreach does not name you.
 
 ### Are Perimeter bookkeeping jobs hybrid?
 

@@ -8,7 +8,7 @@ kicker: Bookkeeper roles
 crumb: Bookkeeper roles
 kind: hub
 h1_accent: role
-profiles_heading: Blinded profiles across bookkeeping roles
+profiles_heading: Profiles across bookkeeping roles
 image: roles.svg
 image_alt: Four bookkeeping and accounting roles side by side
 og: Which bookkeeping role do you need?

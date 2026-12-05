@@ -1,10 +1,10 @@
-/* Blinded candidate profile carousel.
+/* Candidate profile carousel.
    Source: the public candidate search feed that https://www.stafffinancial.com/temps.html uses
-   (100xrecruiting.com/api/public/candidates/search, metro Atlanta). Profiles are blinded at the source:
-   no names or contact details. Each card opens that candidate's blinded resume. Nothing is invented here;
+   (100xrecruiting.com/api/public/candidates/search, metro Atlanta). Profiles leave off names at the source:
+   no names or contact details. Each card opens that candidate's resume. Nothing is invented here;
    if the feed fails or returns fewer than 3 profiles, the section stays hidden. */
 (function () {
-  var API = 'https://100xrecruiting.com/api/public/candidates/search';
+  var API = window.GB_CANDIDATE_SEARCH_URL || 'https://100xrecruiting.com/api/public/candidates/search';
   var MAX = 14;
   var section = document.querySelector('.profiles');
   if (!section || !window.fetch) return;
@@ -58,11 +58,11 @@
     var meta = [cleanLoc(c.location), years].filter(Boolean).map(esc).join(' &middot; ');
     return '<a class="profile" href="' + esc(c.resume_url) + '" target="_blank" rel="noopener nofollow">' +
       '<img class="card-logo" src="/images/logo.svg" alt="" width="210" height="28">' +
-      '<span class="profile-kicker">Blinded profile</span>' +
+      '<span class="profile-kicker">Profile</span>' +
       '<strong class="profile-title">' + esc(cleanTitle(c.title)) + '</strong>' +
       (meta ? '<span class="profile-meta">' + meta + '</span>' : '') +
       (chips.length ? '<span class="chips">' + chips.map(function (s) { return '<span class="chip">' + esc(s) + '</span>'; }).join('') + '</span>' : '') +
-      '<span class="profile-cta">View blinded resume &rarr;</span></a>';
+      '<span class="profile-cta">View resume &rarr;</span></a>';
   }
   function get(q) {
     var p = new URLSearchParams({ q: q, keywords: q, page: 1, metro: 'atlanta', af: '1' });

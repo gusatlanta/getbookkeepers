@@ -49,7 +49,7 @@ Staff Financial Group's [Midtown page](/atlanta/midtown-ga/) notes law, consulti
 2. "How did you make sure reimbursable expenses were billed to clients?"
 3. "How did you handle a client who was 90 days past due?"
 
-Staff Financial Group builds a screening questionnaire with you for every job, and every resume on the blinded shortlist comes with the candidate's answers. Pay ranges by title are on the [bookkeeper salary page](/bookkeeper-salary/).
+Staff Financial Group builds a screening questionnaire with you for every job, and every resume on the shortlist comes with the candidate's answers. Pay ranges by title are on the [bookkeeper salary page](/bookkeeper-salary/).
 
 ## Frequently asked questions
 

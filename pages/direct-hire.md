@@ -33,7 +33,7 @@ Direct Hire is the right choice when:
 1. **Discovery call.** We learn the role, your systems, your team, your CPA relationship, and your timeline. Not just the job description.
 2. **Screening questionnaire.** We build it with you. If month-end close in NetSuite or multi-entity QuickBooks is the make-or-break skill, the questions go straight at it.
 3. **Targeted search.** We search our active network and reach bookkeepers who are not browsing job boards.
-4. **Blinded shortlist in 48 to 72 hours.** Each profile shows skills, experience, and the questionnaire answers. Every candidate is invited to record an optional video intro.
+4. **Shortlist in 48 to 72 hours.** Each profile shows skills, experience, and the questionnaire answers. Every candidate is invited to record an optional video intro.
 5. **Interviews and offer.** We coordinate scheduling, collect feedback, and help you land the offer.
 
 ## What to screen for in a bookkeeper
@@ -62,7 +62,7 @@ Every Direct Hire placement is backed by Staff Financial Group's replacement gua
 
 ### How fast will I see candidates?
 
-A blinded shortlist of screened candidates arrives 48 to 72 hours after your hiring request.
+A shortlist of screened candidates arrives 48 to 72 hours after your hiring request.
 
 ### Can I see a candidate before the interview?
 

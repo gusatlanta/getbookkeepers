@@ -49,7 +49,7 @@ Staff Financial Group's [Buckhead page](/atlanta/buckhead-ga/) describes real es
 2. "How do you record a tenant security deposit?"
 3. "Walk us through a monthly owner statement."
 
-Staff Financial Group builds a screening questionnaire with you for every job, and every resume on the blinded shortlist comes with the candidate's answers. Pay ranges by title are on the [bookkeeper salary page](/bookkeeper-salary/).
+Staff Financial Group builds a screening questionnaire with you for every job, and every resume on the shortlist comes with the candidate's answers. Pay ranges by title are on the [bookkeeper salary page](/bookkeeper-salary/).
 
 ## Frequently asked questions
 

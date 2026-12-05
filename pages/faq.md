@@ -25,9 +25,9 @@ GetBookkeepers is a service of Staff Financial Group. Led by a Big 4 CPA who has
 
 ### How fast will I see bookkeeper candidates?
 
-Staff Financial Group delivers a blinded shortlist of screened candidates 48 to 72 hours after it receives your hiring request.
+Staff Financial Group delivers a shortlist of screened candidates 48 to 72 hours after it receives your hiring request.
 
-### What does a blinded shortlist mean?
+### What does a shortlist mean?
 
 Each profile shows the candidate's skills, experience, title, and location, without their name, employer, or personal details. That protects candidates while you review. When you want to meet someone, we make the introduction.
 
@@ -69,7 +69,7 @@ Bookkeepers, full-charge bookkeepers, AP and AR clerks, payroll specialists, and
 
 ### Can I browse available bookkeepers before I submit a job?
 
-Yes. Browse [blinded profiles of available temps](https://www.stafffinancial.com/temps.html), searchable by title, skill, and location. No sign-up needed to look.
+Yes. Browse [profiles of available temps](https://www.stafffinancial.com/temps.html), searchable by title, skill, and location. No sign-up needed to look.
 
 ### Do you work outside Atlanta?
 

@@ -48,7 +48,7 @@ Staff Financial Group's [Norcross page](/atlanta/norcross-ga/) describes a dense
 2. "How did you find the cause of a difference between the inventory report and the general ledger?"
 3. "What does a freight accrual do at month-end?"
 
-Staff Financial Group builds a screening questionnaire with you for every job, and every resume on the blinded shortlist comes with the candidate's answers. Pay ranges by title are on the [bookkeeper salary page](/bookkeeper-salary/).
+Staff Financial Group builds a screening questionnaire with you for every job, and every resume on the shortlist comes with the candidate's answers. Pay ranges by title are on the [bookkeeper salary page](/bookkeeper-salary/).
 
 ## Frequently asked questions
 

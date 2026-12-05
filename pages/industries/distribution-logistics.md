@@ -48,7 +48,7 @@ Staff Financial Group's [Duluth page](/atlanta/duluth-ga/) describes warehouses 
 2. "A customer paid less than the invoice. What did you do next?"
 3. "How did you match freight bills to shipments?"
 
-Staff Financial Group builds a screening questionnaire with you for every job, and every resume on the blinded shortlist comes with the candidate's answers. Pay ranges by title are on the [bookkeeper salary page](/bookkeeper-salary/).
+Staff Financial Group builds a screening questionnaire with you for every job, and every resume on the shortlist comes with the candidate's answers. Pay ranges by title are on the [bookkeeper salary page](/bookkeeper-salary/).
 
 ## Frequently asked questions
 

@@ -45,7 +45,7 @@ Traffic at the interchange shapes who will accept an offer. Most Cumberland cand
 
 ## Ways to hire a bookkeeper in Cumberland
 
-Staff Financial Group places interim and contract help in Cumberland for quarter-end and audit fieldwork, a [Temp and Contract](/temp-contract-bookkeepers/) fit. For a shared-services team, [Temp-to-Hire](/temp-to-hire-bookkeepers/) lets you see volume and accuracy first. Every search starts with a screening questionnaire built with you, and a blinded shortlist comes back in 48 to 72 hours.
+Staff Financial Group places interim and contract help in Cumberland for quarter-end and audit fieldwork, a [Temp and Contract](/temp-contract-bookkeepers/) fit. For a shared-services team, [Temp-to-Hire](/temp-to-hire-bookkeepers/) lets you see volume and accuracy first. Every search starts with a screening questionnaire built with you, and a shortlist comes back in 48 to 72 hours.
 
 Nearby: [Marietta](/atlanta/marietta-ga/), [Sandy Springs](/atlanta/sandy-springs-ga/), [Buckhead](/atlanta/buckhead-ga/), [Midtown](/atlanta/midtown-ga/).
 

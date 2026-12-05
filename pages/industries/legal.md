@@ -58,7 +58,7 @@ For trust accounting, yes. It is the area where mistakes create the most risk, a
 
 ### Can you run a confidential search for a law firm bookkeeper?
 
-Yes. Staff Financial Group regularly runs confidential replacement searches, and candidate profiles are blinded until you are ready to meet someone.
+Yes. Staff Financial Group regularly runs confidential replacement searches, and candidate profiles leave off names until you are ready to meet someone.
 
 ### Is a legal bookkeeper the same as a paralegal?
 

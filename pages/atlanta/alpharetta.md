@@ -45,7 +45,7 @@ Most Alpharetta candidates live on the North Fulton and Forsyth side of GA-400: 
 
 ## Ways to hire a bookkeeper in Alpharetta
 
-Growth companies often use [Temp or Contract](/temp-contract-bookkeepers/) help for a quarter-end crunch or a system change, then hire the long-term person through [Direct Hire](/direct-hire-bookkeepers/). Smaller offices that want to see the work first can use [Temp-to-Hire](/temp-to-hire-bookkeepers/). Every search starts with a screening questionnaire built with you, and a blinded shortlist comes back in 48 to 72 hours.
+Growth companies often use [Temp or Contract](/temp-contract-bookkeepers/) help for a quarter-end crunch or a system change, then hire the long-term person through [Direct Hire](/direct-hire-bookkeepers/). Smaller offices that want to see the work first can use [Temp-to-Hire](/temp-to-hire-bookkeepers/). Every search starts with a screening questionnaire built with you, and a shortlist comes back in 48 to 72 hours.
 
 Nearby: [Roswell](/atlanta/roswell-ga/), [Johns Creek](/atlanta/johns-creek-ga/), [Cumming](/atlanta/cumming-ga/), [Sandy Springs](/atlanta/sandy-springs-ga/).
 

@@ -49,7 +49,7 @@ Staff Financial Group's [Roswell page](/atlanta/roswell-ga/) describes restauran
 2. "How do you record a gift card sale, and what happens when it is used?"
 3. "How did you track sales tax for more than one location?"
 
-Staff Financial Group builds a screening questionnaire with you for every job, and every resume on the blinded shortlist comes with the candidate's answers. Pay ranges by title are on the [bookkeeper salary page](/bookkeeper-salary/).
+Staff Financial Group builds a screening questionnaire with you for every job, and every resume on the shortlist comes with the candidate's answers. Pay ranges by title are on the [bookkeeper salary page](/bookkeeper-salary/).
 
 ## Frequently asked questions
 
