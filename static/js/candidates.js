@@ -11,7 +11,9 @@
   var EDU_LABEL = { certification: 'Certification', 'not-listed': 'Not listed' };
   var titleQ = (new URLSearchParams(location.search).get('title') || 'Bookkeeper').trim();
   var applied = { location: {}, skills: {}, edu: {}, years: {} };
+  var POOL_MAX = 24;
   var pool = [];
+  var byId = {};
   var countEl = document.getElementById('talentCount');
   var grid = document.getElementById('talentGrid');
   var emptyEl = document.getElementById('talentEmpty');
@@ -55,15 +57,6 @@
     });
     return out;
   }
-  function linkOk(url) {
-    /* Do not follow the redirect. The share page has no CORS header, so a followed fetch fails even when the résumé exists. A 302 is a real link. A readable 404 is not. */
-    return fetch(url, { redirect: 'manual' }).then(function (r) {
-      if (r.type === 'opaqueredirect' || (r.status >= 300 && r.status < 400)) return true;
-      if (r.status === 404 || r.status === 410) return false;
-      if (r.ok) return r.text().then(function (t) { return t.toLowerCase().indexOf('profile not found') < 0; });
-      return true;
-    }).catch(function () { return true; });
-  }
   function sleep(ms) { return new Promise(function (resolve) { setTimeout(resolve, ms); }); }
   function fetchJson(url, attempt) {
     return fetch(url).then(function (r) {
@@ -100,7 +93,7 @@
       var p = new URLSearchParams({ q: q, keywords: q, page: String(n), metro: 'atlanta', af: '1' });
       return fetchWarm(API + '?' + p).then(function (j) {
         (j.results || []).forEach(function (c) { if (usable(c)) rows.push(c); });
-        if (n < (j.pages || 1) && n < 6 && (j.results || []).length) return one(n + 1);
+        if (rows.length < POOL_MAX && n < (j.pages || 1) && n < 4 && (j.results || []).length) return one(n + 1);
       }).catch(function (err) {
         if (rows.length) return;
         throw err;
@@ -163,7 +156,7 @@
       (where ? '<p class="talent-where">' + where + '</p>' : '') +
       (years ? '<p class="talent-years">' + years + '</p>' : '') +
       (chips ? '<p class="chips">' + chips + '</p>' : '') +
-      '<a class="talent-resume" href="' + esc(c.resume_url) + '" target="_blank" rel="noopener nofollow">View resume</a></article>';
+      '<button type="button" class="btn-go talent-request" data-request="' + esc(c.id) + '">Request r\u00e9sum\u00e9</button></article>';
   }
   var busyEl = document.getElementById('talentBusy');
   function showBusy() {
@@ -218,15 +211,100 @@
       var seen = {}, uniq = [];
       rows.forEach(function (c) { if (!seen[c.id]) { seen[c.id] = 1; uniq.push(c); } });
       if (!uniq.length) { pool = []; paint(); return; }
-      return Promise.all(uniq.slice(0, 24).map(function (c) {
-        return linkOk(c.resume_url).then(function (ok) { return ok ? c : null; });
-      })).then(function (checked) {
-        var kept = checked.filter(Boolean);
-        pool = kept.length ? kept : uniq.slice(0, 12);
-        paint();
-      });
+      pool = uniq.slice(0, POOL_MAX);
+      byId = {};
+      pool.forEach(function (c) { byId[c.id] = c; });
+      paint();
     }).catch(function () { showBusy(); });
   }
+
+  /* Request résumé: candidate on the left, a short two-column form on the right.
+     Same public inquiry API and fields Staff Financial uses (candidate_inquiry on 100X). Only adds an inquiry. */
+  var INQUIRY_API = 'https://100xrecruiting.com/api/public/inquiry';
+  var dlg = document.getElementById('requestDialog');
+  var rform = document.getElementById('requestForm');
+  var active = null;
+  function openRequest(c) {
+    if (!dlg || !c) return;
+    active = c;
+    var chips = skillsOf(c).map(function (s) { return '<span class="chip">' + esc(s) + '</span>'; }).join('');
+    var years = Number(c.years) > 0 ? '<p class="talent-years">' + esc(c.years + ' years of experience') + '</p>' : '';
+    var where = cityOf(c) ? '<p class="talent-where">' + esc(cityOf(c)) + '</p>' : '';
+    document.getElementById('requestCandidate').innerHTML =
+      '<img class="card-logo" src="/images/logo.svg" alt="" width="210" height="28">' +
+      '<h3>' + esc(cleanTitle(c.title)) + '</h3>' + where + years + (chips ? '<p class="chips">' + chips + '</p>' : '') +
+      '<p class="request-note">Names, contact details, employers, and schools stay private until you ask.</p>';
+    if (rform) {
+      rform.reset();
+      rform.hidden = false;
+      var ok = document.getElementById('requestSent'); if (ok) ok.hidden = true;
+      var er = document.getElementById('requestError'); if (er) er.hidden = true;
+      var btn = rform.querySelector('button[type="submit"]'); if (btn) { btn.disabled = false; btn.textContent = 'Submit'; }
+      if (window.HumanCheck) HumanCheck.attach(rform);
+    }
+    dlg.hidden = false;
+    document.body.style.overflow = 'hidden';
+    var first = rform && rform.querySelector('input[name="name"]'); if (first) first.focus();
+  }
+  function closeRequest() {
+    if (!dlg || dlg.hidden) return;
+    dlg.hidden = true;
+    document.body.style.overflow = '';
+    active = null;
+  }
+  grid.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-request]');
+    if (b) openRequest(byId[b.getAttribute('data-request')]);
+  });
+  if (dlg) {
+    dlg.addEventListener('click', function (e) { if (e.target === dlg || e.target.closest('[data-close-request]')) closeRequest(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeRequest(); });
+  }
+  if (rform) rform.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!active) return;
+    if (window.HumanCheck && HumanCheck.blocked(rform)) return;
+    var btn = rform.querySelector('button[type="submit"]');
+    var errEl = document.getElementById('requestError');
+    var d = Object.fromEntries(new FormData(rform));
+    if (!d.name || !d.email || !d.company || String(d.email).indexOf('@') < 0) {
+      if (errEl) { errEl.textContent = 'Please add your name, company, and a work email.'; errEl.hidden = false; }
+      return;
+    }
+    if (errEl) errEl.hidden = true;
+    if (btn) { btn.disabled = true; btn.textContent = 'Sending\u2026'; }
+    var need = (d.need || '').trim();
+    var notes = 'Request résumé. Source: getbookkeepers\nCandidate: ' + cleanTitle(active.title) + (cityOf(active) ? ', ' + cityOf(active) : '') +
+      '\nCandidate id: ' + active.id + (d.phone ? '\nPhone: ' + d.phone : '') + (need ? '\nNeeds: ' + need : '');
+    fetch(INQUIRY_API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        candidate_id: active.id,
+        name: d.name, employer_name: d.name,
+        employer_company: d.company,
+        employer_email: d.email, email: d.email,
+        phone: d.phone || '',
+        notes: notes, message: notes,
+        inquiry_type: 'candidate_inquiry',
+        source: 'getbookkeepers',
+        turnstile_widget: 'getbookkeepers',
+        hp_website: d.hp_website || '',
+        cf_turnstile_response: window.HumanCheck ? HumanCheck.token(rform) : ''
+      })
+    }).then(function (r) { return r.json().catch(function () { return {}; }); })
+      .then(function (json) {
+        if (window.HumanCheck && HumanCheck.refused(rform, json)) { if (btn) { btn.disabled = false; btn.textContent = 'Submit'; } return; }
+        if (!json.ok) throw new Error(json.error || 'server error');
+        rform.hidden = true;
+        var ok = document.getElementById('requestSent'); if (ok) ok.hidden = false;
+        if (window.gtag) gtag('event', 'generate_lead', { cta: 'request-resume', page: location.pathname, source: 'getbookkeepers' });
+      })
+      .catch(function () {
+        if (btn) { btn.disabled = false; btn.textContent = 'Submit'; }
+        if (errEl) { errEl.textContent = 'The request did not send. Call 404-250-0790 or 678-777-5627.'; errEl.hidden = false; }
+      });
+  });
   var again = document.getElementById('tryAgain');
   if (again) again.addEventListener('click', run);
   run();

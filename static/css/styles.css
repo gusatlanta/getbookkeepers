@@ -282,3 +282,26 @@ h1, h2, h3 { font-family: var(--font-head); color: var(--ink); line-height: 1.2;
   background: #0a1b36;
   box-shadow: var(--shadow-lg);
 }
+
+/* Request résumé dialog: candidate on the left, short two-column form on the right, one green Submit. */
+.talent-request { margin-top: auto; }
+.request-dialog { position: fixed; inset: 0; z-index: 90; background: rgba(11, 31, 61, .55); display: flex; align-items: center; justify-content: center; padding: 1rem; overflow: auto; }
+.request-dialog[hidden] { display: none; }
+.request-box { position: relative; background: #fff; border-radius: 16px; box-shadow: var(--shadow-lg); width: min(60rem, 100%); padding: 1.6rem; }
+.request-close { position: absolute; top: .6rem; right: .8rem; border: 0; background: none; font-size: 1.8rem; line-height: 1; cursor: pointer; color: var(--muted); }
+.request-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 1.6rem; align-items: start; }
+.request-candidate { background: var(--off); border: 1px solid var(--line); border-radius: 14px; padding: 1.1rem; display: flex; flex-direction: column; gap: .4rem; }
+.request-candidate h3 { margin: 0; font-size: 1.25rem; }
+.request-note { margin: .6rem 0 0; color: var(--muted); font-size: .88rem; }
+.request-side h2 { margin: 0 0 .3rem; font-size: 1.5rem; }
+.request-sub { margin: 0 0 .4rem; color: var(--muted); }
+.request-side label { display: block; font-weight: 600; font-size: .9rem; margin: .7rem 0 0; }
+.request-side input, .request-side textarea { display: block; width: 100%; margin-top: .3rem; font: inherit; padding: .6rem .7rem; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--text); }
+.request-side .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 .9rem; }
+.request-side .btn-go { margin-top: 1rem; width: 100%; }
+.request-side .form-error { color: #8a2b2b; font-size: .92rem; margin: .6rem 0 0; }
+.request-side .alert-success { color: #146c36; font-weight: 600; }
+@media (max-width: 760px) {
+  .request-grid { grid-template-columns: 1fr; }
+  .request-side .form-row { grid-template-columns: 1fr; }
+}
