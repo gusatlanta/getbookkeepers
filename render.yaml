@@ -11,6 +11,9 @@ services:
       - key: GETBOOKKEEPERS_TURNSTILE_SITEKEY
         sync: false
     routes:
+      # Render serves an existing file before redirect rules. The homepage is
+      # dist/index.html, so this rule does not fire on the static site.
+      # serve.py issues the 301 from /index.html to / and keeps the query string.
       - type: redirect
         source: /index.html
         destination: /

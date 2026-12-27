@@ -10,7 +10,9 @@ Static lead site for [getbookkeepers.com](https://www.getbookkeepers.com), a Sta
 - `scripts/make_art.py`: regenerates the logo, favicons, page illustrations, and per-page OG images (needs Pillow). Run it after adding a page.
 - `scripts/check.py`: link crawl, one H1 per page, unique titles and descriptions, JSON-LD parsing, canonicals, orphan pages, internal-link rules by page kind (cities link to their area, nearby cities, services, and the Atlanta hub), description length, the job seeker CTA, and the pricing guard. Add `--external` to check outside links and the live 100X profile feed.
 - `static/js/profiles.js` and `static/js/ticker.js`: the profile carousel and the auto-scrolling profile strip, both loaded live from the public 100X candidate feed and hidden if fewer than 3 profiles load.
-- `render.yaml`: Render static site (build `pip install -r requirements.txt && python build.py`, publish `dist`) with getbookkeepers.com and www.getbookkeepers.com.
+- `serve.py`: local server for `dist/`. `/` returns 200. `/index.html` returns a 301 to `/` and keeps any query string.
+- `scripts/test_seo.py`: checks the homepage title, h1, `/` 200, and `/index.html` 301.
+- `render.yaml`: Render static site (build `pip install -r requirements.txt && python build.py`, publish `dist`) with getbookkeepers.com and www.getbookkeepers.com. Render skips a redirect when a file already exists at that path, and the homepage file is `index.html`, so `/index.html` needs `serve.py` (or another host rule) to 301.
 
 ## Build and preview
 
@@ -18,7 +20,8 @@ Static lead site for [getbookkeepers.com](https://www.getbookkeepers.com), a Sta
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt pillow
 .venv/bin/python build.py
 .venv/bin/python scripts/check.py --external
-python3 -m http.server 8010 --directory dist
+.venv/bin/python scripts/test_seo.py
+.venv/bin/python serve.py
 ```
 
 ## Before launch

@@ -1,8 +1,8 @@
 ---
-title: Find Your Next Hire | GetBookkeepers
+title: Hire a Bookkeeper | Bookkeeper Staffing | GetBookkeepers
 description: Preview candidates and explore our talent network. Hire a bookkeeper through Temp, Contract, Temp-to-Hire, Direct Hire, or Payrolling.
-h1: Find Your Next Hire
-h1_accent: Next Hire
+h1: Hire Your Next Bookkeeper
+h1_accent: Next Bookkeeper
 lede: Explore our talent network. Led by a Big 4 CPA who has been placing accounting and finance talent since 1998.
 path: /
 kicker: Bookkeepers for growing businesses
