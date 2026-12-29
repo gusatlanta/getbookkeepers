@@ -253,7 +253,7 @@ def nav_html(page: dict, pages: list[dict]) -> str:
     areas = of_kind(pages, "area")
     atl_items = [p for p in pages if p["path"] == ATLANTA] + areas + of_kind(pages, "city")
     return (
-        menu("Ways to hire", "/#ways-to-hire", of_kind(pages, "service"), kind == "service", (("Hiring Club", HIRING_CLUB_URL),))
+        menu("Ways to hire", "/#ways-to-hire", of_kind(pages, "service"), kind == "service")
         + menu("Roles", ROLES_HUB, of_kind(pages, "role"), path.startswith(ROLES_HUB))
         + menu("Industries", IND_HUB, of_kind(pages, "industry"), path.startswith(IND_HUB))
         + menu("Atlanta", ATLANTA, atl_items, path.startswith(ATLANTA))
@@ -338,7 +338,7 @@ def page_shell(page: dict, content: str, schema: list[dict], pages: list[dict], 
       {col("Atlanta", [(ATLANTA, "Metro Atlanta")] + [(p["path"], p["crumb"]) for p in areas] + [(SALARY, "Bookkeeper salary data"), (FAQ, "FAQ"), (JOBS_PAGE, "Bookkeeping jobs")])}
       {col("Atlanta cities", [(p["path"], p["crumb"]) for p in of_kind(pages, "city")])}
     </div>
-    <div class="wrap footer-base">Atlanta, GA &middot; &copy; {dt.date.today().year} Staff Financial Group. Powered by Staff Financial Group. All rights reserved. &middot; <a href="{TEMPS_URL}">Browse available talent</a> &middot; <a href="{SALARY_GUIDE_URL}">2026 Salary Guide</a> &middot; <a href="{HIRING_CLUB_URL}">Hiring Club</a></div>
+    <div class="wrap footer-base">Atlanta, GA &middot; &copy; {dt.date.today().year} Staff Financial Group. Powered by Staff Financial Group. All rights reserved. &middot; <a href="{TEMPS_URL}">Browse available talent</a> &middot; <a href="{SALARY_GUIDE_URL}">2026 Salary Guide</a></div>
   </footer>{scripts}
 </body>
 </html>
