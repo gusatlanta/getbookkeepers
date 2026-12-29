@@ -339,7 +339,7 @@ def page_shell(page: dict, content: str, schema: list[dict], pages: list[dict], 
       {col("Atlanta cities", [(p["path"], p["crumb"]) for p in of_kind(pages, "city")])}
     </div>
     <div class="wrap footer-base">Atlanta, GA &middot; &copy; {dt.date.today().year} Staff Financial Group. Powered by Staff Financial Group. All rights reserved. &middot; <a href="{TEMPS_URL}">Browse available talent</a> &middot; <a href="{SALARY_GUIDE_URL}">2026 Salary Guide</a></div>
-  </footer>{scripts}
+  <p class="social-li" style="text-align:center;margin:14px 0 0;"><a href="https://www.linkedin.com/in/guscawley/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">LinkedIn</a></p></footer>{scripts}
 </body>
 </html>
 """
